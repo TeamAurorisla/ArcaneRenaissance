@@ -1,13 +1,16 @@
 # 技术架构
 
-`item` 与 `block` 的组织方向已确认，工坊设备归入 `block.utility`。其余包边界、状态归属和技术选型是待审设计。工程以现有单 NeoForge 项目及 `net.aurorisla.renaissance.arcane` 根包为基线。 [构建配置](../../build.gradle)
+`item` 与 `block` 的组织方向已确认，工坊设备归入 `block.utility`。注册集中在 `registry`，事件集中在 `event`，语言资源由 DataGen 生成。其余包边界、状态归属和技术选型随系统细化。工程以现有单 NeoForge 项目及 `net.aurorisla.renaissance.arcane` 根包为基线。 [构建配置](../../build.gradle)
 
 ## 代码职责
 
 | 包 | 职责 |
 | --- | --- |
-| `item` | 物品注册、`Item` 实现和物品交互入口。包括卷轴、符卡、法杖物品、材料和 `BlockItem` |
-| `block` | 方块注册、建筑方块及公共方块逻辑 |
+| `registry` | 注册定义和接线，包括方块、物品、属性、Attachment、Payload、命令、客户端图层和 DataGen Provider |
+| `event`、`event.mana` | NeoForge 事件订阅、自定义事件和各系统的事件转接 |
+| `command` | 命令树、权限、参数和指令反馈 |
+| `item` | `Item` 实现和物品交互入口。包括卷轴、符卡、法杖物品、材料和 `BlockItem` |
+| `block` | 建筑方块及公共方块逻辑 |
 | `block.utility` | 功能方块的 `Block` 与 `BlockEntity` 实现、配方处理、容器和多方块控制 |
 | `spell` | 法术定义、施法入口、候选与预览会话、效果执行 |
 | `mana` | 双轨魔力状态、回复、支付、返还与超载 |
@@ -17,11 +20,11 @@
 | `network` | Payload、同步与请求分发 |
 | `client` | 客户端入口、输入、HUD、Screen、渲染和本地显示状态 |
 | `compat` | 可选模组联动及其入口 |
-| `datagen` | 配方、标签、模型和其他生成资源的 Provider |
+| `datagen` | 语言、配方、标签、模型和其他生成资源的 Provider |
 
 新类按职责归属。例如，铜系列方块和对应的 `BlockItem` 分别归 `block` 和 `item`。编纂仪的交互、结构检查、配方处理和库存管理归 `block.utility`。法杖物品在 `item` 接收使用操作，由 `staff` 提供装备属性，再由 `spell` 发起施法。
 
-主入口负责注册、接线和生命周期。`network` 将请求交给领域系统，领域系统持有状态与校验规则。`client` 依赖共享的数据表示，专用服务端入口只引用服务端可加载的类型。联动通过已有领域入口接入，缺少可选模组时使用独立模组的默认行为。 [NeoForge 运行侧](https://docs.neoforged.net/docs/1.21.1/concepts/sides/) · [NeoForge 网络](https://docs.neoforged.net/docs/1.21.1/networking/payload/)
+主入口把注册交给 `registry`，各事件订阅集中在 `event`。`network` 将请求交给领域系统，领域系统持有状态与校验规则。`client` 依赖共享的数据表示，客户端图层由客户端事件注册。联动通过已有领域入口接入，缺少可选模组时使用独立模组的默认行为。 [NeoForge 运行侧](https://docs.neoforged.net/docs/1.21.1/concepts/sides/) · [NeoForge 网络](https://docs.neoforged.net/docs/1.21.1/networking/payload/)
 
 ## 状态与数据
 
@@ -48,7 +51,7 @@
 
 - 方块、物品和效果类型通过游戏注册流程登记。法术定义建议由自定义数据包注册表在世界加载时读取，Java 效果类型负责执行。法术定义的客户端字段与运行中重载需求仍待确定。 [注册表](https://docs.neoforged.net/docs/1.21.1/concepts/registries/)
 - 配方使用 `RecipeManager`。法术解锁名单和策略参数由服务端配置提供。物品与标签形式的材料属性有独立的数据来源，由法杖系统负责解释。 [配方](https://docs.neoforged.net/docs/1.21.1/resources/server/recipes/) · [配置与技术约定](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/technicality.md)
-- 手工维护的资产和定义放在 `src/main/resources`，生成资源放在 `src/generated/resources`。每个输出路径由一个来源维护。材料资料库提供材料 ID 和设计说明，运行时按明确的物品、标签与结构化配方工作。 [构建配置](../../build.gradle) · [材料维护说明](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/guidelines/document/materials.md)
+- 手工维护的资产和定义放在 `src/main/resources`，生成资源放在 `src/generated/resources`。语言条目由 DataGen 维护。每个输出路径由一个来源维护。材料资料库提供材料 ID 和设计说明，运行时按明确的物品、标签与结构化配方工作。 [构建配置](../../build.gradle) · [材料维护说明](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/guidelines/document/materials.md)
 
 ## 独立模组与《航迹》
 

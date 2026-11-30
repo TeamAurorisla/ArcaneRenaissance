@@ -12,6 +12,7 @@
 
 - 仓库 Design 记录技术方案和开发所需的内容明细。《航迹》的机制页和资料库继续提供玩法来源。
 - Java 使用 `item`、`block` 包承载物品和方块，工坊设备放在 `block.utility`。 [架构](architecture.md)
+- 注册集中在 `registry`，事件集中在 `event`，模块事件可放入 `event.mana` 等子包。语言文件由 DataGen 生成。 [架构](architecture.md)
 - 法术卷轴与符卡沿用原版附魔书的物品栈变体思路。组件结构和演示卷轴的复用方案见[法术物品](content/spell-items.md)。
 
 ## 系统索引

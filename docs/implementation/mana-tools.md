@@ -1,0 +1,115 @@
+# Mana 实现及测试报告
+
+## Mana 本体实现
+
+### 状态与属性
+
+每个玩家有一个 `arcane_renaissance:mana` Attachment。`ManaData` 的 `Codec` 保存 `stable` 和 `dynamic` 两个 `double` 储量字段。写入时替换不可变的 `Balances` 记录。回复计时器 `regenTicks` 和最近已发送快照 `lastSent` 只在运行时使用。两轨由服务端 `ManaManager` 统一读写。 [Attachment 注册](../../src/main/java/net/aurorisla/renaissance/arcane/registry/ManaAttachments.java) · [数据结构](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaData.java)
+
+| 玩家属性 | 代码默认值 | 结算用途 |
+| --- | --- | --- |
+| `arcane_renaissance:mana.max_stable` | `10.0` 点 | 稳态有效上限 |
+| `arcane_renaissance:mana.max_dynamic` | `10.0` 点 | 涌态有效上限 |
+| `arcane_renaissance:mana.stable_regen_rate` | `1.0`（100%） | 稳态自然回复倍率 |
+
+Manager 读取应用修饰器后的有效属性。上限下降时裁剪超额储量，上限提高时保留现有储量。自然回复的基础量与攻击获得量定义在代码中。 [属性注册](../../src/main/java/net/aurorisla/renaissance/arcane/registry/ManaAttributes.java)
+
+### 回魔与写入
+
+- **稳态自然回复**由服务端的 `PlayerTickEvent.Post` 驱动，只处理存活玩家。Manager 累计 20 个游戏刻后发起 `gain`，申请量为 `1.0 × 有效倍率`。稳态满时跳过本次回复，后续按相同间隔继续检查。
+- **涌态近战回复**由 `LivingDamageEvent.Post` 驱动。服务端玩家以原版 `PLAYER_ATTACK` 直接使另一生命实体损失生命时，按受伤目标向 `gain` 申请 1 点涌态。攻击上下文包含目标和伤害来源。
+- **`gain` 结算**先检查玩家状态、申请量和剩余容量，再发出可取消、可改写申请量的 `ManaGainEvent.Pre`。事件结束后重新读取储量和上限，将实际增加量限制在剩余容量内。写入成功后发出 `ManaChangedEvent`，原因为 `GAIN`。
+- **`set` 写入**用于指令指定某轨的绝对储量，按该轨有效上限裁剪。储量变化时发出 `ManaChangedEvent`，原因为 `SET`。运行中对已同步储量的上限裁剪使用 `CAPACITY_CLAMP`。变化事件携带前后两个快照，回魔结算还携带来源上下文。
+- **`deduct` 单轨扣除**最多扣到指定轨为零，并返回实际扣除量。发生扣除时发出一次 `DEDUCT` 变化事件。
+- **`consume` 双轨支付**先按调用方指定的优先轨计算扣除，余额不足的部分由另一轨补齐。足额时一次写回两轨并发出一次 `CONSUME` 变化事件，余额不足时保留原值。`canConsume` 使用同一计算逻辑预查，提交时 `consume` 会重新读取当前快照。比较与拆分使用两轨和费用的十进制值，储量仍以 `double` 持久化。
+
+[Mana 事件入口](../../src/main/java/net/aurorisla/renaissance/arcane/event/mana/ManaEvents.java) · [回魔事件](../../src/main/java/net/aurorisla/renaissance/arcane/event/mana/ManaGainEvent.java) · [变动事件](../../src/main/java/net/aurorisla/renaissance/arcane/event/mana/ManaChangedEvent.java)
+
+### 生命周期与同步
+
+| 时机 | 实际行为 |
+| --- | --- |
+| 首次进服或旧档缺少 Attachment | 从有效稳态上限和零涌态初始化 |
+| 重连或服务器重启 | 读取两轨储量，按当前上限裁剪。在线回复计时从读取后的玩家刻开始 |
+| 普通换维度、从末地返回 | 保留储量，标记重发快照 |
+| 死亡后复活 | 清除 Attachment。新玩家首个存活的服务端刻结束时，在装备修饰生效后按有效上限填满稳态、将涌态归零并重新开始计时 |
+
+`ManaManager.tick` 在每个玩家刻结束时比较当前快照和上次发送的快照。登录、换维度和末地返回会标记需要完整快照，死亡复活后会从新数据发送首个快照。`arcane_renaissance:mana_state` S2C Payload 只发送给玩家本人，内容为两轨储量及各自有效上限。客户端缓存供 HUD 读取，断线时清除。 [快照类型](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaSnapshot.java) · [Payload](../../src/main/java/net/aurorisla/renaissance/arcane/network/ManaStatePayload.java)
+
+## ManaManager 方法列表
+
+以下方法均为静态方法，调用在逻辑服务端线程上完成。`ManaPool` 可选 `STABLE` 或 `DYNAMIC`。`ManaSnapshot` 提供 `stable()`、`dynamic()`、`maxStable()`、`maxDynamic()`，也可用 `current(pool)`、`capacity(pool)` 和 `total()` 查询。 [ManaManager 源码](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaManager.java)
+
+| 公开方法 | 返回值 | 职责与约定 |
+| --- | --- | --- |
+| `snapshot(ServerPlayer player)` | `ManaSnapshot` | 从已有 Attachment 读取按有效上限裁剪的两轨视图。缺失时直接返回满稳态、零涌态的默认视图 |
+| `gain(ServerPlayer player, ManaPool pool, double amount, ManaGainContext context)` | `double` | 尝试增加指定轨。`amount` 须为有限正数，经 `ManaGainEvent.Pre` 和容量限制后返回实际增加量。无收益时返回 `0.0` |
+| `set(ServerPlayer player, ManaPool pool, double amount)` | `ManaSnapshot` | 设置指定轨的绝对储量并返回当前快照。超过上限时裁剪。负数或非有限量抛出 `IllegalArgumentException`。对未存活的玩家返回现有快照 |
+| `deduct(ServerPlayer player, ManaPool pool, double amount)` | `double` | 扣除指定轨的储量并返回实际扣除量，余额不足时扣到零。无变化、玩家未存活或 `amount` 不是有限正数时返回 `0.0` |
+| `canConsume(ServerPlayer player, double amount, ManaPool first)` | `boolean` | 按指定优先轨预查当前两轨能否支付全部费用，供界面或施法校验使用 |
+| `consume(ServerPlayer player, double amount, ManaPool first)` | `boolean` | 在当前两轨足额时一次提交全部支付并返回 `true`。存活玩家的零费用请求直接成功。余额不足、玩家未存活、负数或非有限费用时返回 `false` |
+| `tick(ServerPlayer player)` | `void` | 由存活玩家的服务端刻事件调用，执行上限校正、回复计时、自然回复和快照同步 |
+| `requestSnapshot(ServerPlayer player)` | `void` | 清除记录的上次发送快照，下一次存活玩家刻发送完整状态。用于登录、换维度及末地返回 |
+| `resetOnDeath(ServerPlayer player)` | `void` | 由死亡复活事件调用，清除复活玩家的 Mana Attachment，下一次存活玩家刻按有效上限初始化 |
+
+| 私有方法 | 返回值 | 职责 |
+| --- | --- | --- |
+| `updateBalance(ServerPlayer player, ManaData mana, ManaPool pool, ManaSnapshot before, double amount, ManaChangedEvent.Reason reason, @Nullable ManaGainContext context)` | `void` | 计算指定轨的新储量并交给统一写入方法，由 `gain`、`set` 和 `deduct` 共用 |
+| `updateBalances(ServerPlayer player, ManaData mana, ManaSnapshot before, Balances updated, ManaChangedEvent.Reason reason, @Nullable ManaGainContext context)` | `void` | 一次替换两轨储量并发布一次变动事件 |
+| `remainingAfterConsumption(ManaSnapshot before, double amount, ManaPool first)` | `Balances` | 只读计算支付后的两轨余额。余额不足、费用非法或正费用无法形成实际扣减时返回 `null` |
+| `reconcileCapacity(ServerPlayer player, ManaData mana)` | `ManaSnapshot` | 将超额储量裁剪后写回。在已有发送快照的情况下发布 `CAPACITY_CLAMP`，返回校正后的视图 |
+| `isPositiveFinite(double amount)` | `boolean` | 检查原始回魔量和事件改写后的回魔量是否为有限正数 |
+
+## 注册、指令与 HUD 实现
+
+| 位置 | 职责 |
+| --- | --- |
+| [`registry`](../../src/main/java/net/aurorisla/renaissance/arcane/registry) | 注册属性、Attachment、Payload、命令、HUD 和 DataGen Provider。`ArcaneRenaissance` 把公共注册交给 `ArcaneRegistries` |
+| [`event`](../../src/main/java/net/aurorisla/renaissance/arcane/event) | 集中订阅 NeoForge 事件。Mana 的回魔、生命周期监听和自定义事件放在 `event.mana`。HUD 与客户端断线清理只在客户端订阅 |
+| [`ArcaneCommands`](../../src/main/java/net/aurorisla/renaissance/arcane/command/ArcaneCommands.java) | 构造 `/arcane mana` 子树。`/ar` 重定向到同一棵树，两个入口共享权限和反馈 |
+| [`ManaManager`](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaManager.java) | 调用 `snapshot` 读取，调用 `set` 写入指定魔力轨并按有效上限裁剪。确实变动时发布 `ManaChangedEvent`，原有 S2C 快照在玩家刻结束时同步给本人 |
+| [`ManaHud`](../../src/main/java/net/aurorisla/renaissance/arcane/client/ManaHud.java) | 读取客户端快照，在左上角画两行当前量和上限。进入游戏并收到快照后显示，F1 隐藏界面及 F3 调试界面下隐藏。界面和命令共用生成的文本，数值显示至多两位小数 |
+| [`ArcaneLanguageProvider`](../../src/main/java/net/aurorisla/renaissance/arcane/datagen/ArcaneLanguageProvider.java) | 用同一份键定义生成 `en_us.json` 和 `zh_cn.json`。生成文件进入 `src/generated/resources`，资源处理排除 DataGen 的 `.cache` |
+
+属性 ID、`arcane_renaissance:mana` Attachment ID、存档中的 `stable` 与 `dynamic` 字段，以及 `arcane_renaissance:mana_state` Payload 均沿用原值。
+
+## 指令
+
+下表中的 `/arcane` 可换成 `/ar`。目标参数省略时使用命令执行者，独立服控制台需指定在线玩家。
+
+| 指令 | 权限与效果 |
+| --- | --- |
+| `/arcane mana` 或 `/arcane mana get` | 任意玩家查询自己的两轨储量与上限 |
+| `/arcane mana get <player>` | 权限等级 2 查询指定玩家 |
+| `/arcane mana set <stable\|dynamic> <amount> [player]` | 权限等级 2 设置一轨，可填非负小数。超过该轨有效上限时设置到上限 |
+
+更新翻译时运行 `./gradlew runData`，Windows 可用 `.\gradlew.bat runData`。
+
+## 测试报告
+
+Mana 本体验证覆盖近战和横扫回魔、上限裁剪、倍率和事件修改、重连与重启、末地返回及死亡复活。带装备容量加成复活时，服务端和客户端均得到稳态 `24/24`、涌态 `0/10`。 [Mana 本体实测结果](../plan/mana.md#实测结果)
+
+### 扣除与普通支付
+
+2026-11-30，Java 21 离线构建通过，使用 NeoForge 21.1.268 的独立服和真实客户端验证。
+
+| 场景 | 实测结果 |
+| --- | --- |
+| 指定轨扣除 | 涌态从 `3` 扣到 `1.5`，再请求扣 `4` 时实际扣除 `1.5`。每次实际变动只产生一个 `DEDUCT` 事件 |
+| 优先轨与原子写入 | 稳态 `5`、涌态 `3`，优先涌态支付 `7` 后剩稳态 `1`、涌态 `0`。监听器收到一次 `CONSUME`，当时读到的是两轨提交后的快照。客户端收到相同结果。优先稳态支付 `4` 时剩稳态 `1`、涌态 `3` |
+| 预查及失败 | 预查保持余额原样。支付不足、预查后余额下降、当刻有效上限下降和非法费用均保持储量与事件数不变 |
+| 小数与零费用 | 用 `0.3` 和 `0.6` 足额支付 `0.9`。零费用成功并保持储量不变，无法产生实际扣减的正费用返回失败 |
+
+### 指令、DataGen 与 HUD
+
+2026-11-30，在 Minecraft 1.21.1、NeoForge 21.1.268、Java 21 环境验证。使用本机独立服和两个开发客户端，分别启用 `en_us` 与 `zh_cn`。独立服使用前一轮 Mana 验收世界的副本。命令从实际客户端连接或独立服控制台执行，HUD 截图来自游戏渲染帧。临时测试夹具只加入开发启动类路径。
+
+| 场景 | 实测结果 |
+| --- | --- |
+| DataGen 与构建 | `runData --offline` 和 `build --offline` 均通过。两种语言各生成 8 个键，再运行一次生成文件的校验和保持一致。JAR 各包含一份语言文件，`.cache` 和测试夹具均排除 |
+| 查询与权限 | 普通玩家可用两个命令前缀查询自身。实际客户端提交了跨玩家查询和设置请求，服务端拒绝，储量保持原值。提升为 OP 后可查询别的玩家并设置自身 |
+| 控制台写入、精度和边界 | 设置稳态 `3.5`，客户端显示 `3.5/24`。设置涌态 `999` 后显示 `10/10`。输入 `-1` 被拒绝。设置涌态 `2.5` 后触发一次真实近战，涌态变为 `3.5` |
+| HUD 和双客户端隔离 | 英文客户端左上角显示稳态 `3.5/24`、涌态 `3.5/10`。另一客户端用简体中文显示自身的 `10/10` 和 `0/10`，并保持原值。启用 F1 的隐藏界面状态后，两行消失 |
+| 重组前的玩家存档 | 用重组前的玩家数据启动独立服，服务端与客户端首次同步均读到非默认的稳态 `10/20`、涌态 `1/10` |
+
+本机截图位于 `build/mana-validation/run-o5fza3rl` 中的 `ManaA/hud-visible.png`、`ManaA/hud-hidden.png` 和 `ManaB/hud-chinese.png`。

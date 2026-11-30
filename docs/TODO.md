@@ -4,12 +4,12 @@
 
 ## 魔力
 
-- [ ] 魔力注册和 API（双轨储量、存档与同步）
+- [x] 魔力注册和 API（双轨储量、存档与同步）
 - [ ] 魔力超载
 - [ ] 回复和获取规则（自然回复、攻击与受击回魔、支付与返还）
 - [ ] HUD 与美术
 
-[魔力 Design](design/systems/mana.md)
+[魔力 Design](design/systems/mana.md) · [Mana Plan](plan/mana.md)
 
 ## 法术与施法
 

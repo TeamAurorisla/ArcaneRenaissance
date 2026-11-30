@@ -1,0 +1,10 @@
+{
+  "attribute.name.arcane_renaissance.mana.max_dynamic": "涌态魔力上限",
+  "attribute.name.arcane_renaissance.mana.max_stable": "稳态魔力上限",
+  "attribute.name.arcane_renaissance.mana.stable_regen_rate": "稳态魔力回复倍率",
+  "commands.arcane_renaissance.mana.dead_player": "请等玩家复活后再设置魔力。",
+  "commands.arcane_renaissance.mana.get": "%s  |  %s  |  %s",
+  "commands.arcane_renaissance.mana.set": "已设置 %s 的魔力。%s  |  %s",
+  "hud.arcane_renaissance.mana.dynamic": "涌态魔力 %s/%s",
+  "hud.arcane_renaissance.mana.stable": "稳态魔力 %s/%s"
+}

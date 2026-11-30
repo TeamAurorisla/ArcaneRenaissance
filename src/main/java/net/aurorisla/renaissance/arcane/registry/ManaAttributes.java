@@ -1,0 +1,37 @@
+package net.aurorisla.renaissance.arcane.registry;
+
+import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ManaAttributes {
+    private static final DeferredRegister<Attribute> ATTRIBUTES =
+            DeferredRegister.create(Registries.ATTRIBUTE, ArcaneRenaissance.MODID);
+
+    public static final DeferredHolder<Attribute, RangedAttribute> MAX_STABLE = register("mana.max_stable", 10.0);
+    public static final DeferredHolder<Attribute, RangedAttribute> MAX_DYNAMIC = register("mana.max_dynamic", 10.0);
+    public static final DeferredHolder<Attribute, RangedAttribute> STABLE_REGEN_RATE = register("mana.stable_regen_rate", 1.0);
+
+    private ManaAttributes() {}
+
+    static void register(IEventBus modBus) {
+        ATTRIBUTES.register(modBus);
+    }
+
+    private static DeferredHolder<Attribute, RangedAttribute> register(String path, double defaultValue) {
+        return ATTRIBUTES.register(path, () -> new RangedAttribute(
+                "attribute.name." + ArcaneRenaissance.MODID + "." + path, defaultValue, 0.0, 1024.0));
+    }
+
+    public static void addPlayerAttributes(EntityAttributeModificationEvent event) {
+        event.add(EntityType.PLAYER, MAX_STABLE);
+        event.add(EntityType.PLAYER, MAX_DYNAMIC);
+        event.add(EntityType.PLAYER, STABLE_REGEN_RATE);
+    }
+}
