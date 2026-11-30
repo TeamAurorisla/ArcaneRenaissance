@@ -1,0 +1,25 @@
+{
+  "type": "arcane_renaissance:kiln",
+  "ingredients": [
+    {
+      "ingredient": [
+        {
+          "item": "minecraft:raw_copper"
+        },
+        {
+          "item": "minecraft:copper_ingot"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "stack": {
+        "id": "arcane_renaissance:rose_copper_ingot"
+      },
+      "bellows_bonus": true
+    }
+  ],
+  "cooking_time": 200,
+  "experience": 0.7
+}

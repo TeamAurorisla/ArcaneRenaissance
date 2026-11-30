@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "P": {
+      "item": "minecraft:oak_planks"
+    }
+  },
+  "pattern": [
+    "PLP",
+    " L ",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_renaissance:kiln_bellows"
+  }
+}

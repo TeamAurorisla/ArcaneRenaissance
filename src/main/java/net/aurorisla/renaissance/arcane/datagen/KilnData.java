@@ -1,0 +1,104 @@
+package net.aurorisla.renaissance.arcane.datagen;
+
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
+import net.aurorisla.renaissance.arcane.registry.ARBlocks;
+import net.aurorisla.renaissance.arcane.registry.ARItems;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+public final class KilnData {
+    private KilnData() {}
+
+    public static void register(GatherDataEvent event) {
+        var generator = event.getGenerator();
+        var output = generator.getPackOutput();
+        var registries = event.getLookupProvider();
+        if (event.includeClient()) {
+            generator.addProvider(true, new KilnModels(output, event.getExistingFileHelper()));
+        }
+        generator.addProvider(event.includeServer(), new Recipes(output, registries));
+        generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
+                List.of(new LootTableProvider.SubProviderEntry(BlockLoot::new, LootContextParamSets.BLOCK)), registries));
+        generator.addProvider(event.includeServer(), new BlockTagsProvider(output, registries, ArcaneRenaissance.MODID,
+                event.getExistingFileHelper()) {
+            @Override
+            protected void addTags(HolderLookup.Provider lookup) {
+                this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                        .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get());
+            }
+
+            @Override
+            public String getName() {
+                return "Kiln Block Tags";
+            }
+        });
+    }
+
+    private static final class BlockLoot extends BlockLootSubProvider {
+        BlockLoot(HolderLookup.Provider registries) {
+            super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
+        }
+
+        @Override
+        protected void generate() {
+            this.dropOther(ARBlocks.KILN.get(), Items.FURNACE);
+            this.dropSelf(ARBlocks.KILN_CHAMBER.get());
+        }
+
+        @Override
+        protected Iterable<Block> getKnownBlocks() {
+            return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get());
+        }
+    }
+
+    private static final class Recipes extends RecipeProvider {
+        Recipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+            super(output, registries);
+        }
+
+        @Override
+        protected void buildRecipes(RecipeOutput output) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.KILN_CHAMBER)
+                    .pattern("SSS").pattern("S S").pattern("TTT")
+                    .define('S', Items.STONE_BRICKS).define('T', Items.TERRACOTTA)
+                    .unlockedBy("has_terracotta", has(Items.TERRACOTTA)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ARItems.kilnPlugin(KilnPlugin.BELLOWS))
+                    .pattern("PLP").pattern(" L ").pattern(" C ")
+                    .define('P', Items.OAK_PLANKS).define('L', Items.LEATHER).define('C', Items.COPPER_INGOT)
+                    .unlockedBy("has_kiln_chamber", has(ARItems.KILN_CHAMBER)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ARItems.kilnPlugin(KilnPlugin.OBSERVATION_WINDOW))
+                    .pattern(" C ").pattern("CGC").pattern(" C ")
+                    .define('C', Items.COPPER_INGOT).define('G', Items.GLASS_PANE)
+                    .unlockedBy("has_kiln_chamber", has(ARItems.KILN_CHAMBER)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ARItems.kilnPlugin(KilnPlugin.CRUCIBLE))
+                    .pattern("B B").pattern("BBB")
+                    .define('B', Items.BRICK)
+                    .unlockedBy("has_kiln_chamber", has(ARItems.KILN_CHAMBER)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ARItems.kilnPlugin(KilnPlugin.GRATE))
+                    .pattern("III").pattern("BBB")
+                    .define('I', Items.IRON_BARS).define('B', Items.IRON_INGOT)
+                    .unlockedBy("has_kiln_chamber", has(ARItems.KILN_CHAMBER)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ARItems.kilnPlugin(KilnPlugin.REFRACTORY_LINING))
+                    .pattern("BTB").pattern("T T").pattern("BTB")
+                    .define('B', Items.BRICK).define('T', Items.TERRACOTTA)
+                    .unlockedBy("has_kiln_chamber", has(ARItems.KILN_CHAMBER)).save(output);
+        }
+    }
+}

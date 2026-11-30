@@ -1,6 +1,6 @@
 # 技术架构
 
-`item` 与 `block` 的组织方向已确认，工坊设备归入 `block.utility`。注册集中在 `registry`，事件集中在 `event`，语言资源由 DataGen 生成。其余包边界、状态归属和技术选型随系统细化。工程以现有单 NeoForge 项目及 `net.aurorisla.renaissance.arcane` 根包为基线。 [构建配置](../../build.gradle)
+`item` 与 `block` 的组织方向已确认，工坊设备归入 `block.utility`。注册集中在 `registry`，按注册内容使用 `AR` 前缀命名，例如 `ARBlocks` 和 `ARItems`。事件集中在 `event`，语言资源由 DataGen 生成。其余包边界、状态归属和技术选型随系统细化。工程以现有单 NeoForge 项目及 `net.aurorisla.renaissance.arcane` 根包为基线。 [构建配置](../../build.gradle)
 
 ## 代码职责
 
@@ -25,6 +25,8 @@
 新类按职责归属。例如，铜系列方块和对应的 `BlockItem` 分别归 `block` 和 `item`。编纂仪的交互、结构检查、配方处理和库存管理归 `block.utility`。法杖物品在 `item` 接收使用操作，由 `staff` 提供装备属性，再由 `spell` 发起施法。
 
 主入口把注册交给 `registry`，各事件订阅集中在 `event`。`network` 将请求交给领域系统，领域系统持有状态与校验规则。`client` 依赖共享的数据表示，客户端图层由客户端事件注册。联动通过已有领域入口接入，缺少可选模组时使用独立模组的默认行为。 [NeoForge 运行侧](https://docs.neoforged.net/docs/1.21.1/concepts/sides/) · [NeoForge 网络](https://docs.neoforged.net/docs/1.21.1/networking/payload/)
+
+`ARCreativeTabs` 按法术、材料、工具、建筑方块的顺序注册创造栏标签。功能方块及其插件归入工具，原料与加工材料归入材料，建筑方块按系列排列。法术标签从可用法术定义构造符卡和卷轴等物品栈。空标签随首批内容一起出现在创造栏。
 
 ## 状态与数据
 

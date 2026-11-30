@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-public final class ManaAttributes {
+public final class ARAttributes {
     private static final DeferredRegister<Attribute> ATTRIBUTES =
             DeferredRegister.create(Registries.ATTRIBUTE, ArcaneRenaissance.MODID);
 
@@ -18,9 +18,9 @@ public final class ManaAttributes {
     public static final DeferredHolder<Attribute, RangedAttribute> MAX_DYNAMIC = register("mana.max_dynamic", 10.0);
     public static final DeferredHolder<Attribute, RangedAttribute> STABLE_REGEN_RATE = register("mana.stable_regen_rate", 1.0);
 
-    private ManaAttributes() {}
+    private ARAttributes() {}
 
-    static void register(IEventBus modBus) {
+    public static void register(IEventBus modBus) {
         ATTRIBUTES.register(modBus);
     }
 

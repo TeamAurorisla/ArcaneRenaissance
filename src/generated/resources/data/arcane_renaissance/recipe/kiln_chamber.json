@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:stone_bricks"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "S S",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_renaissance:kiln_chamber"
+  }
+}

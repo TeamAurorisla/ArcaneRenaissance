@@ -4,7 +4,7 @@
 
 ### 状态与属性
 
-每个玩家有一个 `arcane_renaissance:mana` Attachment。`ManaData` 的 `Codec` 保存 `stable` 和 `dynamic` 两个 `double` 储量字段，超载时保存剩余游戏刻数。可选的复活标记保证在首个存活刻之前保存的档案仍会完成回满。写入时替换不可变的 `Balances` 记录。自然回复计时器 `regenTicks` 和最近已发送快照 `lastSent` 只在运行时使用。两轨由服务端 `ManaManager` 统一读写。 [Attachment 注册](../../src/main/java/net/aurorisla/renaissance/arcane/registry/ManaAttachments.java) · [数据结构](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaData.java)
+每个玩家有一个 `arcane_renaissance:mana` Attachment。`ManaData` 的 `Codec` 保存 `stable` 和 `dynamic` 两个 `double` 储量字段，超载时保存剩余游戏刻数。可选的复活标记保证在首个存活刻之前保存的档案仍会完成回满。写入时替换不可变的 `Balances` 记录。自然回复计时器 `regenTicks` 和最近已发送快照 `lastSent` 只在运行时使用。两轨由服务端 `ManaManager` 统一读写。 [Attachment 注册](../../src/main/java/net/aurorisla/renaissance/arcane/registry/ARAttachments.java) · [数据结构](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaData.java)
 
 | 玩家属性 | 代码默认值 | 结算用途 |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | `arcane_renaissance:mana.max_dynamic` | `10.0` 点 | 涌态有效上限 |
 | `arcane_renaissance:mana.stable_regen_rate` | `1.0`（100%） | 稳态自然回复倍率 |
 
-Manager 读取应用修饰器后的有效属性。上限下降时裁剪超额储量，上限提高时保留现有储量。自然回复的基础量与攻击获得量定义在代码中。 [属性注册](../../src/main/java/net/aurorisla/renaissance/arcane/registry/ManaAttributes.java)
+Manager 读取应用修饰器后的有效属性。上限下降时裁剪超额储量，上限提高时保留现有储量。自然回复的基础量与攻击获得量定义在代码中。 [属性注册](../../src/main/java/net/aurorisla/renaissance/arcane/registry/ARAttributes.java)
 
 ### 回魔与写入
 
@@ -71,7 +71,7 @@ Manager 读取应用修饰器后的有效属性。上限下降时裁剪超额储
 
 | 位置 | 职责 |
 | --- | --- |
-| [`registry`](../../src/main/java/net/aurorisla/renaissance/arcane/registry) | 注册属性、Attachment、Payload、命令、HUD 和 DataGen Provider。`ArcaneRenaissance` 把公共注册交给 `ArcaneRegistries` |
+| [`registry`](../../src/main/java/net/aurorisla/renaissance/arcane/registry) | `ARAttributes`、`ARAttachments` 等类按内容持有注册定义。主入口和各注册事件调用对应的注册类 |
 | [`event`](../../src/main/java/net/aurorisla/renaissance/arcane/event) | 集中订阅 NeoForge 事件。Mana 的回魔、生命周期监听和自定义事件放在 `event.mana`。HUD 与客户端断线清理只在客户端订阅 |
 | [`ArcaneCommands`](../../src/main/java/net/aurorisla/renaissance/arcane/command/ArcaneCommands.java) | 构造 `/arcane mana` 子树。`/ar` 重定向到同一棵树，两个入口共享权限和反馈 |
 | [`ManaManager`](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaManager.java) | 调用 `snapshot` 读取，调用 `set` 写入指定魔力轨并按有效上限裁剪。确实变动时发布 `ManaChangedEvent`，原有 S2C 快照在玩家刻结束时同步给本人 |

@@ -1,0 +1,57 @@
+package net.aurorisla.renaissance.arcane.datagen;
+
+import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnBlock;
+import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnChamberBlock;
+import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
+import net.aurorisla.renaissance.arcane.registry.ARBlocks;
+import net.aurorisla.renaissance.arcane.registry.ARItems;
+import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+public final class KilnModels extends BlockStateProvider {
+    public KilnModels(PackOutput output, ExistingFileHelper files) {
+        super(output, ArcaneRenaissance.MODID, files);
+    }
+
+    @Override
+    protected void registerStatesAndModels() {
+        ModelFile base = this.models().orientable("kiln", mcLoc("block/stone_bricks"),
+                mcLoc("block/furnace_front"), mcLoc("block/polished_andesite"));
+        ModelFile lit = this.models().orientable("kiln_lit", mcLoc("block/stone_bricks"),
+                mcLoc("block/furnace_front_on"), mcLoc("block/polished_andesite"));
+        this.getVariantBuilder(ARBlocks.KILN.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(KilnBlock.LIT) ? lit : base)
+                .rotationY(((int) state.getValue(KilnBlock.FACING).toYRot() + 180) % 360).build());
+
+        ModelFile chamber = this.models().cubeAll("kiln_chamber", mcLoc("block/polished_andesite"));
+        ModelFile formed = this.models().orientable("kiln_chamber_formed", mcLoc("block/stone_bricks"),
+                mcLoc("block/chiseled_stone_bricks"), mcLoc("block/polished_andesite"));
+        this.getVariantBuilder(ARBlocks.KILN_CHAMBER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(KilnChamberBlock.FORMED) ? formed : chamber)
+                .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build());
+        this.simpleBlockItem(ARBlocks.KILN_CHAMBER.get(), chamber);
+
+        this.itemModels().singleTexture(ARItems.ROSE_COPPER.getId().getPath(),
+                mcLoc("item/generated"), "layer0", mcLoc("item/copper_ingot"));
+        this.itemModels().singleTexture(ARItems.IRIDESCENT_GLASS.getId().getPath(),
+                mcLoc("item/generated"), "layer0", mcLoc("item/amethyst_shard"));
+        this.itemModels().singleTexture(ARItems.BASALT_INGOT.getId().getPath(),
+                mcLoc("item/generated"), "layer0", mcLoc("item/netherite_ingot"));
+        for (KilnPlugin plugin : KilnPlugin.values()) {
+            String texture = switch (plugin) {
+                case BELLOWS -> "item/leather";
+                case OBSERVATION_WINDOW -> "block/glass";
+                case CRUCIBLE -> "item/flower_pot";
+                case GRATE -> "block/iron_bars";
+                case REFRACTORY_LINING -> "item/brick";
+            };
+            this.itemModels().singleTexture(ARItems.kilnPlugin(plugin).getId().getPath(),
+                    mcLoc("item/generated"), "layer0", mcLoc(texture));
+        }
+    }
+}

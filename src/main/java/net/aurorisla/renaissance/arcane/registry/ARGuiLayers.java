@@ -5,10 +5,10 @@ import net.aurorisla.renaissance.arcane.client.ManaHud;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
-public final class ArcaneClientRegistries {
-    private ArcaneClientRegistries() {}
+public final class ARGuiLayers {
+    private ARGuiLayers() {}
 
-    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
+    public static void register(RegisterGuiLayersEvent event) {
         event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "mana_hud"), ManaHud::render);
     }
 }

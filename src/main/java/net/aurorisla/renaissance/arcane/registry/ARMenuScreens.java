@@ -1,0 +1,12 @@
+package net.aurorisla.renaissance.arcane.registry;
+
+import net.aurorisla.renaissance.arcane.client.KilnScreen;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+
+public final class ARMenuScreens {
+    private ARMenuScreens() {}
+
+    public static void register(RegisterMenuScreensEvent event) {
+        event.register(ARMenus.KILN.get(), KilnScreen::new);
+    }
+}

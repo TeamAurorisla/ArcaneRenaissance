@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "pattern": [
+    "III",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_renaissance:kiln_grate"
+  }
+}

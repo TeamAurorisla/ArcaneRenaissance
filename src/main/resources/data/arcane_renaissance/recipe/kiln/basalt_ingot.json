@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/sulfur"
+      }
+    }
+  ],
+  "type": "arcane_renaissance:kiln",
+  "ingredients": [
+    { "ingredient": { "item": "minecraft:basalt" } },
+    { "ingredient": { "item": "minecraft:gold_ingot" } },
+    { "ingredient": { "tag": "c:dusts/sulfur" } }
+  ],
+  "results": [
+    { "stack": { "id": "arcane_renaissance:basalt_ingot" } }
+  ],
+  "required_plugins": ["crucible"],
+  "cooking_time": 300,
+  "experience": 1.0
+}

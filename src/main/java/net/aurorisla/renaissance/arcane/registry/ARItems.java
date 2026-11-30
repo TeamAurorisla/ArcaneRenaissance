@@ -1,0 +1,40 @@
+package net.aurorisla.renaissance.arcane.registry;
+
+import java.util.EnumMap;
+import java.util.Map;
+import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
+import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ARItems {
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ArcaneRenaissance.MODID);
+
+    public static final DeferredItem<BlockItem> KILN_CHAMBER = ITEMS.registerSimpleBlockItem(ARBlocks.KILN_CHAMBER);
+    public static final DeferredItem<Item> ROSE_COPPER = ITEMS.registerSimpleItem("rose_copper_ingot");
+    public static final DeferredItem<Item> IRIDESCENT_GLASS = ITEMS.registerSimpleItem("iridescent_glass");
+    public static final DeferredItem<Item> BASALT_INGOT = ITEMS.registerSimpleItem("basalt_ingot");
+
+    private static final Map<KilnPlugin, DeferredItem<KilnPluginItem>> KILN_PLUGINS = new EnumMap<>(KilnPlugin.class);
+
+    static {
+        for (KilnPlugin plugin : KilnPlugin.values()) {
+            KILN_PLUGINS.put(plugin, ITEMS.register("kiln_" + plugin.getSerializedName(),
+                    () -> new KilnPluginItem(plugin, new Item.Properties())));
+        }
+    }
+
+    private ARItems() {}
+
+    public static DeferredItem<KilnPluginItem> kilnPlugin(KilnPlugin plugin) {
+        return KILN_PLUGINS.get(plugin);
+    }
+
+    public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
+    }
+}

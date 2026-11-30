@@ -8,8 +8,8 @@ import net.aurorisla.renaissance.arcane.event.mana.ManaChangedEvent;
 import net.aurorisla.renaissance.arcane.event.mana.ManaGainEvent;
 import net.aurorisla.renaissance.arcane.mana.ManaData.Balances;
 import net.aurorisla.renaissance.arcane.network.ManaStatePayload;
-import net.aurorisla.renaissance.arcane.registry.ManaAttachments;
-import net.aurorisla.renaissance.arcane.registry.ManaAttributes;
+import net.aurorisla.renaissance.arcane.registry.ARAttachments;
+import net.aurorisla.renaissance.arcane.registry.ARAttributes;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -23,11 +23,11 @@ public final class ManaManager {
 
     /** Reads a player's balances and capacities on the server thread. */
     public static ManaSnapshot snapshot(ServerPlayer player) {
-        ManaData mana = player.getExistingDataOrNull(ManaAttachments.MANA);
+        ManaData mana = player.getExistingDataOrNull(ARAttachments.MANA);
         int overloadSeconds = mana == null ? 0 : ManaOverload.secondsRemaining(mana.overloadTicksRemaining);
-        double maxStable = Math.max(0.0, player.getAttributeValue(ManaAttributes.MAX_STABLE)
+        double maxStable = Math.max(0.0, player.getAttributeValue(ARAttributes.MAX_STABLE)
                 - ManaOverload.stableCapacityPenalty(overloadSeconds));
-        double maxDynamic = player.getAttributeValue(ManaAttributes.MAX_DYNAMIC);
+        double maxDynamic = player.getAttributeValue(ARAttributes.MAX_DYNAMIC);
         if (mana == null || mana.refillOnRespawn) {
             return new ManaSnapshot(maxStable, 0.0, maxStable, maxDynamic, overloadSeconds);
         }
@@ -37,7 +37,7 @@ public final class ManaManager {
 
     /** Returns whether the server is tracking an active overload for this player. */
     public static boolean isOverloaded(ServerPlayer player) {
-        ManaData mana = player.getExistingDataOrNull(ManaAttachments.MANA);
+        ManaData mana = player.getExistingDataOrNull(ARAttachments.MANA);
         return mana != null && mana.overloadTicksRemaining > 0;
     }
 
@@ -46,7 +46,7 @@ public final class ManaManager {
         if (!canChangeMana(player) || !isPositiveFinite(amount)) {
             return 0.0;
         }
-        ManaData mana = player.getData(ManaAttachments.MANA);
+        ManaData mana = player.getData(ARAttachments.MANA);
         ManaSnapshot before = reconcileCapacity(player, mana);
         if (before.current(pool) >= before.capacity(pool)) {
             return 0.0;
@@ -76,7 +76,7 @@ public final class ManaManager {
         if (!canChangeMana(player)) {
             return snapshot(player);
         }
-        ManaData mana = player.getData(ManaAttachments.MANA);
+        ManaData mana = player.getData(ARAttachments.MANA);
         ManaSnapshot before = reconcileCapacity(player, mana);
         double next = Math.max(0.0, Math.min(amount, before.capacity(pool)));
         if (next != before.current(pool)) {
@@ -96,7 +96,7 @@ public final class ManaManager {
         if (next >= current) {
             return 0.0;
         }
-        updateBalance(player, player.getData(ManaAttachments.MANA), pool, before, next,
+        updateBalance(player, player.getData(ARAttachments.MANA), pool, before, next,
                 ManaChangedEvent.Reason.DEDUCT, null);
         return current - next;
     }
@@ -126,7 +126,7 @@ public final class ManaManager {
         ManaSnapshot before = snapshot(player);
         Payment payment = planConsumption(before, amount, first, policy);
         if (amount > 0.0 && payment.remaining() != null) {
-            ManaData mana = player.getData(ManaAttachments.MANA);
+            ManaData mana = player.getData(ARAttachments.MANA);
             if (payment.result() == ManaPaymentResult.OVERLOADED) {
                 mana.overloadTicksRemaining = ManaOverload.DURATION_TICKS;
                 updateBalances(player, mana, before, payment.remaining(), ManaChangedEvent.Reason.OVERLOAD, null);
@@ -138,7 +138,7 @@ public final class ManaManager {
     }
 
     public static void tick(ServerPlayer player) {
-        ManaData mana = player.getData(ManaAttachments.MANA);
+        ManaData mana = player.getData(ARAttachments.MANA);
         if (mana.refillOnRespawn) {
             mana.balances = new Balances(snapshot(player).maxStable(), 0.0);
             mana.refillOnRespawn = false;
@@ -148,7 +148,7 @@ public final class ManaManager {
         reconcileCapacity(player, mana);
         if (++mana.regenTicks >= REGEN_INTERVAL) {
             mana.regenTicks = 0;
-            double rate = player.getAttributeValue(ManaAttributes.STABLE_REGEN_RATE);
+            double rate = player.getAttributeValue(ARAttributes.STABLE_REGEN_RATE);
             gain(player, ManaPool.STABLE, BASE_STABLE_REGEN_PER_SECOND * rate, NATURAL_REGEN);
         }
         ManaSnapshot current = snapshot(player);
@@ -159,7 +159,7 @@ public final class ManaManager {
     }
 
     public static void requestSnapshot(ServerPlayer player) {
-        ManaData mana = player.getExistingDataOrNull(ManaAttachments.MANA);
+        ManaData mana = player.getExistingDataOrNull(ARAttachments.MANA);
         if (mana != null) {
             mana.lastSent = null;
         }
@@ -167,15 +167,15 @@ public final class ManaManager {
 
     public static void resetOnDeath(ServerPlayer player) {
         // The next live player tick initializes the balances after equipment updates.
-        ManaData mana = player.getData(ManaAttachments.MANA);
+        ManaData mana = player.getData(ARAttachments.MANA);
         mana.refillOnRespawn = true;
         mana.regenTicks = 0;
         mana.lastSent = null;
     }
 
     public static void copyOverloadOnDeath(ServerPlayer original, ServerPlayer player) {
-        ManaData previous = original.getExistingDataOrNull(ManaAttachments.MANA);
-        ManaData mana = player.getData(ManaAttachments.MANA);
+        ManaData previous = original.getExistingDataOrNull(ARAttachments.MANA);
+        ManaData mana = player.getData(ARAttachments.MANA);
         mana.overloadTicksRemaining = previous == null ? 0 : previous.overloadTicksRemaining;
         resetOnDeath(player);
     }
@@ -266,7 +266,7 @@ public final class ManaManager {
     }
 
     private static boolean canChangeMana(ServerPlayer player) {
-        ManaData mana = player.getExistingDataOrNull(ManaAttachments.MANA);
+        ManaData mana = player.getExistingDataOrNull(ARAttachments.MANA);
         return player.isAlive() && (mana == null || !mana.refillOnRespawn);
     }
 

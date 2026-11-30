@@ -1,0 +1,27 @@
+{
+  "type": "arcane_renaissance:kiln",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:sand"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:copper_ingot"
+      }
+    }
+  ],
+  "results": [
+    {
+      "stack": {
+        "id": "arcane_renaissance:iridescent_glass"
+      }
+    }
+  ],
+  "required_plugins": [
+    "grate"
+  ],
+  "cooking_time": 200,
+  "experience": 0.1
+}

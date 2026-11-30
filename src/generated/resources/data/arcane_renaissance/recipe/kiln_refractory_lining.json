@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "pattern": [
+    "BTB",
+    "T T",
+    "BTB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_renaissance:kiln_refractory_lining"
+  }
+}
