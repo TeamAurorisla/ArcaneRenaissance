@@ -5,10 +5,13 @@ import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import net.aurorisla.renaissance.arcane.mana.ManaGainContext;
 import net.aurorisla.renaissance.arcane.mana.ManaManager;
+import net.aurorisla.renaissance.arcane.mana.ManaPaymentResult;
 import net.aurorisla.renaissance.arcane.mana.ManaPool;
 import net.aurorisla.renaissance.arcane.mana.ManaSnapshot;
 import net.aurorisla.renaissance.arcane.mana.ManaText;
+import net.aurorisla.renaissance.arcane.mana.OverloadPolicy;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -17,8 +20,10 @@ import net.minecraft.server.level.ServerPlayer;
 
 public final class ArcaneCommands {
     private static final int OP_PERMISSION = 2;
+    private static final String MANA_MESSAGE = "commands.arcane_renaissance.mana.";
     private static final SimpleCommandExceptionType DEAD_PLAYER = new SimpleCommandExceptionType(
-            Component.translatable("commands.arcane_renaissance.mana.dead_player"));
+            Component.translatable(MANA_MESSAGE + "dead_player"));
+    private static final ManaGainContext COMMAND_GAIN = new ManaGainContext(ManaGainContext.Source.EXTERNAL, null, null);
 
     private ArcaneCommands() {}
 
@@ -30,40 +35,108 @@ public final class ArcaneCommands {
                         .then(Commands.argument("player", EntityArgument.player())
                                 .requires(source -> source.hasPermission(OP_PERMISSION))
                                 .executes(ctx -> query(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
-                .then(Commands.literal("set")
+                .then(poolCommand("set", ArcaneCommands::set))
+                .then(poolCommand("add", ArcaneCommands::add))
+                .then(poolCommand("deduct", ArcaneCommands::deduct))
+                .then(poolCommand("consume", ArcaneCommands::consume))
+                .then(Commands.literal("overload")
                         .requires(source -> source.hasPermission(OP_PERMISSION))
-                        .then(setPool("stable", ManaPool.STABLE))
-                        .then(setPool("dynamic", ManaPool.DYNAMIC))));
+                        .executes(ctx -> overload(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> overload(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"))))));
     }
 
-    private static LiteralArgumentBuilder<CommandSourceStack> setPool(String name, ManaPool pool) {
+    private static LiteralArgumentBuilder<CommandSourceStack> poolCommand(String name, PoolCommand command) {
+        return Commands.literal(name)
+                .requires(source -> source.hasPermission(OP_PERMISSION))
+                .then(poolArgument("stable", ManaPool.STABLE, command))
+                .then(poolArgument("dynamic", ManaPool.DYNAMIC, command));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> poolArgument(String name, ManaPool pool, PoolCommand command) {
         return Commands.literal(name).then(Commands.argument("amount", DoubleArgumentType.doubleArg(0.0))
-                .executes(ctx -> set(ctx.getSource(), ctx.getSource().getPlayerOrException(), pool,
+                .executes(ctx -> command.run(ctx.getSource(), ctx.getSource().getPlayerOrException(), pool,
                         DoubleArgumentType.getDouble(ctx, "amount")))
                 .then(Commands.argument("player", EntityArgument.player())
-                        .executes(ctx -> set(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), pool,
+                        .executes(ctx -> command.run(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), pool,
                                 DoubleArgumentType.getDouble(ctx, "amount")))));
     }
 
     private static int query(CommandSourceStack source, ServerPlayer target) {
         ManaSnapshot snapshot = ManaManager.snapshot(target);
-        sendState(source, target, snapshot, "commands.arcane_renaissance.mana.get", false);
+        sendState(source, target, snapshot, MANA_MESSAGE + "get", false);
         return Command.SINGLE_SUCCESS;
     }
 
     private static int set(CommandSourceStack source, ServerPlayer target, ManaPool pool, double amount)
             throws CommandSyntaxException {
+        requireAlive(target);
+        ManaSnapshot snapshot = ManaManager.set(target, pool, amount);
+        sendState(source, target, snapshot, MANA_MESSAGE + "set", true);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int add(CommandSourceStack source, ServerPlayer target, ManaPool pool, double amount)
+            throws CommandSyntaxException {
+        requireAlive(target);
+        double added = ManaManager.gain(target, pool, amount, COMMAND_GAIN);
+        sendAdjustment(source, target, added, MANA_MESSAGE + "add");
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int deduct(CommandSourceStack source, ServerPlayer target, ManaPool pool, double amount)
+            throws CommandSyntaxException {
+        requireAlive(target);
+        double deducted = ManaManager.deduct(target, pool, amount);
+        sendAdjustment(source, target, deducted, MANA_MESSAGE + "deduct");
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int consume(CommandSourceStack source, ServerPlayer target, ManaPool first, double amount)
+            throws CommandSyntaxException {
+        requireAlive(target);
+        ManaPaymentResult result = ManaManager.consume(target, amount, first, OverloadPolicy.ALLOW_OVERLOAD);
+        String key = MANA_MESSAGE + switch (result) {
+            case NORMAL -> "consume";
+            case OVERLOADED -> "overloaded";
+            case INSUFFICIENT -> "insufficient";
+            case OVERLOAD_ACTIVE -> "overload_active";
+            case INVALID -> "invalid_payment";
+        };
+        if (result == ManaPaymentResult.NORMAL || result == ManaPaymentResult.OVERLOADED) {
+            sendState(source, target, ManaManager.snapshot(target), key, true);
+            return Command.SINGLE_SUCCESS;
+        }
+
+        source.sendFailure(Component.translatable(key, target.getDisplayName()));
+        return 0;
+    }
+
+    private static int overload(CommandSourceStack source, ServerPlayer target) throws CommandSyntaxException {
+        double cost = ManaManager.snapshot(target).total() + 1.0;
+        return consume(source, target, ManaPool.STABLE, cost);
+    }
+
+    private static void requireAlive(ServerPlayer target) throws CommandSyntaxException {
         if (!target.isAlive()) {
             throw DEAD_PLAYER.create();
         }
-        ManaSnapshot snapshot = ManaManager.set(target, pool, amount);
-        sendState(source, target, snapshot, "commands.arcane_renaissance.mana.set", true);
-        return Command.SINGLE_SUCCESS;
+    }
+
+    private static void sendAdjustment(CommandSourceStack source, ServerPlayer target, double changed, String key) {
+        ManaSnapshot snapshot = ManaManager.snapshot(target);
+        source.sendSuccess(() -> Component.translatable(key, target.getDisplayName(), ManaText.formatAmount(changed),
+                ManaText.stable(snapshot), ManaText.dynamic(snapshot)), true);
     }
 
     private static void sendState(CommandSourceStack source, ServerPlayer target, ManaSnapshot snapshot, String key,
                                   boolean broadcastToOps) {
         source.sendSuccess(() -> Component.translatable(key, target.getDisplayName(), ManaText.stable(snapshot),
                 ManaText.dynamic(snapshot)), broadcastToOps);
+    }
+
+    @FunctionalInterface
+    private interface PoolCommand {
+        int run(CommandSourceStack source, ServerPlayer target, ManaPool pool, double amount) throws CommandSyntaxException;
     }
 }

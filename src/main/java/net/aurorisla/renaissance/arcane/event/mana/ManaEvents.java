@@ -44,13 +44,17 @@ public final class ManaEvents {
     }
 
     @SubscribeEvent
+    public static void onClone(PlayerEvent.Clone event) {
+        if (event.isWasDeath() && event.getOriginal() instanceof ServerPlayer original
+                && event.getEntity() instanceof ServerPlayer player) {
+            ManaManager.copyOverloadOnDeath(original, player);
+        }
+    }
+
+    @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            if (event.isEndConquered()) {
-                ManaManager.requestSnapshot(player);
-            } else {
-                ManaManager.resetOnDeath(player);
-            }
+            ManaManager.requestSnapshot(player);
         }
     }
 

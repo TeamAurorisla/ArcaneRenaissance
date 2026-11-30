@@ -10,15 +10,19 @@ public final class ManaText {
 
     public static Component stable(ManaSnapshot snapshot) {
         return Component.translatable("hud.arcane_renaissance.mana.stable",
-                format(snapshot.stable()), format(snapshot.maxStable()));
+                formatAmount(snapshot.stable()), formatAmount(snapshot.maxStable()));
     }
 
     public static Component dynamic(ManaSnapshot snapshot) {
         return Component.translatable("hud.arcane_renaissance.mana.dynamic",
-                format(snapshot.dynamic()), format(snapshot.maxDynamic()));
+                formatAmount(snapshot.dynamic()), formatAmount(snapshot.maxDynamic()));
     }
 
-    private static String format(double amount) {
+    public static Component overload(ManaSnapshot snapshot) {
+        return Component.translatable("hud.arcane_renaissance.mana.overload", snapshot.overloadSecondsRemaining());
+    }
+
+    public static String formatAmount(double amount) {
         return BigDecimal.valueOf(amount).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
     }
 }

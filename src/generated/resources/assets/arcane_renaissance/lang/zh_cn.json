@@ -2,9 +2,17 @@
   "attribute.name.arcane_renaissance.mana.max_dynamic": "涌态魔力上限",
   "attribute.name.arcane_renaissance.mana.max_stable": "稳态魔力上限",
   "attribute.name.arcane_renaissance.mana.stable_regen_rate": "稳态魔力回复倍率",
-  "commands.arcane_renaissance.mana.dead_player": "请等玩家复活后再设置魔力。",
+  "commands.arcane_renaissance.mana.add": "%s 获得了 %s 点魔力。%s  |  %s",
+  "commands.arcane_renaissance.mana.consume": "%s 已支付魔力费用。%s  |  %s",
+  "commands.arcane_renaissance.mana.dead_player": "请等玩家复活后再调整魔力。",
+  "commands.arcane_renaissance.mana.deduct": "%s 被扣除了 %s 点魔力。%s  |  %s",
   "commands.arcane_renaissance.mana.get": "%s  |  %s  |  %s",
+  "commands.arcane_renaissance.mana.insufficient": "%s 的魔力不足。",
+  "commands.arcane_renaissance.mana.invalid_payment": "%s 无法支付这笔魔力费用。",
+  "commands.arcane_renaissance.mana.overload_active": "%s 已处于魔力超载状态。",
+  "commands.arcane_renaissance.mana.overloaded": "%s 已通过魔力超载支付费用。%s  |  %s",
   "commands.arcane_renaissance.mana.set": "已设置 %s 的魔力。%s  |  %s",
   "hud.arcane_renaissance.mana.dynamic": "涌态魔力 %s/%s",
+  "hud.arcane_renaissance.mana.overload": "超载剩余 %s 秒",
   "hud.arcane_renaissance.mana.stable": "稳态魔力 %s/%s"
 }

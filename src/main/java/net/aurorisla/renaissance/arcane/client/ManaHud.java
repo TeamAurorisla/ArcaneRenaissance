@@ -17,9 +17,12 @@ public final class ManaHud {
             return;
         }
         ClientManaState.current().ifPresent(snapshot -> {
+            int lineSpacing = minecraft.font.lineHeight + 2;
             graphics.drawString(minecraft.font, ManaText.stable(snapshot), MARGIN, MARGIN, COLOR);
-            graphics.drawString(minecraft.font, ManaText.dynamic(snapshot), MARGIN,
-                    MARGIN + minecraft.font.lineHeight + 2, COLOR);
+            graphics.drawString(minecraft.font, ManaText.dynamic(snapshot), MARGIN, MARGIN + lineSpacing, COLOR);
+            if (snapshot.overloaded()) {
+                graphics.drawString(minecraft.font, ManaText.overload(snapshot), MARGIN, MARGIN + lineSpacing * 2, COLOR);
+            }
         });
     }
 }

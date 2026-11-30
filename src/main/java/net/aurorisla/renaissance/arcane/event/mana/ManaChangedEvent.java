@@ -7,7 +7,7 @@ import net.aurorisla.renaissance.arcane.mana.ManaSnapshot;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.Event;
 
-/** Fired on the game bus on the server thread after a balance changes during play. */
+/** Fired on the game bus on the server thread after a balance changes or overload starts. */
 public final class ManaChangedEvent extends Event {
     private final ServerPlayer player;
     private final ManaSnapshot before;
@@ -50,6 +50,7 @@ public final class ManaChangedEvent extends Event {
         SET,
         DEDUCT,
         CONSUME,
+        OVERLOAD,
         CAPACITY_CLAMP
     }
 }

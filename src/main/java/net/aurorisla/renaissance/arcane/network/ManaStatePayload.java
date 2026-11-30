@@ -18,6 +18,7 @@ public record ManaStatePayload(ManaSnapshot snapshot) implements CustomPacketPay
             ByteBufCodecs.DOUBLE, ManaSnapshot::dynamic,
             ByteBufCodecs.DOUBLE, ManaSnapshot::maxStable,
             ByteBufCodecs.DOUBLE, ManaSnapshot::maxDynamic,
+            ByteBufCodecs.VAR_INT, ManaSnapshot::overloadSecondsRemaining,
             ManaSnapshot::new);
     public static final StreamCodec<ByteBuf, ManaStatePayload> CODEC =
             SNAPSHOT_CODEC.map(ManaStatePayload::new, ManaStatePayload::snapshot);

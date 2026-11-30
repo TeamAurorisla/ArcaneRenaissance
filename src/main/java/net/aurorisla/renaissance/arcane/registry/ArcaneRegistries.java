@@ -20,7 +20,7 @@ public final class ArcaneRegistries {
     }
 
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(ManaStatePayload.TYPE, ManaStatePayload.CODEC,
+        event.registrar("2").playToClient(ManaStatePayload.TYPE, ManaStatePayload.CODEC,
                 (payload, context) -> ClientManaState.update(payload.snapshot()));
     }
 
