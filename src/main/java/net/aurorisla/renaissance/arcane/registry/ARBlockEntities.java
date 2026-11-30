@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnBlockEntity;
+import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +15,8 @@ public final class ARBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KilnBlockEntity>> KILN =
             BLOCK_ENTITIES.register("kiln", () -> BlockEntityType.Builder.of(KilnBlockEntity::new, ARBlocks.KILN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MortarBlockEntity>> MORTAR =
+            BLOCK_ENTITIES.register("mortar", () -> BlockEntityType.Builder.of(MortarBlockEntity::new, ARBlocks.MORTAR.get()).build(null));
 
     private ARBlockEntities() {}
 

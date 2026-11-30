@@ -4,6 +4,8 @@
   "attribute.name.arcane_renaissance.mana.stable_regen_rate": "Stable Mana Recovery Rate",
   "block.arcane_renaissance.kiln": "Kiln",
   "block.arcane_renaissance.kiln_chamber": "Kiln Chamber",
+  "block.arcane_renaissance.mortar": "Mortar",
+  "block.arcane_renaissance.mortar.full": "The mortar has no room for this material.",
   "commands.arcane_renaissance.mana.add": "%s gained %s mana. %s  |  %s",
   "commands.arcane_renaissance.mana.consume": "%s paid the mana cost. %s  |  %s",
   "commands.arcane_renaissance.mana.dead_player": "Wait for the player to respawn before changing mana.",

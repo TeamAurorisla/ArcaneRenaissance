@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnRecipe;
+import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +15,8 @@ public final class ARRecipeTypes {
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<KilnRecipe>> KILN =
             RECIPE_TYPES.register("kiln", RecipeType::simple);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MortarRecipe>> MORTAR =
+            RECIPE_TYPES.register("mortar", RecipeType::simple);
 
     private ARRecipeTypes() {}
 

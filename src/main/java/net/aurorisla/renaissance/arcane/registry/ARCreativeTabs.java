@@ -32,6 +32,7 @@ public final class ARCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TOOLS = TABS.register("tools", id ->
             tab(id, () -> ARItems.KILN_CHAMBER.get().getDefaultInstance(), MATERIALS.getId())
                     .displayItems((parameters, output) -> {
+                        output.accept(ARItems.MORTAR.get());
                         output.accept(ARItems.KILN_CHAMBER.get());
                         for (KilnPlugin plugin : KilnPlugin.values()) {
                             output.accept(ARItems.kilnPlugin(plugin).get());

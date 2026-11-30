@@ -15,6 +15,7 @@ public final class ARItems {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ArcaneRenaissance.MODID);
 
     public static final DeferredItem<BlockItem> KILN_CHAMBER = ITEMS.registerSimpleBlockItem(ARBlocks.KILN_CHAMBER);
+    public static final DeferredItem<BlockItem> MORTAR = ITEMS.registerSimpleBlockItem(ARBlocks.MORTAR);
     public static final DeferredItem<Item> ROSE_COPPER = ITEMS.registerSimpleItem("rose_copper_ingot");
     public static final DeferredItem<Item> IRIDESCENT_GLASS = ITEMS.registerSimpleItem("iridescent_glass");
     public static final DeferredItem<Item> BASALT_INGOT = ITEMS.registerSimpleItem("basalt_ingot");

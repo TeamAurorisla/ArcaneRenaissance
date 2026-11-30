@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnRecipe;
+import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +15,8 @@ public final class ARRecipeSerializers {
 
     public static final DeferredHolder<RecipeSerializer<?>, KilnRecipe.Serializer> KILN =
             RECIPE_SERIALIZERS.register("kiln", KilnRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, MortarRecipe.Serializer> MORTAR =
+            RECIPE_SERIALIZERS.register("mortar", MortarRecipe.Serializer::new);
 
     private ARRecipeSerializers() {}
 

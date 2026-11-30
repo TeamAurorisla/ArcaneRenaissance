@@ -9,17 +9,40 @@ import net.aurorisla.renaissance.arcane.registry.ARItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-public final class KilnModels extends BlockStateProvider {
-    public KilnModels(PackOutput output, ExistingFileHelper files) {
+public final class WorkshopModels extends BlockStateProvider {
+    public WorkshopModels(PackOutput output, ExistingFileHelper files) {
         super(output, ArcaneRenaissance.MODID, files);
     }
 
     @Override
     protected void registerStatesAndModels() {
+        this.mortar();
+        this.kiln();
+    }
+
+    private void mortar() {
+        BlockModelBuilder model = this.models().withExistingParent("mortar", mcLoc("block/block"))
+                .texture("stone", mcLoc("block/polished_andesite"))
+                .texture("particle", "#stone");
+        stoneElement(model, 2, 0, 2, 14, 3, 14);
+        stoneElement(model, 2, 3, 2, 14, 7, 4);
+        stoneElement(model, 2, 3, 12, 14, 7, 14);
+        stoneElement(model, 2, 3, 4, 4, 7, 12);
+        stoneElement(model, 12, 3, 4, 14, 7, 12);
+        this.simpleBlock(ARBlocks.MORTAR.get(), model);
+        this.simpleBlockItem(ARBlocks.MORTAR.get(), model);
+    }
+
+    private static void stoneElement(BlockModelBuilder model, int x, int y, int z, int endX, int endY, int endZ) {
+        model.element().from(x, y, z).to(endX, endY, endZ).allFaces((direction, face) -> face.texture("#stone")).end();
+    }
+
+    private void kiln() {
         ModelFile base = this.models().orientable("kiln", mcLoc("block/stone_bricks"),
                 mcLoc("block/furnace_front"), mcLoc("block/polished_andesite"));
         ModelFile lit = this.models().orientable("kiln_lit", mcLoc("block/stone_bricks"),

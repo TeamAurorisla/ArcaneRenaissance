@@ -3,6 +3,7 @@ package net.aurorisla.renaissance.arcane.registry;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnChamberBlock;
+import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -16,6 +17,8 @@ public final class ARBlocks {
             () -> new KilnBlock(stoneProperties().lightLevel(state -> state.getValue(KilnBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<KilnChamberBlock> KILN_CHAMBER = BLOCKS.register("kiln_chamber",
             () -> new KilnChamberBlock(stoneProperties()));
+    public static final DeferredBlock<MortarBlock> MORTAR = BLOCKS.register("mortar",
+            () -> new MortarBlock(stoneProperties().noOcclusion()));
 
     private ARBlocks() {}
 

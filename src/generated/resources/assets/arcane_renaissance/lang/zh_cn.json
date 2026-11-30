@@ -4,6 +4,8 @@
   "attribute.name.arcane_renaissance.mana.stable_regen_rate": "稳态魔力回复倍率",
   "block.arcane_renaissance.kiln": "窑炉",
   "block.arcane_renaissance.kiln_chamber": "窑室",
+  "block.arcane_renaissance.mortar": "研钵",
+  "block.arcane_renaissance.mortar.full": "研钵放不下这种材料了。",
   "commands.arcane_renaissance.mana.add": "%s 获得了 %s 点魔力。%s  |  %s",
   "commands.arcane_renaissance.mana.consume": "%s 已支付魔力费用。%s  |  %s",
   "commands.arcane_renaissance.mana.dead_player": "请等玩家复活后再调整魔力。",

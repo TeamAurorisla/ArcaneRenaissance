@@ -1,7 +1,7 @@
 package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.datagen.ArcaneLanguageProvider;
-import net.aurorisla.renaissance.arcane.datagen.KilnData;
+import net.aurorisla.renaissance.arcane.datagen.WorkshopData;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class ARDataProviders {
@@ -12,6 +12,6 @@ public final class ARDataProviders {
         for (ArcaneLanguageProvider.Locale locale : ArcaneLanguageProvider.Locale.values()) {
             generator.addProvider(event.includeClient(), new ArcaneLanguageProvider(generator.getPackOutput(), locale));
         }
-        KilnData.register(event);
+        WorkshopData.register(event);
     }
 }

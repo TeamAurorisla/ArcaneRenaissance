@@ -39,6 +39,8 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
                 "请等玩家复活后再调整魔力。");
         addPair(ARBlocks.KILN.get().getDescriptionId(), "Kiln", "窑炉");
         addPair(ARBlocks.KILN_CHAMBER.get().getDescriptionId(), "Kiln Chamber", "窑室");
+        addPair(ARBlocks.MORTAR.get().getDescriptionId(), "Mortar", "研钵");
+        addPair("block.arcane_renaissance.mortar.full", "The mortar has no room for this material.", "研钵放不下这种材料了。");
         addPair(ARItems.ROSE_COPPER.get().getDescriptionId(), "Rose Copper Ingot", "紫铜锭");
         addPair(ARItems.IRIDESCENT_GLASS.get().getDescriptionId(), "Iridescent Glass", "琉璃");
         addPair(ARItems.BASALT_INGOT.get().getDescriptionId(), "Basalt Ingot", "玄武锭");

@@ -16,6 +16,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -23,15 +24,15 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-public final class KilnData {
-    private KilnData() {}
+public final class WorkshopData {
+    private WorkshopData() {}
 
     public static void register(GatherDataEvent event) {
         var generator = event.getGenerator();
         var output = generator.getPackOutput();
         var registries = event.getLookupProvider();
         if (event.includeClient()) {
-            generator.addProvider(true, new KilnModels(output, event.getExistingFileHelper()));
+            generator.addProvider(true, new WorkshopModels(output, event.getExistingFileHelper()));
         }
         generator.addProvider(event.includeServer(), new Recipes(output, registries));
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
@@ -41,12 +42,12 @@ public final class KilnData {
             @Override
             protected void addTags(HolderLookup.Provider lookup) {
                 this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                        .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get());
+                        .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get());
             }
 
             @Override
             public String getName() {
-                return "Kiln Block Tags";
+                return "Workshop Block Tags";
             }
         });
     }
@@ -60,11 +61,12 @@ public final class KilnData {
         protected void generate() {
             this.dropOther(ARBlocks.KILN.get(), Items.FURNACE);
             this.dropSelf(ARBlocks.KILN_CHAMBER.get());
+            this.dropSelf(ARBlocks.MORTAR.get());
         }
 
         @Override
         protected Iterable<Block> getKnownBlocks() {
-            return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get());
+            return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get());
         }
     }
 
@@ -75,6 +77,10 @@ public final class KilnData {
 
         @Override
         protected void buildRecipes(RecipeOutput output) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.MORTAR)
+                    .pattern("S S").pattern("PSP")
+                    .define('S', Items.COBBLESTONE).define('P', ItemTags.PLANKS)
+                    .unlockedBy("has_cobblestone", has(Items.COBBLESTONE)).save(output);
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.KILN_CHAMBER)
                     .pattern("SSS").pattern("S S").pattern("TTT")
                     .define('S', Items.STONE_BRICKS).define('T', Items.TERRACOTTA)
