@@ -17,6 +17,12 @@ import net.minecraft.world.entity.player.Inventory;
 public final class KilnScreen extends AbstractContainerScreen<KilnMenu> {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "textures/gui/kiln.png");
+    private static final int PANEL_WIDTH = 176;
+    private static final int PANEL_HEIGHT = 195;
+    private static final int PLUGIN_PANEL_WIDTH = 27;
+    private static final int PLUGIN_PANEL_TOP = 24;
+    private static final int PLUGIN_PANEL_HEIGHT = 85;
+    private static final int SPRITE_ROW_Y = 196;
     private static final int PLUGIN_BUTTON_X = 176;
     private static final int PLUGIN_BUTTON_Y = 3;
     private static final int PLUGIN_BUTTON_ACTIVE_TEXTURE_X = 200;
@@ -27,8 +33,8 @@ public final class KilnScreen extends AbstractContainerScreen<KilnMenu> {
 
     public KilnScreen(KilnMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        this.imageWidth = 203;
-        this.imageHeight = 198;
+        this.imageWidth = PANEL_WIDTH + PLUGIN_PANEL_WIDTH;
+        this.imageHeight = PANEL_HEIGHT;
         this.titleLabelX = 6;
         this.titleLabelY = 3;
     }
@@ -45,7 +51,7 @@ public final class KilnScreen extends AbstractContainerScreen<KilnMenu> {
                 int textureX = expanded ? PLUGIN_BUTTON_ACTIVE_TEXTURE_X : PLUGIN_BUTTON_X;
                 graphics.blit(TEXTURE, this.getX(), this.getY(), textureX, PLUGIN_BUTTON_Y, this.getWidth(), this.getHeight());
                 if (expanded) {
-                    graphics.blit(TEXTURE, this.getX() + 4, this.getY() + 5, 86, 200, 12, 12);
+                    graphics.blit(TEXTURE, this.getX() + 4, this.getY() + 5, 86, SPRITE_ROW_Y, 12, 12);
                 }
             }
 
@@ -77,22 +83,23 @@ public final class KilnScreen extends AbstractContainerScreen<KilnMenu> {
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, 175, 198);
+        graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, PANEL_WIDTH, PANEL_HEIGHT);
         if (this.menu.arePluginSlotsVisible()) {
-            graphics.blit(TEXTURE, this.leftPos + 175, this.topPos + 24, 175, 24, 28, 84);
+            graphics.blit(TEXTURE, this.leftPos + PANEL_WIDTH, this.topPos + PLUGIN_PANEL_TOP,
+                    PANEL_WIDTH, PLUGIN_PANEL_TOP, PLUGIN_PANEL_WIDTH, PLUGIN_PANEL_HEIGHT);
         }
         if (!this.menu.hasCrucible()) {
             graphics.blit(TEXTURE, this.leftPos + CRUCIBLE_MASK_X, this.topPos + CRUCIBLE_MASK_Y,
-                    1, 200, CRUCIBLE_MASK_WIDTH, CRUCIBLE_MASK_HEIGHT);
+                    1, SPRITE_ROW_Y, CRUCIBLE_MASK_WIDTH, CRUCIBLE_MASK_HEIGHT);
         }
 
         int flame = Mth.ceil(this.menu.burnProgress() * 14);
         if (flame > 0) {
-            graphics.blit(TEXTURE, this.leftPos + 34, this.topPos + 76 - flame, 70, 214 - flame, 16, flame);
+            graphics.blit(TEXTURE, this.leftPos + 34, this.topPos + 72 - flame, 70, SPRITE_ROW_Y + 14 - flame, 16, flame);
         }
         int progress = Mth.ceil(this.menu.cookProgress() * 31);
         if (progress > 0) {
-            graphics.blit(TEXTURE, this.leftPos + 73, this.topPos + 30, 38, 200, progress, 14);
+            graphics.blit(TEXTURE, this.leftPos + 73, this.topPos + 30, 38, SPRITE_ROW_Y, progress, 14);
         }
     }
 }

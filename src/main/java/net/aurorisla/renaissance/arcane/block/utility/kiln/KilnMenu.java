@@ -50,7 +50,7 @@ public final class KilnMenu extends AbstractContainerMenu {
                 }
             });
         }
-        this.addSlot(new Slot(kiln, KilnBlockEntity.FUEL, 34, 79) {
+        this.addSlot(new Slot(kiln, KilnBlockEntity.FUEL, 34, 75) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return KilnBlockEntity.fuelTime(stack) > 0 || stack.is(Items.BUCKET);
@@ -102,11 +102,11 @@ public final class KilnMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                this.addSlot(new Slot(playerInventory, row * 9 + column + 9, 8 + column * 18, 117 + row * 18));
+                this.addSlot(new Slot(playerInventory, row * 9 + column + 9, 8 + column * 18, 113 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            this.addSlot(new Slot(playerInventory, column, 8 + column * 18, 175));
+            this.addSlot(new Slot(playerInventory, column, 8 + column * 18, 171));
         }
         this.addDataSlots(data);
     }
