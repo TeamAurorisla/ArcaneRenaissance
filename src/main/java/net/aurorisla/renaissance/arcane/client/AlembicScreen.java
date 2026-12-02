@@ -1,8 +1,8 @@
 package net.aurorisla.renaissance.arcane.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicMenu;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
 
 public final class AlembicScreen extends AbstractContainerScreen<AlembicMenu> {
     private static final String TOOLTIP = "container.arcane_renaissance.alembic.";
@@ -39,7 +38,6 @@ public final class AlembicScreen extends AbstractContainerScreen<AlembicMenu> {
     private static final int TUBE_WIDTH = 4;
     private static final int TUBE_HEIGHT = 14;
     private static final int TUBE_TEXTURE_X = 194;
-    private static final int TOOLTIP_MATERIAL_LIMIT = 8;
     private final AlembicLiquidRenderer liquid = new AlembicLiquidRenderer();
 
     public AlembicScreen(AlembicMenu menu, Inventory inventory, Component title) {
@@ -121,32 +119,21 @@ public final class AlembicScreen extends AbstractContainerScreen<AlembicMenu> {
         super.render(graphics, mouseX, mouseY, partialTick);
         this.renderTooltip(graphics, mouseX, mouseY);
         if (this.isHovering(TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {
-            graphics.renderComponentTooltip(this.font, this.tankTooltip(), mouseX, mouseY);
+            this.renderTankTooltip(graphics, mouseX, mouseY);
         }
     }
 
-    private List<Component> tankTooltip() {
+    private void renderTankTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         var view = this.menu.view();
-        List<Component> lines = new ArrayList<>();
-        lines.add(view.solvent().isEmpty() ? Component.translatable(TOOLTIP + "empty")
-                : Component.translatable(TOOLTIP + "solvent", view.solvent().getHoverName(), view.solvent().getAmount()));
-        if (!view.materials().isEmpty()) {
-            lines.add(Component.translatable(TOOLTIP + "materials"));
-            for (ItemStack material : view.materials().subList(0, Math.min(view.materials().size(), TOOLTIP_MATERIAL_LIMIT))) {
-                lines.add(Component.translatable(TOOLTIP + "stack", material.getHoverName(), material.getCount()));
-            }
-            int remaining = view.materials().size() - TOOLTIP_MATERIAL_LIMIT;
-            if (remaining > 0) {
-                lines.add(Component.translatable(TOOLTIP + "more_materials", remaining));
-            }
+        Component solvent = view.solvent().isEmpty() ? Component.translatable(TOOLTIP + "empty")
+                : Component.translatable(TOOLTIP + "solvent", view.solvent().getHoverName(), view.solvent().getAmount());
+        if (view.materials().isEmpty() && view.results().isEmpty()) {
+            graphics.renderTooltip(this.font, solvent, mouseX, mouseY);
+        } else {
+            graphics.renderTooltip(this.font, List.of(solvent),
+                    Optional.of(new AlembicTankTooltip(view.materials(), view.results(), graphics.guiWidth(), graphics.guiHeight())),
+                    mouseX, mouseY);
         }
-        if (!view.results().isEmpty()) {
-            lines.add(Component.translatable(TOOLTIP + "results"));
-            for (ItemStack result : view.results()) {
-                lines.add(Component.translatable(TOOLTIP + "stack", result.getHoverName(), result.getCount()));
-            }
-        }
-        return lines;
     }
 
     @Override

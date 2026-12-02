@@ -6,6 +6,7 @@ import net.aurorisla.renaissance.arcane.client.MortarGrindInput;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntityRenderers;
 import net.aurorisla.renaissance.arcane.registry.ARGuiLayers;
 import net.aurorisla.renaissance.arcane.registry.ARMenuScreens;
+import net.aurorisla.renaissance.arcane.registry.ARTooltipComponents;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -14,6 +15,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid = ArcaneRenaissance.MODID, value = Dist.CLIENT)
@@ -28,6 +30,11 @@ public final class ArcaneClientEvents {
     @SubscribeEvent
     public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
         ARMenuScreens.register(event);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
+        ARTooltipComponents.register(event);
     }
 
     @SubscribeEvent

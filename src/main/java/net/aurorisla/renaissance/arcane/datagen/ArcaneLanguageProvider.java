@@ -62,7 +62,6 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         addPair("container.arcane_renaissance.alembic.solvent", "%1$s  %2$s / 2,000 mB", "%1$s  %2$s / 2,000 mB");
         addPair("container.arcane_renaissance.alembic.materials", "Materials", "已投原料");
         addPair("container.arcane_renaissance.alembic.results", "Next batch", "预计下批产物");
-        addPair("container.arcane_renaissance.alembic.stack", "%1$s × %2$s", "%1$s × %2$s");
         addPair("container.arcane_renaissance.alembic.more_materials", "And %s more", "另有 %s 种原料");
         addPair(ARCreativeTabs.titleKey(ARCreativeTabs.SPELLS.getId()), "Arcane Renaissance | Spells", "奥法新生 | 法术");
         addPair(ARCreativeTabs.titleKey(ARCreativeTabs.MATERIALS.getId()), "Arcane Renaissance | Materials", "奥法新生 | 材料");
