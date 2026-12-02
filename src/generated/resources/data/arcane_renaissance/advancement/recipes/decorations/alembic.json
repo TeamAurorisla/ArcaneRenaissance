@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rose_copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "arcane_renaissance:rose_copper_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "arcane_renaissance:alembic"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rose_copper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "arcane_renaissance:alembic"
+    ]
+  }
+}

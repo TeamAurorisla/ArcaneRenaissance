@@ -1,6 +1,7 @@
 package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnChamberBlock;
 import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarBlock;
@@ -19,6 +20,8 @@ public final class ARBlocks {
             () -> new KilnChamberBlock(stoneProperties()));
     public static final DeferredBlock<MortarBlock> MORTAR = BLOCKS.register("mortar",
             () -> new MortarBlock(stoneProperties().noOcclusion()));
+    public static final DeferredBlock<AlembicBlock> ALEMBIC = BLOCKS.register("alembic",
+            () -> new AlembicBlock(stoneProperties().noOcclusion()));
 
     private ARBlocks() {}
 

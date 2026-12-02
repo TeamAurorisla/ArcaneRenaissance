@@ -1,6 +1,7 @@
 package net.aurorisla.renaissance.arcane.datagen;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnChamberBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
@@ -23,6 +24,31 @@ public final class WorkshopModels extends BlockStateProvider {
     protected void registerStatesAndModels() {
         this.mortar();
         this.kiln();
+        this.alembic();
+        this.itemModels().singleTexture(ARItems.SCARLET_FLOSS.getId().getPath(),
+                mcLoc("item/generated"), "layer0", mcLoc("item/redstone"));
+    }
+
+    private void alembic() {
+        BlockModelBuilder model = this.models().withExistingParent("alembic", mcLoc("block/block"))
+                .texture("stone", mcLoc("block/polished_andesite"))
+                .texture("metal", mcLoc("block/copper_block"))
+                .texture("glass", mcLoc("block/glass"))
+                .texture("particle", "#stone")
+                .renderType("minecraft:cutout");
+        alembicPart(model, "stone", 1, 0, 1, 15, 3, 15);
+        alembicPart(model, "metal", 3, 3, 3, 13, 4, 13);
+        alembicPart(model, "glass", 4, 4, 4, 12, 13, 12);
+        alembicPart(model, "metal", 3, 13, 3, 13, 14, 13);
+        alembicPart(model, "metal", 7, 8, 1, 9, 10, 4);
+        this.getVariantBuilder(ARBlocks.ALEMBIC.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(model).rotationY(((int) state.getValue(AlembicBlock.FACING).toYRot() + 180) % 360).build(),
+                AlembicBlock.ACTIVE);
+        this.simpleBlockItem(ARBlocks.ALEMBIC.get(), model);
+    }
+
+    private static void alembicPart(BlockModelBuilder model, String texture, int x, int y, int z, int endX, int endY, int endZ) {
+        model.element().from(x, y, z).to(endX, endY, endZ).allFaces((direction, face) -> face.texture("#" + texture)).end();
     }
 
     private void mortar() {

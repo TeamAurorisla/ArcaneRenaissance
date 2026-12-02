@@ -1,0 +1,30 @@
+{
+  "type": "arcane_renaissance:alembic",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:quartz"
+      }
+    }
+  ],
+  "solvent": {
+    "fluid": "minecraft:water"
+  },
+  "results": [
+    {
+      "id": "arcane_renaissance:scarlet_floss",
+      "count": 2
+    },
+    {
+      "id": "minecraft:glowstone_dust"
+    }
+  ],
+  "cooking_time": 160,
+  "weight": 100
+}

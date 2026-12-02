@@ -1,0 +1,20 @@
+{
+  "type": "arcane_renaissance:alembic",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:slime_ball"
+      }
+    }
+  ],
+  "solvent": {
+    "fluid": "minecraft:lava"
+  },
+  "results": [
+    {
+      "id": "minecraft:magma_cream"
+    }
+  ],
+  "cooking_time": 120,
+  "weight": 20
+}

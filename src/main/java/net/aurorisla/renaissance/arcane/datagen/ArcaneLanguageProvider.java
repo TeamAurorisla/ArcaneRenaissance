@@ -40,10 +40,12 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         addPair(ARBlocks.KILN.get().getDescriptionId(), "Kiln", "窑炉");
         addPair(ARBlocks.KILN_CHAMBER.get().getDescriptionId(), "Kiln Chamber", "窑室");
         addPair(ARBlocks.MORTAR.get().getDescriptionId(), "Mortar", "研钵");
+        addPair(ARBlocks.ALEMBIC.get().getDescriptionId(), "Alembic", "蒸馏器");
         addPair("block.arcane_renaissance.mortar.full", "The mortar has no room for this material.", "研钵放不下这种材料了。");
         addPair(ARItems.ROSE_COPPER.get().getDescriptionId(), "Rose Copper Ingot", "紫铜锭");
         addPair(ARItems.IRIDESCENT_GLASS.get().getDescriptionId(), "Iridescent Glass", "琉璃");
         addPair(ARItems.BASALT_INGOT.get().getDescriptionId(), "Basalt Ingot", "玄武锭");
+        addPair(ARItems.SCARLET_FLOSS.get().getDescriptionId(), "Scarlet Floss", "朱绒");
         addPair(ARItems.kilnPlugin(KilnPlugin.BELLOWS).get().getDescriptionId(), "Bellows", "风箱");
         addPair(ARItems.kilnPlugin(KilnPlugin.OBSERVATION_WINDOW).get().getDescriptionId(), "Observation Window", "观察窗");
         addPair(ARItems.kilnPlugin(KilnPlugin.CRUCIBLE).get().getDescriptionId(), "Crucible", "坩埚");
@@ -54,6 +56,14 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         addPair("container.arcane_renaissance.kiln.output_full", "Clear the output slots to continue.", "清理产物槽后继续加工。");
         addPair("container.arcane_renaissance.kiln.requires_crucible", "Requires a crucible.", "需要安装坩埚。");
         addPair("container.arcane_renaissance.kiln.plugin_unavailable", "This upgrade could not be installed.", "无法安装该插件。");
+        addPair("container.arcane_renaissance.alembic", "Alembic", "蒸馏器");
+        addPair("container.arcane_renaissance.alembic.valve", "Valve", "气阀");
+        addPair("container.arcane_renaissance.alembic.empty", "No solvent", "无溶剂");
+        addPair("container.arcane_renaissance.alembic.solvent", "%1$s  %2$s / 2,000 mB", "%1$s  %2$s / 2,000 mB");
+        addPair("container.arcane_renaissance.alembic.materials", "Materials", "已投原料");
+        addPair("container.arcane_renaissance.alembic.results", "Next batch", "预计下批产物");
+        addPair("container.arcane_renaissance.alembic.stack", "%1$s × %2$s", "%1$s × %2$s");
+        addPair("container.arcane_renaissance.alembic.more_materials", "And %s more", "另有 %s 种原料");
         addPair(ARCreativeTabs.titleKey(ARCreativeTabs.SPELLS.getId()), "Arcane Renaissance | Spells", "奥法新生 | 法术");
         addPair(ARCreativeTabs.titleKey(ARCreativeTabs.MATERIALS.getId()), "Arcane Renaissance | Materials", "奥法新生 | 材料");
         addPair(ARCreativeTabs.titleKey(ARCreativeTabs.TOOLS.getId()), "Arcane Renaissance | Tools", "奥法新生 | 工具");

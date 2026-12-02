@@ -80,7 +80,8 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
         List<ItemStack> products = recipe == null ? List.of()
                 : recipe.value().makeProducts(plugins.contains(KilnPlugin.BELLOWS));
         int[] consumption = recipe == null ? null : recipe.value().matchConsumption(input);
-        boolean canCook = consumption != null && kiln.canFit(products);
+        int output = consumption == null ? -1 : kiln.findOutputSlot(products);
+        boolean canCook = output >= 0;
         kiln.status = consumption != null && !canCook ? OUTPUT_FULL : READY;
         boolean lined = plugins.contains(KilnPlugin.REFRACTORY_LINING);
         boolean completed = false;
@@ -101,7 +102,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
                 kiln.lastDefinition = recipe.value();
                 kiln.duration = duration;
                 if (++kiln.progress >= duration) {
-                    kiln.finish(consumption, products, recipe.value().experience());
+                    kiln.finish(consumption, products, output, recipe.value().experience());
                     kiln.progress = 0;
                     completed = true;
                 }
@@ -141,19 +142,24 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
         }
     }
 
-    private boolean canFit(List<ItemStack> products) {
-        for (int index = 0; index < products.size(); index++) {
-            ItemStack product = products.get(index);
-            ItemStack present = this.items.get(OUTPUT + index);
-            if (!present.isEmpty() && (!ItemStack.isSameItemSameComponents(present, product)
-                    || present.getCount() + product.getCount() > present.getMaxStackSize())) {
-                return false;
+    private int findOutputSlot(List<ItemStack> products) {
+        ItemStack first = products.getFirst();
+        if (products.size() == 1) {
+            if (this.canFit(OUTPUT, first)) {
+                return OUTPUT;
             }
+            return this.canFit(OUTPUT + 1, first) ? OUTPUT + 1 : -1;
         }
-        return true;
+        return this.canFit(OUTPUT, first) && this.canFit(OUTPUT + 1, products.get(1)) ? OUTPUT : -1;
     }
 
-    private void finish(int[] consumption, List<ItemStack> products, double experience) {
+    private boolean canFit(int slot, ItemStack product) {
+        ItemStack present = this.items.get(slot);
+        return present.isEmpty() || (ItemStack.isSameItemSameComponents(present, product)
+                && present.getCount() + product.getCount() <= present.getMaxStackSize());
+    }
+
+    private void finish(int[] consumption, List<ItemStack> products, int output, double experience) {
         List<ItemStack> overflow = new ArrayList<>();
         for (int slot = 0; slot < consumption.length; slot++) {
             if (consumption[slot] == 0) {
@@ -167,7 +173,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
             }
         }
         for (int index = 0; index < products.size(); index++) {
-            int slot = OUTPUT + index;
+            int slot = output + index;
             ItemStack present = this.items.get(slot);
             ItemStack product = products.get(index);
             if (present.isEmpty()) {

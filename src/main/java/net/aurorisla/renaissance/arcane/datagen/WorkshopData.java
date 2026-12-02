@@ -42,7 +42,7 @@ public final class WorkshopData {
             @Override
             protected void addTags(HolderLookup.Provider lookup) {
                 this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                        .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get());
+                        .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get());
             }
 
             @Override
@@ -62,11 +62,12 @@ public final class WorkshopData {
             this.dropOther(ARBlocks.KILN.get(), Items.FURNACE);
             this.dropSelf(ARBlocks.KILN_CHAMBER.get());
             this.dropSelf(ARBlocks.MORTAR.get());
+            this.dropSelf(ARBlocks.ALEMBIC.get());
         }
 
         @Override
         protected Iterable<Block> getKnownBlocks() {
-            return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get());
+            return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get());
         }
     }
 
@@ -77,6 +78,10 @@ public final class WorkshopData {
 
         @Override
         protected void buildRecipes(RecipeOutput output) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.ALEMBIC)
+                    .pattern(" C ").pattern("CGC").pattern("SCS")
+                    .define('C', ARItems.ROSE_COPPER).define('G', Items.GLASS).define('S', Items.SMOOTH_STONE_SLAB)
+                    .unlockedBy("has_rose_copper", has(ARItems.ROSE_COPPER)).save(output);
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.MORTAR)
                     .pattern("S S").pattern("PSP")
                     .define('S', Items.COBBLESTONE).define('P', ItemTags.PLANKS)

@@ -1,6 +1,7 @@
 package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicMenu;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
@@ -15,6 +16,8 @@ public final class ARMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<KilnMenu>> KILN =
             MENUS.register("kiln", () -> new MenuType<>(KilnMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<AlembicMenu>> ALEMBIC =
+            MENUS.register("alembic", () -> new MenuType<>(AlembicMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     private ARMenus() {}
 

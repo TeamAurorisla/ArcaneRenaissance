@@ -1,6 +1,7 @@
 package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarRecipe;
 import net.minecraft.core.registries.Registries;
@@ -17,6 +18,8 @@ public final class ARRecipeSerializers {
             RECIPE_SERIALIZERS.register("kiln", KilnRecipe.Serializer::new);
     public static final DeferredHolder<RecipeSerializer<?>, MortarRecipe.Serializer> MORTAR =
             RECIPE_SERIALIZERS.register("mortar", MortarRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AlembicRecipe>> ALEMBIC =
+            RECIPE_SERIALIZERS.register("alembic", AlembicRecipe.Serializer::new);
 
     private ARRecipeSerializers() {}
 

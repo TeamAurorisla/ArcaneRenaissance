@@ -16,9 +16,11 @@ public final class ARItems {
 
     public static final DeferredItem<BlockItem> KILN_CHAMBER = ITEMS.registerSimpleBlockItem(ARBlocks.KILN_CHAMBER);
     public static final DeferredItem<BlockItem> MORTAR = ITEMS.registerSimpleBlockItem(ARBlocks.MORTAR);
+    public static final DeferredItem<BlockItem> ALEMBIC = ITEMS.registerSimpleBlockItem(ARBlocks.ALEMBIC);
     public static final DeferredItem<Item> ROSE_COPPER = ITEMS.registerSimpleItem("rose_copper_ingot");
     public static final DeferredItem<Item> IRIDESCENT_GLASS = ITEMS.registerSimpleItem("iridescent_glass");
     public static final DeferredItem<Item> BASALT_INGOT = ITEMS.registerSimpleItem("basalt_ingot");
+    public static final DeferredItem<Item> SCARLET_FLOSS = ITEMS.registerSimpleItem("scarlet_floss");
 
     private static final Map<KilnPlugin, DeferredItem<KilnPluginItem>> KILN_PLUGINS = new EnumMap<>(KilnPlugin.class);
 

@@ -27,6 +27,7 @@ public final class ARCreativeTabs {
                         output.accept(ARItems.ROSE_COPPER.get());
                         output.accept(ARItems.IRIDESCENT_GLASS.get());
                         output.accept(ARItems.BASALT_INGOT.get());
+                        output.accept(ARItems.SCARLET_FLOSS.get());
                     }).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TOOLS = TABS.register("tools", id ->
@@ -34,6 +35,7 @@ public final class ARCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ARItems.MORTAR.get());
                         output.accept(ARItems.KILN_CHAMBER.get());
+                        output.accept(ARItems.ALEMBIC.get());
                         for (KilnPlugin plugin : KilnPlugin.values()) {
                             output.accept(ARItems.kilnPlugin(plugin).get());
                         }
