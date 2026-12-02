@@ -89,6 +89,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
     private int duration;
     private int solventTicks;
     private long viewVersion;
+    private long recoveryCheckedVersion = -1;
 
     public AlembicBlockEntity(BlockPos pos, BlockState state) {
         super(ARBlockEntities.ALEMBIC.get(), pos, state);
@@ -272,7 +273,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         if (alembic.status == Status.DISTILLING) {
             alembic.distill(level);
         } else if (alembic.status == Status.RECOVERING) {
-            alembic.recover();
+            alembic.recover(level);
         }
     }
 
@@ -299,7 +300,8 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
             }
             this.batch = new Batch(new RecipeHolder<>(current.id(), recipe), consumption);
         }
-        if (!this.canOutput(recipe.results())) {
+        SimpleContainer plannedOutputs = this.planOutputs(recipe.results());
+        if (plannedOutputs == null) {
             this.finish(Status.OUTPUT_FULL);
             return;
         }
@@ -315,7 +317,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         }
         this.progress++;
         if (this.progress >= this.duration) {
-            this.completeBatch(recipe.results(), this.batch.consumption());
+            this.completeBatch(plannedOutputs, this.batch.consumption());
             if (this.tank.isEmpty()) {
                 this.finish(Status.NO_SOLVENT);
             } else {
@@ -333,7 +335,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
     }
 
     private void startBatch(Batch next) {
-        if (!this.canOutput(next.holder().value().results())) {
+        if (this.planOutputs(next.holder().value().results()) == null) {
             this.finish(Status.OUTPUT_FULL);
             return;
         }
@@ -344,30 +346,37 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         this.setStatus(Status.DISTILLING);
     }
 
-    private void completeBatch(List<ItemStack> results, int[] consumption) {
+    private void completeBatch(SimpleContainer plannedOutputs, int[] consumption) {
         for (int slot = 0; slot < consumption.length; slot++) {
             this.materials.get(slot).shrink(consumption[slot]);
         }
         this.materials.removeIf(ItemStack::isEmpty);
-        for (int slot = 0; slot < results.size(); slot++) {
-            this.addOutput(slot, results.get(slot));
-        }
+        this.applyOutputs(plannedOutputs);
         this.materialsChanged();
     }
 
-    private void recover() {
+    private void recover(ServerLevel level) {
         if (this.materials.isEmpty()) {
             this.finish(Status.IDLE);
             return;
         }
+        // New inputs or solvent can make a recipe eligible. Recheck before every return to also pick up recipe reloads.
+        if (this.recoveryCheckedVersion != this.viewVersion || this.progress + 1 >= RECOVERY_TICKS) {
+            this.recoveryCheckedVersion = this.viewVersion;
+            Batch next = this.findBatch(level);
+            if (next != null) {
+                this.startBatch(next);
+                return;
+            }
+        }
         ItemStack recovered = this.materials.getFirst().copyWithCount(1);
-        int target = this.canOutput(0, recovered) ? 0 : this.canOutput(1, recovered) ? 1 : -1;
-        if (target < 0) {
+        SimpleContainer plannedOutputs = this.planOutputs(List.of(recovered));
+        if (plannedOutputs == null) {
             this.finish(Status.OUTPUT_FULL);
             return;
         }
         if (++this.progress >= RECOVERY_TICKS) {
-            this.addOutput(target, recovered);
+            this.applyOutputs(plannedOutputs);
             this.materials.getFirst().shrink(1);
             this.materials.removeIf(ItemStack::isEmpty);
             this.progress = 0;
@@ -379,24 +388,24 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         this.setChanged();
     }
 
-    private boolean canOutput(List<ItemStack> results) {
-        for (int slot = 0; slot < results.size(); slot++) {
-            if (!this.canOutput(slot, results.get(slot))) {
-                return false;
+    @Nullable
+    private SimpleContainer planOutputs(List<ItemStack> results) {
+        SimpleContainer planned = new SimpleContainer(this.outputs.getItem(0).copy(), this.outputs.getItem(1).copy());
+        for (ItemStack result : results) {
+            if (!planned.addItem(result).isEmpty()) {
+                return null;
             }
         }
-        return true;
+        return planned;
     }
 
-    private boolean canOutput(int slot, ItemStack result) {
-        ItemStack output = this.outputs.getItem(slot);
-        return output.isEmpty() || (ItemStack.isSameItemSameComponents(output, result)
-                && output.getCount() + result.getCount() <= output.getMaxStackSize());
-    }
-
-    private void addOutput(int slot, ItemStack stack) {
-        ItemStack output = this.outputs.getItem(slot);
-        this.outputs.setItem(slot, output.isEmpty() ? stack.copy() : output.copyWithCount(output.getCount() + stack.getCount()));
+    private void applyOutputs(SimpleContainer planned) {
+        for (int slot = 0; slot < this.outputs.getContainerSize(); slot++) {
+            ItemStack stack = planned.getItem(slot);
+            if (!ItemStack.matches(this.outputs.getItem(slot), stack)) {
+                this.outputs.setItem(slot, stack);
+            }
+        }
     }
 
     void dropContents(ServerLevel level) {
