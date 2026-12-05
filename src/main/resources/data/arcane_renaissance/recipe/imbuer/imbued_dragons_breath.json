@@ -1,0 +1,11 @@
+{
+  "type": "arcane_renaissance:imbuer",
+  "ingredient": {
+    "item": "minecraft:dragon_breath"
+  },
+  "result": {
+    "id": "arcane_renaissance:imbued_dragons_breath"
+  },
+  "imbuing_time": 600,
+  "experience": 1.0
+}

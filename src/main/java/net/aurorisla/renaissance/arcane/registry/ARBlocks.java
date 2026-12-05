@@ -2,6 +2,9 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicBlock;
+import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerBlock;
+import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerPedestalBlock;
+import net.aurorisla.renaissance.arcane.block.utility.imbuer.InductorBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnChamberBlock;
 import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarBlock;
@@ -22,6 +25,12 @@ public final class ARBlocks {
             () -> new MortarBlock(stoneProperties().noOcclusion()));
     public static final DeferredBlock<AlembicBlock> ALEMBIC = BLOCKS.register("alembic",
             () -> new AlembicBlock(stoneProperties().noOcclusion()));
+    public static final DeferredBlock<ImbuerBlock> IMBUER = BLOCKS.register("imbuer",
+            () -> new ImbuerBlock(stoneProperties().noOcclusion().lightLevel(state -> state.getValue(ImbuerBlock.ACTIVE) ? 6 : 0)));
+    public static final DeferredBlock<ImbuerPedestalBlock> IMBUER_PEDESTAL = BLOCKS.register("imbuer_pedestal",
+            () -> new ImbuerPedestalBlock(stoneProperties().noOcclusion()));
+    public static final DeferredBlock<InductorBlock> INDUCTOR = BLOCKS.register("inductor",
+            () -> new InductorBlock(stoneProperties().noOcclusion()));
 
     private ARBlocks() {}
 

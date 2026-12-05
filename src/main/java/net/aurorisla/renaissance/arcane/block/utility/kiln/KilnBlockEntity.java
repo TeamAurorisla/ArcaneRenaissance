@@ -3,6 +3,7 @@ package net.aurorisla.renaissance.arcane.block.utility.kiln;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntities;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
@@ -17,7 +18,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
-import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -52,7 +52,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
     private int progress;
     private int duration;
     private int status;
-    private double pendingExperience;
+    private final WorkshopExperience experience = new WorkshopExperience();
     @Nullable
     private ResourceLocation recipeId;
     @Nullable
@@ -182,7 +182,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
                 present.grow(product.getCount());
             }
         }
-        this.pendingExperience = Math.min(Integer.MAX_VALUE, this.pendingExperience + experience);
+        this.experience.add(experience);
         if (this.level != null) {
             for (ItemStack remainder : overflow) {
                 Containers.dropItemStack(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
@@ -192,18 +192,9 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
     }
 
     void awardExperience(ServerLevel level, Vec3 position) {
-        double experience = this.pendingExperience;
-        if (experience <= 0.0) {
-            return;
+        if (this.experience.awardPending(level, position)) {
+            this.setChanged();
         }
-
-        this.pendingExperience = 0.0;
-        this.setChanged();
-        int points = (int) experience;
-        if (level.random.nextDouble() < experience - points) {
-            points++;
-        }
-        ExperienceOrb.award(level, position, points);
     }
 
     private void returnRemainder(int slot, ItemStack remainder, List<ItemStack> overflow) {
@@ -367,8 +358,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
         this.fuelTime = tag.getInt("FuelDuration");
         this.progress = tag.getInt("CookingProgress");
         this.duration = tag.getInt("CookingDuration");
-        double savedExperience = tag.getDouble("PendingExperience");
-        this.pendingExperience = savedExperience > 0.0 ? Math.min(savedExperience, Integer.MAX_VALUE) : 0.0;
+        this.experience.load(tag);
         this.recipeId = ResourceLocation.tryParse(tag.getString("KilnRecipe"));
         this.lastDefinition = null;
     }
@@ -381,9 +371,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
         tag.putInt("FuelDuration", this.fuelTime);
         tag.putInt("CookingProgress", this.progress);
         tag.putInt("CookingDuration", this.duration);
-        if (this.pendingExperience > 0.0) {
-            tag.putDouble("PendingExperience", this.pendingExperience);
-        }
+        this.experience.save(tag);
         if (this.recipeId != null) {
             tag.putString("KilnRecipe", this.recipeId.toString());
         }

@@ -17,5 +17,6 @@
     }
   ],
   "cooking_time": 120,
-  "weight": 20
+  "weight": 20,
+  "experience": 1.0
 }

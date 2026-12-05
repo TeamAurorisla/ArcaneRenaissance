@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "arcane_renaissance:rose_copper_ingot"
+    },
+    "G": {
+      "item": "arcane_renaissance:iridescent_glass"
+    },
+    "W": {
+      "item": "minecraft:dark_oak_planks"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CGC",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_renaissance:inductor"
+  }
+}

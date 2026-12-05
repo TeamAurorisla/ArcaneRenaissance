@@ -3,6 +3,9 @@
     "arcane_renaissance:kiln",
     "arcane_renaissance:kiln_chamber",
     "arcane_renaissance:mortar",
-    "arcane_renaissance:alembic"
+    "arcane_renaissance:alembic",
+    "arcane_renaissance:imbuer",
+    "arcane_renaissance:imbuer_pedestal",
+    "arcane_renaissance:inductor"
   ]
 }

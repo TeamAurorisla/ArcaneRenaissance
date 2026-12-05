@@ -25,6 +25,7 @@ public final class WorkshopModels extends BlockStateProvider {
         this.mortar();
         this.kiln();
         this.alembic();
+        this.imbuer();
         this.itemModels().singleTexture(ARItems.SCARLET_FLOSS.getId().getPath(),
                 mcLoc("item/generated"), "layer0", mcLoc("item/redstone"));
     }
@@ -36,18 +37,51 @@ public final class WorkshopModels extends BlockStateProvider {
                 .texture("glass", mcLoc("block/glass"))
                 .texture("particle", "#stone")
                 .renderType("minecraft:cutout");
-        alembicPart(model, "stone", 1, 0, 1, 15, 3, 15);
-        alembicPart(model, "metal", 3, 3, 3, 13, 4, 13);
-        alembicPart(model, "glass", 4, 4, 4, 12, 13, 12);
-        alembicPart(model, "metal", 3, 13, 3, 13, 14, 13);
-        alembicPart(model, "metal", 7, 8, 1, 9, 10, 4);
+        part(model, "stone", 1, 0, 1, 15, 3, 15);
+        part(model, "metal", 3, 3, 3, 13, 4, 13);
+        part(model, "glass", 4, 4, 4, 12, 13, 12);
+        part(model, "metal", 3, 13, 3, 13, 14, 13);
+        part(model, "metal", 7, 8, 1, 9, 10, 4);
         this.getVariantBuilder(ARBlocks.ALEMBIC.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
                 .modelFile(model).rotationY(((int) state.getValue(AlembicBlock.FACING).toYRot() + 180) % 360).build(),
                 AlembicBlock.ACTIVE);
         this.simpleBlockItem(ARBlocks.ALEMBIC.get(), model);
     }
 
-    private static void alembicPart(BlockModelBuilder model, String texture, int x, int y, int z, int endX, int endY, int endZ) {
+    private void imbuer() {
+        BlockModelBuilder imbuer = this.models().withExistingParent("imbuer", mcLoc("block/block"))
+                .texture("metal", mcLoc("block/copper_block"))
+                .texture("crystal", mcLoc("block/amethyst_block"))
+                .texture("particle", "#metal");
+        part(imbuer, "metal", 2, 0, 2, 14, 3, 14);
+        part(imbuer, "metal", 2, 11, 2, 14, 14, 14);
+        part(imbuer, "crystal", 4, 3, 4, 12, 11, 12);
+        this.simpleBlock(ARBlocks.IMBUER.get(), imbuer);
+        this.simpleBlockItem(ARBlocks.IMBUER.get(), imbuer);
+
+        BlockModelBuilder pedestal = this.models().withExistingParent("imbuer_pedestal", mcLoc("block/block"))
+                .texture("wood", mcLoc("block/dark_oak_planks"))
+                .texture("metal", mcLoc("block/copper_block"))
+                .texture("particle", "#wood");
+        part(pedestal, "wood", 0, 0, 0, 16, 5, 16);
+        part(pedestal, "metal", 0, 5, 0, 16, 7, 16);
+        this.simpleBlock(ARBlocks.IMBUER_PEDESTAL.get(), pedestal);
+        this.simpleBlockItem(ARBlocks.IMBUER_PEDESTAL.get(), pedestal);
+
+        BlockModelBuilder pillar = this.models().withExistingParent("inductor", mcLoc("block/block"))
+                .texture("metal", mcLoc("block/copper_block"))
+                .texture("crystal", mcLoc("block/amethyst_block"))
+                .texture("particle", "#metal");
+        part(pillar, "metal", 4, 0, 4, 12, 3, 12);
+        part(pillar, "crystal", 5, 3, 5, 11, 13, 11);
+        part(pillar, "metal", 4, 13, 4, 12, 16, 12);
+        this.simpleBlock(ARBlocks.INDUCTOR.get(), pillar);
+        this.simpleBlockItem(ARBlocks.INDUCTOR.get(), pillar);
+        this.itemModels().singleTexture(ARItems.IMBUED_DRAGONS_BREATH.getId().getPath(),
+                mcLoc("item/generated"), "layer0", mcLoc("item/dragon_breath"));
+    }
+
+    private static void part(BlockModelBuilder model, String texture, int x, int y, int z, int endX, int endY, int endZ) {
         model.element().from(x, y, z).to(endX, endY, endZ).allFaces((direction, face) -> face.texture("#" + texture)).end();
     }
 
@@ -55,17 +89,13 @@ public final class WorkshopModels extends BlockStateProvider {
         BlockModelBuilder model = this.models().withExistingParent("mortar", mcLoc("block/block"))
                 .texture("stone", mcLoc("block/polished_andesite"))
                 .texture("particle", "#stone");
-        stoneElement(model, 2, 0, 2, 14, 3, 14);
-        stoneElement(model, 2, 3, 2, 14, 7, 4);
-        stoneElement(model, 2, 3, 12, 14, 7, 14);
-        stoneElement(model, 2, 3, 4, 4, 7, 12);
-        stoneElement(model, 12, 3, 4, 14, 7, 12);
+        part(model, "stone", 2, 0, 2, 14, 3, 14);
+        part(model, "stone", 2, 3, 2, 14, 7, 4);
+        part(model, "stone", 2, 3, 12, 14, 7, 14);
+        part(model, "stone", 2, 3, 4, 4, 7, 12);
+        part(model, "stone", 12, 3, 4, 14, 7, 12);
         this.simpleBlock(ARBlocks.MORTAR.get(), model);
         this.simpleBlockItem(ARBlocks.MORTAR.get(), model);
-    }
-
-    private static void stoneElement(BlockModelBuilder model, int x, int y, int z, int endX, int endY, int endZ) {
-        model.element().from(x, y, z).to(endX, endY, endZ).allFaces((direction, face) -> face.texture("#stone")).end();
     }
 
     private void kiln() {

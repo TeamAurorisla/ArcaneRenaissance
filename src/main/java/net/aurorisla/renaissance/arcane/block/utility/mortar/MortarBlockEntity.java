@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.block.utility.mortar;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntities;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
 import net.minecraft.core.BlockPos;
@@ -127,6 +128,7 @@ public final class MortarBlockEntity extends BlockEntity {
         product.setDeltaMovement(0.0, 0.08, 0.0);
         product.setDefaultPickUpDelay();
         server.addFreshEntity(product);
+        WorkshopExperience.award(server, product.position(), recipe.experience());
         for (ItemStack remainder : remainders) {
             this.drop(remainder, 1.0);
         }

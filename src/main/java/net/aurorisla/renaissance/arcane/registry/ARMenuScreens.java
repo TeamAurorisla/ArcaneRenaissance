@@ -1,6 +1,7 @@
 package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.client.AlembicScreen;
+import net.aurorisla.renaissance.arcane.client.ImbuerScreen;
 import net.aurorisla.renaissance.arcane.client.KilnScreen;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
@@ -10,5 +11,6 @@ public final class ARMenuScreens {
     public static void register(RegisterMenuScreensEvent event) {
         event.register(ARMenus.KILN.get(), KilnScreen::new);
         event.register(ARMenus.ALEMBIC.get(), AlembicScreen::new);
+        event.register(ARMenus.IMBUER.get(), ImbuerScreen::new);
     }
 }

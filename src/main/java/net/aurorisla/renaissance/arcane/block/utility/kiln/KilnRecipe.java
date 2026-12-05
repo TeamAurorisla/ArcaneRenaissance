@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Set;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
+import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeSerializers;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
 import net.minecraft.core.HolderLookup;
@@ -29,7 +30,7 @@ public record KilnRecipe(List<CountedIngredient> ingredients, List<Product> prod
             CountedIngredient.CODEC.listOf(1, 4).fieldOf("ingredients").forGetter(KilnRecipe::ingredients),
             Product.CODEC.listOf(1, 2).fieldOf("results").forGetter(KilnRecipe::products),
             Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("cooking_time", 200).forGetter(KilnRecipe::cookingTime),
-            Codec.doubleRange(0.0, Integer.MAX_VALUE).optionalFieldOf("experience", 0.0).forGetter(KilnRecipe::experience),
+            WorkshopExperience.CODEC.optionalFieldOf("experience", 0.0).forGetter(KilnRecipe::experience),
             KilnPlugin.CODEC.listOf(0, 4).optionalFieldOf("required_plugins", List.of()).forGetter(KilnRecipe::requiredPlugins)
     ).apply(instance, KilnRecipe::new));
 

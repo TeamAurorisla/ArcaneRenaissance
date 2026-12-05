@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
+import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeSerializers;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
 import net.minecraft.core.HolderLookup;
@@ -20,10 +21,12 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-public record MortarRecipe(List<CountedIngredient> ingredients, ItemStack result) implements Recipe<MortarRecipe.Input> {
+public record MortarRecipe(List<CountedIngredient> ingredients, ItemStack result, double experience)
+        implements Recipe<MortarRecipe.Input> {
     private static final MapCodec<MortarRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             CountedIngredient.CODEC.listOf(1, MortarBlockEntity.INPUT_SLOTS).fieldOf("ingredients").forGetter(MortarRecipe::ingredients),
-            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(MortarRecipe::result)
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(MortarRecipe::result),
+            WorkshopExperience.CODEC.optionalFieldOf("experience", 0.0).forGetter(MortarRecipe::experience)
     ).apply(instance, MortarRecipe::new));
 
     @Override

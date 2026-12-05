@@ -54,6 +54,14 @@ public final class AlembicMenu extends AbstractContainerMenu {
                 public boolean mayPlace(ItemStack stack) {
                     return false;
                 }
+
+                @Override
+                public void onTake(Player player, ItemStack stack) {
+                    super.onTake(player, stack);
+                    if (alembic != null && player instanceof ServerPlayer serverPlayer) {
+                        alembic.awardExperience(serverPlayer.serverLevel(), serverPlayer.position());
+                    }
+                }
             });
         }
         for (int row = 0; row < 3; row++) {

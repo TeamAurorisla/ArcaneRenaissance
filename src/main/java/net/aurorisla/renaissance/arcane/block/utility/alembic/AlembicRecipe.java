@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
+import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeSerializers;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
@@ -29,13 +30,15 @@ import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 import org.jetbrains.annotations.Nullable;
 
 public record AlembicRecipe(List<CountedIngredient> ingredients, Optional<FluidIngredient> solvent,
-                            List<ItemStack> results, int cookingTime, int weight) implements Recipe<AlembicRecipe.Input> {
+                            List<ItemStack> results, int cookingTime, int weight, double experience)
+        implements Recipe<AlembicRecipe.Input> {
     private static final MapCodec<AlembicRecipe> CODEC = RecordCodecBuilder.<AlembicRecipe>mapCodec(instance -> instance.group(
             CountedIngredient.CODEC.listOf(1, 64).fieldOf("ingredients").forGetter(AlembicRecipe::ingredients),
             FluidIngredient.CODEC_NON_EMPTY.optionalFieldOf("solvent").forGetter(AlembicRecipe::solvent),
             ItemStack.STRICT_CODEC.listOf(1, 2).fieldOf("results").forGetter(AlembicRecipe::results),
             Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("cooking_time", 120).forGetter(AlembicRecipe::cookingTime),
-            Codec.INT.optionalFieldOf("weight", 0).forGetter(AlembicRecipe::weight)
+            Codec.INT.optionalFieldOf("weight", 0).forGetter(AlembicRecipe::weight),
+            WorkshopExperience.CODEC.optionalFieldOf("experience", 0.0).forGetter(AlembicRecipe::experience)
     ).apply(instance, AlembicRecipe::new)).validate(recipe ->
             recipe.ingredients.stream().mapToInt(CountedIngredient::count).sum() <= AlembicBlockEntity.INPUT_CAPACITY
                     ? DataResult.success(recipe) : DataResult.error(() -> "Alembic recipe exceeds the material capacity"));

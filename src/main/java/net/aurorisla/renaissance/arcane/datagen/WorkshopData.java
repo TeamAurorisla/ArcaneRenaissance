@@ -42,7 +42,8 @@ public final class WorkshopData {
             @Override
             protected void addTags(HolderLookup.Provider lookup) {
                 this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                        .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get());
+                        .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get(),
+                                ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get());
             }
 
             @Override
@@ -63,11 +64,15 @@ public final class WorkshopData {
             this.dropSelf(ARBlocks.KILN_CHAMBER.get());
             this.dropSelf(ARBlocks.MORTAR.get());
             this.dropSelf(ARBlocks.ALEMBIC.get());
+            this.dropSelf(ARBlocks.IMBUER.get());
+            this.dropSelf(ARBlocks.IMBUER_PEDESTAL.get());
+            this.dropSelf(ARBlocks.INDUCTOR.get());
         }
 
         @Override
         protected Iterable<Block> getKnownBlocks() {
-            return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get());
+            return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get(),
+                    ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get());
         }
     }
 
@@ -78,6 +83,18 @@ public final class WorkshopData {
 
         @Override
         protected void buildRecipes(RecipeOutput output) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.IMBUER)
+                    .pattern(" C ").pattern("CAC").pattern(" C ")
+                    .define('C', ARItems.ROSE_COPPER).define('A', Items.AMETHYST_SHARD)
+                    .unlockedBy("has_rose_copper", has(ARItems.ROSE_COPPER)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.IMBUER_PEDESTAL)
+                    .pattern("CCC").pattern("WWW")
+                    .define('C', ARItems.ROSE_COPPER).define('W', Items.DARK_OAK_PLANKS)
+                    .unlockedBy("has_rose_copper", has(ARItems.ROSE_COPPER)).save(output);
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.INDUCTOR)
+                    .pattern(" C ").pattern("CGC").pattern(" W ")
+                    .define('C', ARItems.ROSE_COPPER).define('G', ARItems.IRIDESCENT_GLASS).define('W', Items.DARK_OAK_PLANKS)
+                    .unlockedBy("has_iridescent_glass", has(ARItems.IRIDESCENT_GLASS)).save(output);
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.ALEMBIC)
                     .pattern(" C ").pattern("CGC").pattern("SCS")
                     .define('C', ARItems.ROSE_COPPER).define('G', Items.GLASS).define('S', Items.SMOOTH_STONE_SLAB)

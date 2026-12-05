@@ -3,6 +3,7 @@ package net.aurorisla.renaissance.arcane.block.utility.alembic;
 import java.util.ArrayList;
 import java.util.List;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntities;
 import net.aurorisla.renaissance.arcane.registry.ARDataMaps;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
@@ -38,6 +39,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -60,6 +62,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
             ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "alembic_inputs"));
 
     private final List<ItemStack> materials = new ArrayList<>();
+    private final WorkshopExperience experience = new WorkshopExperience();
     private final SimpleContainer inputSlot = new SimpleContainer(1) {
         @Override
         public void setChanged() {
@@ -317,7 +320,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         }
         this.progress++;
         if (this.progress >= this.duration) {
-            this.completeBatch(plannedOutputs, this.batch.consumption());
+            this.completeBatch(plannedOutputs, this.batch.consumption(), recipe.experience());
             if (this.tank.isEmpty()) {
                 this.finish(Status.NO_SOLVENT);
             } else {
@@ -346,12 +349,13 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         this.setStatus(Status.DISTILLING);
     }
 
-    private void completeBatch(SimpleContainer plannedOutputs, int[] consumption) {
+    private void completeBatch(SimpleContainer plannedOutputs, int[] consumption, double experience) {
         for (int slot = 0; slot < consumption.length; slot++) {
             this.materials.get(slot).shrink(consumption[slot]);
         }
         this.materials.removeIf(ItemStack::isEmpty);
         this.applyOutputs(plannedOutputs);
+        this.experience.add(experience);
         this.materialsChanged();
     }
 
@@ -415,6 +419,13 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
             Containers.dropItemStack(level, this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(), stack);
         }
         this.materials.clear();
+        this.awardExperience(level, Vec3.atCenterOf(this.worldPosition));
+    }
+
+    void awardExperience(ServerLevel level, Vec3 position) {
+        if (this.experience.awardPending(level, position)) {
+            this.setChanged();
+        }
     }
 
     private void materialsChanged() {
@@ -493,6 +504,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        this.experience.save(tag);
         ListTag inputs = new ListTag();
         for (ItemStack stack : this.materials) {
             inputs.add(stack.save(registries));
@@ -514,6 +526,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        this.experience.load(tag);
         this.materials.clear();
         this.inputSlot.setItem(0, ItemStack.parseOptional(registries, tag.getCompound("Input")));
         for (Tag entry : tag.getList("Materials", Tag.TAG_COMPOUND)) {

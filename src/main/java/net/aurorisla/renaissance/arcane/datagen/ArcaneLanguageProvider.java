@@ -41,11 +41,15 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         addPair(ARBlocks.KILN_CHAMBER.get().getDescriptionId(), "Kiln Chamber", "窑室");
         addPair(ARBlocks.MORTAR.get().getDescriptionId(), "Mortar", "研钵");
         addPair(ARBlocks.ALEMBIC.get().getDescriptionId(), "Alembic", "蒸馏器");
+        addPair(ARBlocks.IMBUER.get().getDescriptionId(), "Imbuer", "蕴仪");
+        addPair(ARBlocks.IMBUER_PEDESTAL.get().getDescriptionId(), "Imbuer Pedestal", "蕴仪底座");
+        addPair(ARBlocks.INDUCTOR.get().getDescriptionId(), "Inductor", "导引柱");
         addPair("block.arcane_renaissance.mortar.full", "The mortar has no room for this material.", "研钵放不下这种材料了。");
         addPair(ARItems.ROSE_COPPER.get().getDescriptionId(), "Rose Copper Ingot", "紫铜锭");
         addPair(ARItems.IRIDESCENT_GLASS.get().getDescriptionId(), "Iridescent Glass", "琉璃");
         addPair(ARItems.BASALT_INGOT.get().getDescriptionId(), "Basalt Ingot", "玄武锭");
         addPair(ARItems.SCARLET_FLOSS.get().getDescriptionId(), "Scarlet Floss", "朱绒");
+        addPair(ARItems.IMBUED_DRAGONS_BREATH.get().getDescriptionId(), "Imbued Dragon's Breath", "充盈龙息");
         addPair(ARItems.kilnPlugin(KilnPlugin.BELLOWS).get().getDescriptionId(), "Bellows", "风箱");
         addPair(ARItems.kilnPlugin(KilnPlugin.OBSERVATION_WINDOW).get().getDescriptionId(), "Observation Window", "观察窗");
         addPair(ARItems.kilnPlugin(KilnPlugin.CRUCIBLE).get().getDescriptionId(), "Crucible", "坩埚");
