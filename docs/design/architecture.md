@@ -45,13 +45,13 @@
 
 | 数据 | R1 已有设计依据 | Gate 前待确认 |
 | --- | --- | --- |
-| 法术定义 | `spell` 提供按命名空间 ID 查询的定义。卷轴和玩家记录引用该 ID | 注册表 ID 与首批必填字段。世界加载时读取是否足够，运行中是否需要重载。客户端所需的定义字段 |
+| 法术定义 | [法术数据契约](systems/spell-data.md)确定注册表 ID、字段及世界加载同步规则。卷轴和玩家记录引用该 ID | 按契约实施并验证独立服加载与同步 |
 | 卷轴组件 | `item` 通过组件构造不同法术的卷轴，使用时由服务端解析 | 组件 ID，以及空组件或定义缺失时的显示和操作结果 |
 | 法术书与双轨魔力 | 各系统负责自己的玩家数据，服务端写入并提供客户端视图 | 首次登录的初始值，死亡、换维度、重连和重启时各字段的保留或重置规则。法术组遇到缺失定义时的处理。同步字段、时机和接收方 |
 
 ## 内容定义与资源
 
-- 方块、物品和效果类型通过游戏注册流程登记。法术定义建议由自定义数据包注册表在世界加载时读取，Java 效果类型负责执行。法术定义的客户端字段与运行中重载需求仍待确定。 [注册表](https://docs.neoforged.net/docs/1.21.1/concepts/registries/)
+- 方块、物品与流派通过游戏注册流程登记。法术定义由数据包注册表在世界加载时读取并同步。Saturn 提供施法使用的目标选择、条件与动作类型，奥法 Java 行为负责法术机制与结算。 [法术数据契约](systems/spell-data.md) · [注册表](https://docs.neoforged.net/docs/1.21.1/concepts/registries/)
 - 配方使用 `RecipeManager`。法术解锁名单和策略参数由服务端配置提供。物品与标签形式的材料属性有独立的数据来源，由法杖系统负责解释。 [配方](https://docs.neoforged.net/docs/1.21.1/resources/server/recipes/) · [配置与技术约定](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/technicality.md)
 - 手工维护的资产和定义放在 `src/main/resources`，生成资源放在 `src/generated/resources`。语言条目由 DataGen 维护。每个输出路径由一个来源维护。材料资料库提供材料 ID 和设计说明，运行时按明确的物品、标签与结构化配方工作。 [构建配置](../../build.gradle) · [材料维护说明](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/guidelines/document/materials.md)
 
