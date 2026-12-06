@@ -20,7 +20,8 @@
 | 设计 | 负责的问题 |
 | --- | --- |
 | [架构](architecture.md) | 包职责、系统依赖、存档、资源、网络和联动边界 |
-| [施法与战斗](systems/spellcasting.md) | 法术定义、战斗会话、候选补位、效果与伤害 |
+| [施法与战斗](systems/spellcasting.md) | 战斗会话、候选补位、效果与伤害 |
+| [法术、流派与流派属性](systems/spell-data.md) | 法术数据格式、Saturn 接入和施法样本 |
 | [魔力](systems/mana.md) | 双轨储量、支付、超载、Attachment 与同步 |
 | [法术成长](systems/spell-progression.md) | 解锁、精进、一次性条件与法术组 |
 | [法杖与材料](systems/staff.md) | 法杖物品状态、材料数据与属性计算 |
