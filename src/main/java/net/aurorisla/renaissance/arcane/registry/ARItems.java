@@ -1,7 +1,5 @@
 package net.aurorisla.renaissance.arcane.registry;
 
-import java.util.EnumMap;
-import java.util.Map;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
 import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
@@ -12,8 +10,11 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public final class ARItems {
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ArcaneRenaissance.MODID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ArcaneRenaissance.MOD_ID);
 
     public static final DeferredItem<BlockItem> KILN_CHAMBER = ITEMS.registerSimpleBlockItem(ARBlocks.KILN_CHAMBER);
     public static final DeferredItem<BlockItem> MORTAR = ITEMS.registerSimpleBlockItem(ARBlocks.MORTAR);
@@ -38,7 +39,8 @@ public final class ARItems {
         }
     }
 
-    private ARItems() {}
+    private ARItems() {
+    }
 
     public static DeferredItem<KilnPluginItem> kilnPlugin(KilnPlugin plugin) {
         return KILN_PLUGINS.get(plugin);

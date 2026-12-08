@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class KilnChamberBlock extends Block {
@@ -34,7 +35,7 @@ public final class KilnChamberBlock extends Block {
     }
 
     @Override
-    protected MapCodec<KilnChamberBlock> codec() {
+    protected @NotNull MapCodec<KilnChamberBlock> codec() {
         return CODEC;
     }
 
@@ -50,21 +51,21 @@ public final class KilnChamberBlock extends Block {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+    protected void onPlace(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, BlockState old, boolean moving) {
         if (!old.is(this) && !level.isClientSide) {
             level.scheduleTick(pos, this, 1);
         }
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos from, boolean moving) {
+    protected void neighborChanged(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Block neighbor, @NotNull BlockPos from, boolean moving) {
         if (!level.isClientSide && pos.below().equals(from)) {
             level.scheduleTick(pos, this, 1);
         }
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    protected void tick(@NotNull BlockState state, ServerLevel level, BlockPos pos, @NotNull RandomSource random) {
         BlockPos base = pos.below();
         BlockState lower = level.getBlockState(base);
         if (lower.is(Blocks.FURNACE) && level.getBlockEntity(base) instanceof FurnaceBlockEntity furnace) {
@@ -106,18 +107,18 @@ public final class KilnChamberBlock extends Block {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    protected @NotNull InteractionResult useWithoutItem(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hit) {
         return state.getValue(FORMED) ? KilnBlock.openKiln(level, pos.below(), player) : InteractionResult.PASS;
     }
 
     @Override
     @Nullable
-    protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
+    protected MenuProvider getMenuProvider(BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
         return state.getValue(FORMED) && level.getBlockEntity(pos.below()) instanceof KilnBlockEntity kiln ? kiln : null;
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+    protected void onRemove(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull BlockState next, boolean moving) {
         if (!level.isClientSide && !next.is(this)) {
             BlockPos base = pos.below();
             BlockState lower = level.getBlockState(base);

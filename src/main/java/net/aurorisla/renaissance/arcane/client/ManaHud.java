@@ -9,7 +9,8 @@ public final class ManaHud {
     private static final int MARGIN = 6;
     private static final int COLOR = 0xFFFFFF;
 
-    private ManaHud() {}
+    private ManaHud() {
+    }
 
     public static void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
         Minecraft minecraft = Minecraft.getInstance();

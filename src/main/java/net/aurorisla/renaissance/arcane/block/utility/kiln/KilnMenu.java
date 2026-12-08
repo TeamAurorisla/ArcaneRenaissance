@@ -14,6 +14,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.NotNull;
 
 public final class KilnMenu extends AbstractContainerMenu {
     private final Container kiln;
@@ -40,36 +41,36 @@ public final class KilnMenu extends AbstractContainerMenu {
                 }
 
                 @Override
-                public boolean mayPlace(ItemStack stack) {
+                public boolean mayPlace(@NotNull ItemStack stack) {
                     return this.isActive() && !(stack.getItem() instanceof KilnPluginItem);
                 }
 
                 @Override
-                public boolean mayPickup(Player player) {
+                public boolean mayPickup(@NotNull Player player) {
                     return this.isActive();
                 }
             });
         }
         this.addSlot(new Slot(kiln, KilnBlockEntity.FUEL, 34, 75) {
             @Override
-            public boolean mayPlace(ItemStack stack) {
+            public boolean mayPlace(@NotNull ItemStack stack) {
                 return KilnBlockEntity.fuelTime(stack) > 0 || stack.is(Items.BUCKET);
             }
 
             @Override
-            public int getMaxStackSize(ItemStack stack) {
+            public int getMaxStackSize(@NotNull ItemStack stack) {
                 return stack.is(Items.BUCKET) ? 1 : super.getMaxStackSize(stack);
             }
         });
         for (int index = 0; index < 2; index++) {
             this.addSlot(new Slot(kiln, KilnBlockEntity.OUTPUT + index, 117 + index * 18, 30) {
                 @Override
-                public boolean mayPlace(ItemStack stack) {
+                public boolean mayPlace(@NotNull ItemStack stack) {
                     return false;
                 }
 
                 @Override
-                public void onTake(Player player, ItemStack stack) {
+                public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
                     super.onTake(player, stack);
                     if (player instanceof ServerPlayer serverPlayer && this.container instanceof KilnBlockEntity kilnEntity) {
                         kilnEntity.awardExperience(serverPlayer.serverLevel(), player.position());
@@ -85,12 +86,12 @@ public final class KilnMenu extends AbstractContainerMenu {
                 }
 
                 @Override
-                public boolean mayPlace(ItemStack stack) {
+                public boolean mayPlace(@NotNull ItemStack stack) {
                     return KilnBlockEntity.canInstallPlugin(KilnMenu.this.kiln, stack, this.getContainerSlot());
                 }
 
                 @Override
-                public boolean mayPickup(Player player) {
+                public boolean mayPickup(@NotNull Player player) {
                     return KilnBlockEntity.canRemovePlugin(KilnMenu.this.kiln, this.getContainerSlot());
                 }
 
@@ -124,11 +125,11 @@ public final class KilnMenu extends AbstractContainerMenu {
     }
 
     public float burnProgress() {
-        return fraction(0, 1);
+        return this.fraction(0, 1);
     }
 
     public float cookProgress() {
-        return fraction(2, 3);
+        return this.fraction(2, 3);
     }
 
     public boolean isOutputFull() {
@@ -140,12 +141,12 @@ public final class KilnMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return this.kiln.stillValid(player);
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
+    public @NotNull ItemStack quickMoveStack(@NotNull Player player, int index) {
         Slot slot = this.slots.get(index);
         if (!slot.isActive() || !slot.hasItem() || !slot.mayPickup(player)) {
             return ItemStack.EMPTY;

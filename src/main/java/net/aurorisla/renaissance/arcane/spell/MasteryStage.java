@@ -3,11 +3,14 @@ package net.aurorisla.renaissance.arcane.spell;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.List;
-import java.util.Optional;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 
-/** One advancement step of a spell. Omitted fields inherit the previous stage. */
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * One advancement step of a spell. Omitted fields inherit the previous stage.
+ */
 public record MasteryStage(List<CountedIngredient> materials, Optional<StageCondition> condition,
                            Optional<Double> manaCost, Optional<SpellRelease> release,
                            Optional<Double> strengthScale) {

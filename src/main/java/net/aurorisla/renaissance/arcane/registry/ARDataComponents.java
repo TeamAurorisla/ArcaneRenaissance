@@ -9,15 +9,18 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ARDataComponents {
     private static final DeferredRegister.DataComponents DATA_COMPONENTS =
-            DeferredRegister.createDataComponents(ArcaneRenaissance.MODID);
+            DeferredRegister.createDataComponents(ArcaneRenaissance.MOD_ID);
 
-    /** Spell carried by a scroll, card or demonstration scroll. */
+    /**
+     * Spell carried by a scroll, card or demonstration scroll.
+     */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> SPELL_ID =
             DATA_COMPONENTS.registerComponentType("spell_id", builder -> builder
                     .persistent(ResourceLocation.CODEC)
                     .networkSynchronized(ResourceLocation.STREAM_CODEC));
 
-    private ARDataComponents() {}
+    private ARDataComponents() {
+    }
 
     public static void register(IEventBus modBus) {
         DATA_COMPONENTS.register(modBus);

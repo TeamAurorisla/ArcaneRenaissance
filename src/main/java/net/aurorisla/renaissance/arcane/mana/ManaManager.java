@@ -1,9 +1,5 @@
 package net.aurorisla.renaissance.arcane.mana;
 
-import java.math.BigDecimal;
-
-import javax.annotation.Nullable;
-
 import net.aurorisla.renaissance.arcane.event.mana.ManaChangedEvent;
 import net.aurorisla.renaissance.arcane.event.mana.ManaGainEvent;
 import net.aurorisla.renaissance.arcane.mana.ManaData.Balances;
@@ -13,15 +9,21 @@ import net.aurorisla.renaissance.arcane.registry.ARAttributes;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.NeoForge;
 
+import javax.annotation.Nullable;
+import java.math.BigDecimal;
+
 public final class ManaManager {
     private static final int REGEN_INTERVAL = 20;
     private static final double BASE_STABLE_REGEN_PER_SECOND = 1.0;
     private static final ManaGainContext NATURAL_REGEN =
             new ManaGainContext(ManaGainContext.Source.NATURAL_REGEN, null, null);
 
-    private ManaManager() {}
+    private ManaManager() {
+    }
 
-    /** Reads a player's balances and capacities on the server thread. */
+    /**
+     * Reads a player's balances and capacities on the server thread.
+     */
     public static ManaSnapshot snapshot(ServerPlayer player) {
         ManaData mana = player.getExistingDataOrNull(ARAttachments.MANA);
         int overloadSeconds = mana == null ? 0 : ManaOverload.secondsRemaining(mana.overloadTicksRemaining);
@@ -35,13 +37,17 @@ public final class ManaManager {
                 Math.min(mana.balances.dynamic(), maxDynamic), maxStable, maxDynamic, overloadSeconds);
     }
 
-    /** Returns whether the server is tracking an active overload for this player. */
+    /**
+     * Returns whether the server is tracking an active overload for this player.
+     */
     public static boolean isOverloaded(ServerPlayer player) {
         ManaData mana = player.getExistingDataOrNull(ARAttachments.MANA);
         return mana != null && mana.overloadTicksRemaining > 0;
     }
 
-    /** Applies a gain on the server thread and returns the amount actually added. */
+    /**
+     * Applies a gain on the server thread and returns the amount actually added.
+     */
     public static double gain(ServerPlayer player, ManaPool pool, double amount, ManaGainContext context) {
         if (!canChangeMana(player) || !isPositiveFinite(amount)) {
             return 0.0;
@@ -52,7 +58,7 @@ public final class ManaManager {
             return 0.0;
         }
 
-        var event = NeoForge.EVENT_BUS.post(new ManaGainEvent.Pre(player, pool, amount, context));
+        ManaGainEvent.Pre event = NeoForge.EVENT_BUS.post(new ManaGainEvent.Pre(player, pool, amount, context));
         if (event.isCanceled() || !isPositiveFinite(event.getAmount()) || !canChangeMana(player)) {
             return 0.0;
         }
@@ -68,7 +74,9 @@ public final class ManaManager {
         return next - current;
     }
 
-    /** Sets one balance on the server thread, subject to its effective capacity. */
+    /**
+     * Sets one balance on the server thread, subject to its effective capacity.
+     */
     public static ManaSnapshot set(ServerPlayer player, ManaPool pool, double amount) {
         if (!Double.isFinite(amount) || amount < 0.0) {
             throw new IllegalArgumentException("Mana amount must be finite and nonnegative");
@@ -85,7 +93,9 @@ public final class ManaManager {
         return snapshot(player);
     }
 
-    /** Removes up to the requested amount from one pool and returns the amount removed. */
+    /**
+     * Removes up to the requested amount from one pool and returns the amount removed.
+     */
     public static double deduct(ServerPlayer player, ManaPool pool, double amount) {
         if (!canChangeMana(player) || !isPositiveFinite(amount)) {
             return 0.0;
@@ -101,24 +111,32 @@ public final class ManaManager {
         return current - next;
     }
 
-    /** Checks whether the current pools can pay the amount in the specified order on the server thread. */
+    /**
+     * Checks whether the current pools can pay the amount in the specified order on the server thread.
+     */
     public static boolean canConsume(ServerPlayer player, double amount, ManaPool first) {
         return previewConsumption(player, amount, first, OverloadPolicy.NORMAL_ONLY) == ManaPaymentResult.NORMAL;
     }
 
-    /** Pays the entire amount on the server thread or leaves both balances unchanged. */
+    /**
+     * Pays the entire amount on the server thread or leaves both balances unchanged.
+     */
     public static boolean consume(ServerPlayer player, double amount, ManaPool first) {
         return consume(player, amount, first, OverloadPolicy.NORMAL_ONLY) == ManaPaymentResult.NORMAL;
     }
 
-    /** Evaluates payment and overload on the server thread without changing player state. */
+    /**
+     * Evaluates payment and overload on the server thread without changing player state.
+     */
     public static ManaPaymentResult previewConsumption(ServerPlayer player, double amount, ManaPool first,
                                                        OverloadPolicy policy) {
         return canChangeMana(player) ? planConsumption(snapshot(player), amount, first, policy).result()
                 : ManaPaymentResult.INVALID;
     }
 
-    /** Rechecks and commits a normal or explicitly overload-enabled payment on the server thread. */
+    /**
+     * Rechecks and commits a normal or explicitly overload-enabled payment on the server thread.
+     */
     public static ManaPaymentResult consume(ServerPlayer player, double amount, ManaPool first, OverloadPolicy policy) {
         if (!canChangeMana(player)) {
             return ManaPaymentResult.INVALID;
@@ -246,12 +264,12 @@ public final class ManaManager {
 
     private static ManaSnapshot reconcileCapacity(ServerPlayer player, ManaData mana) {
         ManaSnapshot current = snapshot(player);
-        var limited = new Balances(current.stable(), current.dynamic());
+        Balances limited = new Balances(current.stable(), current.dynamic());
         if (!limited.equals(mana.balances)) {
             Balances previous = mana.balances;
             mana.balances = limited;
             if (mana.lastSent != null) {
-                var before = new ManaSnapshot(previous.stable(), previous.dynamic(),
+                ManaSnapshot before = new ManaSnapshot(previous.stable(), previous.dynamic(),
                         mana.lastSent.maxStable(), mana.lastSent.maxDynamic(), mana.lastSent.overloadSecondsRemaining());
                 NeoForge.EVENT_BUS.post(new ManaChangedEvent(player, before, current,
                         ManaChangedEvent.Reason.CAPACITY_CLAMP, null));
@@ -270,5 +288,6 @@ public final class ManaManager {
         return player.isAlive() && (mana == null || !mana.refillOnRespawn);
     }
 
-    private record Payment(ManaPaymentResult result, @Nullable Balances remaining) {}
+    private record Payment(ManaPaymentResult result, @Nullable Balances remaining) {
+    }
 }

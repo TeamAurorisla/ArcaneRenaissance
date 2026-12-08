@@ -1,13 +1,11 @@
 package net.aurorisla.renaissance.arcane.datagen;
 
-import java.util.List;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
 import net.aurorisla.renaissance.arcane.registry.ARBlocks;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
@@ -23,31 +21,37 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
 public final class WorkshopData {
-    private WorkshopData() {}
+    private WorkshopData() {
+    }
 
     public static void register(GatherDataEvent event) {
-        var generator = event.getGenerator();
-        var output = generator.getPackOutput();
-        var registries = event.getLookupProvider();
+        DataGenerator generator = event.getGenerator();
+        PackOutput output = generator.getPackOutput();
+        CompletableFuture<HolderLookup.Provider> registries = event.getLookupProvider();
         if (event.includeClient()) {
             generator.addProvider(true, new WorkshopModels(output, event.getExistingFileHelper()));
         }
         generator.addProvider(event.includeServer(), new Recipes(output, registries));
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(BlockLoot::new, LootContextParamSets.BLOCK)), registries));
-        generator.addProvider(event.includeServer(), new BlockTagsProvider(output, registries, ArcaneRenaissance.MODID,
+        generator.addProvider(event.includeServer(), new BlockTagsProvider(output, registries, ArcaneRenaissance.MOD_ID,
                 event.getExistingFileHelper()) {
             @Override
-            protected void addTags(HolderLookup.Provider lookup) {
+            protected void addTags(HolderLookup.@NotNull Provider lookup) {
                 this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
                         .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get(),
                                 ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get());
             }
 
             @Override
-            public String getName() {
+            public @NotNull String getName() {
                 return "Workshop Block Tags";
             }
         });
@@ -70,7 +74,7 @@ public final class WorkshopData {
         }
 
         @Override
-        protected Iterable<Block> getKnownBlocks() {
+        protected @NotNull Iterable<Block> getKnownBlocks() {
             return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get(),
                     ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get());
         }
@@ -82,7 +86,7 @@ public final class WorkshopData {
         }
 
         @Override
-        protected void buildRecipes(RecipeOutput output) {
+        protected void buildRecipes(@NotNull RecipeOutput output) {
             ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ARItems.IMBUER)
                     .pattern(" C ").pattern("CAC").pattern(" C ")
                     .define('C', ARItems.ROSE_COPPER).define('A', Items.AMETHYST_SHARD)

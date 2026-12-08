@@ -1,6 +1,8 @@
 package net.aurorisla.renaissance.arcane.mana;
 
-/** Current balances, effective capacities, and overload countdown for one player. */
+/**
+ * Current balances, effective capacities, and overload countdown for one player.
+ */
 public record ManaSnapshot(double stable, double dynamic, double maxStable, double maxDynamic,
                            int overloadSecondsRemaining) {
     public ManaSnapshot(double stable, double dynamic, double maxStable, double maxDynamic) {
@@ -8,24 +10,24 @@ public record ManaSnapshot(double stable, double dynamic, double maxStable, doub
     }
 
     public boolean overloaded() {
-        return overloadSecondsRemaining > 0;
+        return this.overloadSecondsRemaining > 0;
     }
 
     public double total() {
-        return stable + dynamic;
+        return this.stable + this.dynamic;
     }
 
     public double current(ManaPool pool) {
         return switch (pool) {
-            case STABLE -> stable;
-            case DYNAMIC -> dynamic;
+            case STABLE -> this.stable;
+            case DYNAMIC -> this.dynamic;
         };
     }
 
     public double capacity(ManaPool pool) {
         return switch (pool) {
-            case STABLE -> maxStable;
-            case DYNAMIC -> maxDynamic;
+            case STABLE -> this.maxStable;
+            case DYNAMIC -> this.maxDynamic;
         };
     }
 }

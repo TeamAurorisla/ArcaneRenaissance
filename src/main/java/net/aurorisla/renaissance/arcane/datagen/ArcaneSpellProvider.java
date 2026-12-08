@@ -6,26 +6,12 @@ import com.iafenvoy.saturn.data.condition.builtin.entity.ExperienceLevelConditio
 import com.iafenvoy.saturn.util.formula.number.Constant;
 import com.iafenvoy.saturn.util.math.CompareOperation;
 import com.iafenvoy.saturn.util.math.Comparison;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 import net.aurorisla.renaissance.arcane.registry.ARSpellBehaviors;
 import net.aurorisla.renaissance.arcane.registry.ARSpellRegistries;
 import net.aurorisla.renaissance.arcane.registry.ARSpellSchools;
-import net.aurorisla.renaissance.arcane.spell.ConditionMode;
-import net.aurorisla.renaissance.arcane.spell.MasteryStage;
-import net.aurorisla.renaissance.arcane.spell.SpellCategory;
-import net.aurorisla.renaissance.arcane.spell.SpellDefinition;
-import net.aurorisla.renaissance.arcane.spell.SpellMastery;
-import net.aurorisla.renaissance.arcane.spell.SpellRarity;
-import net.aurorisla.renaissance.arcane.spell.SpellRelease;
-import net.aurorisla.renaissance.arcane.spell.SpellReleaseType;
-import net.aurorisla.renaissance.arcane.spell.SpellVisibility;
-import net.aurorisla.renaissance.arcane.spell.StageCondition;
+import net.aurorisla.renaissance.arcane.spell.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.PackOutput;
@@ -35,7 +21,15 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 
-/** Generates the built-in spell datapack entries. */
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Generates the built-in spell datapack entries.
+ */
 public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<SpellDefinition> FIREBALL = key("fireball");
     public static final ResourceKey<SpellDefinition> FROST_SHARD = key("frost_shard");
@@ -44,7 +38,7 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
             .add(ARSpellRegistries.SPELL, ArcaneSpellProvider::bootstrap);
 
     public ArcaneSpellProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, BUILDER, Set.of(ArcaneRenaissance.MODID));
+        super(output, registries, BUILDER, Set.of(ArcaneRenaissance.MOD_ID));
     }
 
     private static void bootstrap(BootstrapContext<SpellDefinition> context) {
@@ -52,7 +46,9 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
         context.register(FROST_SHARD, frostShard());
     }
 
-    /** Sample definition from the spell data contract, including the adept stage example. */
+    /**
+     * Sample definition from the spell data contract, including the adept stage example.
+     */
     private static SpellDefinition fireball() {
         RayTargetSelector selector = new RayTargetSelector(new Constant(12.0), new Constant(0.0), false, 1,
                 TargetOrder.NEAREST);
@@ -67,7 +63,9 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
                 ARSpellBehaviors.FIREBALL, Map.of(SpellMastery.ADEPT, adept));
     }
 
-    /** Second R1 sample used to verify loading, scroll construction and the client view. */
+    /**
+     * Second R1 sample used to verify loading, scroll construction and the client view.
+     */
     private static SpellDefinition frostShard() {
         return new SpellDefinition(ARSpellSchools.FROST, SpellCategory.ATTACK, SpellRarity.COMMON,
                 SpellVisibility.VISIBLE, SpellRelease.of(SpellReleaseType.PROJECTILE), 4.0, 0.3,

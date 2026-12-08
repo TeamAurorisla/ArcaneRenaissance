@@ -1,7 +1,5 @@
 package net.aurorisla.renaissance.arcane.item;
 
-import java.util.List;
-import javax.annotation.Nullable;
 import net.aurorisla.renaissance.arcane.mana.ManaText;
 import net.aurorisla.renaissance.arcane.registry.ARDataComponents;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
@@ -19,6 +17,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
+
+import javax.annotation.Nullable;
+import java.util.List;
 
 /**
  * Scroll carrying one spell id in a data component. Using it unlocks the spell for the player; the
@@ -43,7 +45,7 @@ public final class SpellScrollItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return InteractionResultHolder.success(stack);
@@ -69,8 +71,8 @@ public final class SpellScrollItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip,
-                                TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltip,
+                                @NotNull TooltipFlag flag) {
         ResourceLocation spell = spellOf(stack);
         if (spell == null) {
             tooltip.add(Component.translatable(PREFIX + "empty").withStyle(ChatFormatting.GRAY));

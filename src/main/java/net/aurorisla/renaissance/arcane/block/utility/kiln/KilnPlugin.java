@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.block.utility.kiln;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
+import org.jetbrains.annotations.NotNull;
 
 public enum KilnPlugin implements StringRepresentable {
     BELLOWS("bellows"),
@@ -18,7 +19,7 @@ public enum KilnPlugin implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NotNull String getSerializedName() {
         return this.id;
     }
 }

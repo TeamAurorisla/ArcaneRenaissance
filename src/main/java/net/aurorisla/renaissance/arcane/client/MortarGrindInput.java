@@ -24,7 +24,8 @@ public final class MortarGrindInput {
     private static int interval;
     private static boolean stopped;
 
-    private MortarGrindInput() {}
+    private MortarGrindInput() {
+    }
 
     public static void onUse(InputEvent.InteractionKeyMappingTriggered event) {
         if (!event.isUseItem() || event.getHand() != InteractionHand.MAIN_HAND) {

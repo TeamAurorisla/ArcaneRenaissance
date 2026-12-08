@@ -11,10 +11,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.NotNull;
 
 public record AlembicViewPayload(int menuId, AlembicMenu.View view) implements CustomPacketPayload {
     public static final Type<AlembicViewPayload> TYPE =
-            new Type<>(ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "alembic_view"));
+            new Type<>(ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "alembic_view"));
     private static final StreamCodec<RegistryFriendlyByteBuf, AlembicMenu.View> VIEW_CODEC = StreamCodec.composite(
             FluidStack.OPTIONAL_STREAM_CODEC, AlembicMenu.View::solvent,
             ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list(AlembicBlockEntity.INPUT_CAPACITY)), AlembicMenu.View::materials,
@@ -32,7 +33,7 @@ public record AlembicViewPayload(int menuId, AlembicMenu.View view) implements C
     }
 
     @Override
-    public Type<AlembicViewPayload> type() {
+    public @NotNull Type<AlembicViewPayload> type() {
         return TYPE;
     }
 }

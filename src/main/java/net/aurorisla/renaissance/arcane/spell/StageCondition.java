@@ -4,11 +4,14 @@ import com.iafenvoy.saturn.data.condition.EntityCondition;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.List;
-import java.util.Optional;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 
-/** A single one-off mastery condition declared by a spell stage. */
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * A single one-off mastery condition declared by a spell stage.
+ */
 public record StageCondition(ConditionMode mode, EntityCondition predicate,
                              Optional<List<CountedIngredient>> materialsIfMet) {
     private static final Codec<StageCondition> CODEC = RecordCodecBuilder.<StageCondition>create(instance -> instance.group(

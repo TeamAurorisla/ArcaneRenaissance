@@ -1,13 +1,15 @@
 package net.aurorisla.renaissance.arcane.event.mana;
 
-import javax.annotation.Nullable;
-
 import net.aurorisla.renaissance.arcane.mana.ManaGainContext;
 import net.aurorisla.renaissance.arcane.mana.ManaSnapshot;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.Event;
 
-/** Fired on the game bus on the server thread after a balance changes or overload starts. */
+import javax.annotation.Nullable;
+
+/**
+ * Fired on the game bus on the server thread after a balance changes or overload starts.
+ */
 public final class ManaChangedEvent extends Event {
     private final ServerPlayer player;
     private final ManaSnapshot before;
@@ -25,24 +27,24 @@ public final class ManaChangedEvent extends Event {
     }
 
     public ServerPlayer getPlayer() {
-        return player;
+        return this.player;
     }
 
     public ManaSnapshot getBefore() {
-        return before;
+        return this.before;
     }
 
     public ManaSnapshot getAfter() {
-        return after;
+        return this.after;
     }
 
     public Reason getReason() {
-        return reason;
+        return this.reason;
     }
 
     @Nullable
     public ManaGainContext getGainContext() {
-        return gainContext;
+        return this.gainContext;
     }
 
     public enum Reason {

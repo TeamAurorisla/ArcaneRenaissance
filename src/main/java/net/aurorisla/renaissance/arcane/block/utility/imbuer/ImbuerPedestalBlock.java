@@ -11,27 +11,28 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 
 public final class ImbuerPedestalBlock extends Block {
     private static final MapCodec<ImbuerPedestalBlock> CODEC = simpleCodec(ImbuerPedestalBlock::new);
-    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 7, 16);
+    private static final VoxelShape SHAPE = box(0, 0, 0, 16, 7, 16);
 
     public ImbuerPedestalBlock(Properties properties) {
         super(properties);
     }
 
     @Override
-    protected MapCodec<ImbuerPedestalBlock> codec() {
+    protected @NotNull MapCodec<ImbuerPedestalBlock> codec() {
         return CODEC;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hit) {
         return ImbuerBlock.openMenu(level, pos.above(), player);
     }
 }

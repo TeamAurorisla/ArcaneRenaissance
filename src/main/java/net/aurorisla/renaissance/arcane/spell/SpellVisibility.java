@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.spell;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
+import org.jetbrains.annotations.NotNull;
 
 public enum SpellVisibility implements StringRepresentable {
     VISIBLE("visible"),
@@ -16,7 +17,7 @@ public enum SpellVisibility implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NotNull String getSerializedName() {
         return this.id;
     }
 }

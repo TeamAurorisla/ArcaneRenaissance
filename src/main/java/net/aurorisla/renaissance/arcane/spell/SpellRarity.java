@@ -3,6 +3,7 @@ package net.aurorisla.renaissance.arcane.spell;
 import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.util.StringRepresentable;
+import org.jetbrains.annotations.NotNull;
 
 public enum SpellRarity implements StringRepresentable {
     COMMON("common", ChatFormatting.WHITE),
@@ -19,7 +20,7 @@ public enum SpellRarity implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NotNull String getSerializedName() {
         return this.id;
     }
 

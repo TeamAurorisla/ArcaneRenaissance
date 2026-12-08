@@ -1,16 +1,20 @@
 package net.aurorisla.renaissance.arcane.spellbook;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import net.aurorisla.renaissance.arcane.network.SpellbookStatePayload;
 import net.aurorisla.renaissance.arcane.registry.ARAttachments;
 import net.aurorisla.renaissance.arcane.spell.SpellMastery;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Server-side entry point for spellbook state. */
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/**
+ * Server-side entry point for spellbook state.
+ */
 public final class SpellbookManager {
-    private SpellbookManager() {}
+    private SpellbookManager() {
+    }
 
     public static SpellbookSnapshot snapshot(ServerPlayer player) {
         SpellbookData data = player.getExistingDataOrNull(ARAttachments.SPELLBOOK);
@@ -18,7 +22,9 @@ public final class SpellbookManager {
                 : new SpellbookSnapshot(data.unlocks, data.groups, data.currentGroup);
     }
 
-    /** Grants a spell at novice. Returns false when the player already knows it. */
+    /**
+     * Grants a spell at novice. Returns false when the player already knows it.
+     */
     public static boolean unlock(ServerPlayer player, ResourceLocation spell) {
         SpellbookData data = player.getData(ARAttachments.SPELLBOOK);
         if (data.unlocks.containsKey(spell)) {
@@ -44,7 +50,9 @@ public final class SpellbookManager {
         }
     }
 
-    /** Keeps unlocks and saved groups across death. The lifecycle rules are still a Gate topic. */
+    /**
+     * Keeps unlocks and saved groups across death. The lifecycle rules are still a Gate topic.
+     */
     public static void copyOnDeath(ServerPlayer original, ServerPlayer player) {
         SpellbookData previous = original.getExistingDataOrNull(ARAttachments.SPELLBOOK);
         if (previous == null) {

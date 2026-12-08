@@ -13,12 +13,9 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 public record ImbuerRecipe(Ingredient ingredient, ItemStack result, int imbuingTime, double experience)
         implements Recipe<SingleRecipeInput> {
@@ -30,12 +27,12 @@ public record ImbuerRecipe(Ingredient ingredient, ItemStack result, int imbuingT
     ).apply(instance, ImbuerRecipe::new));
 
     @Override
-    public boolean matches(SingleRecipeInput input, Level level) {
+    public boolean matches(SingleRecipeInput input, @NotNull Level level) {
         return this.ingredient.test(input.item());
     }
 
     @Override
-    public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) {
+    public @NotNull ItemStack assemble(@NotNull SingleRecipeInput input, HolderLookup.@NotNull Provider registries) {
         return this.result.copy();
     }
 
@@ -45,17 +42,17 @@ public record ImbuerRecipe(Ingredient ingredient, ItemStack result, int imbuingT
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
+    public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider registries) {
         return this.result;
     }
 
     @Override
-    public NonNullList<Ingredient> getIngredients() {
+    public @NotNull NonNullList<Ingredient> getIngredients() {
         return NonNullList.of(Ingredient.EMPTY, this.ingredient);
     }
 
     @Override
-    public ItemStack getToastSymbol() {
+    public @NotNull ItemStack getToastSymbol() {
         return new ItemStack(ARItems.IMBUER.get());
     }
 
@@ -65,12 +62,12 @@ public record ImbuerRecipe(Ingredient ingredient, ItemStack result, int imbuingT
     }
 
     @Override
-    public RecipeSerializer<ImbuerRecipe> getSerializer() {
+    public @NotNull RecipeSerializer<ImbuerRecipe> getSerializer() {
         return ARRecipeSerializers.IMBUER.get();
     }
 
     @Override
-    public RecipeType<ImbuerRecipe> getType() {
+    public @NotNull RecipeType<ImbuerRecipe> getType() {
         return ARRecipeTypes.IMBUER.get();
     }
 
@@ -79,12 +76,12 @@ public record ImbuerRecipe(Ingredient ingredient, ItemStack result, int imbuingT
                 ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
 
         @Override
-        public MapCodec<ImbuerRecipe> codec() {
+        public @NotNull MapCodec<ImbuerRecipe> codec() {
             return CODEC;
         }
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, ImbuerRecipe> streamCodec() {
+        public @NotNull StreamCodec<RegistryFriendlyByteBuf, ImbuerRecipe> streamCodec() {
             return STREAM_CODEC;
         }
     }

@@ -1,8 +1,6 @@
 package net.aurorisla.renaissance.arcane.network;
 
 import io.netty.buffer.ByteBuf;
-import java.util.HashMap;
-import java.util.Map;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.client.ClientSpellbookState;
 import net.aurorisla.renaissance.arcane.spell.SpellMastery;
@@ -16,10 +14,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public record SpellbookStatePayload(SpellbookSnapshot snapshot) implements CustomPacketPayload {
     public static final Type<SpellbookStatePayload> TYPE = new Type<>(
-            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "spellbook_state"));
+            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "spellbook_state"));
 
     private static final StreamCodec<ByteBuf, SpellMastery> MASTERY =
             ByteBufCodecs.VAR_INT.map(SpellMastery::byId, SpellMastery::ordinal);
@@ -45,7 +47,7 @@ public record SpellbookStatePayload(SpellbookSnapshot snapshot) implements Custo
     }
 
     @Override
-    public Type<SpellbookStatePayload> type() {
+    public @NotNull Type<SpellbookStatePayload> type() {
         return TYPE;
     }
 }

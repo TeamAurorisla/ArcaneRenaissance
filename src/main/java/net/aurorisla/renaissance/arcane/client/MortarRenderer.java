@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 public final class MortarRenderer implements BlockEntityRenderer<MortarBlockEntity> {
     private final ItemRenderer itemRenderer;
@@ -22,7 +23,7 @@ public final class MortarRenderer implements BlockEntityRenderer<MortarBlockEnti
     }
 
     @Override
-    public void render(MortarBlockEntity mortar, float partialTick, PoseStack poses, MultiBufferSource buffers,
+    public void render(MortarBlockEntity mortar, float partialTick, @NotNull PoseStack poses, @NotNull MultiBufferSource buffers,
                        int light, int overlay) {
         ItemStack recent = mortar.recentInput();
         if (recent.isEmpty()) {

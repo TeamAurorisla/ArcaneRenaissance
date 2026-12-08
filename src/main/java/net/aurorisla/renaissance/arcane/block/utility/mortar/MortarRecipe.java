@@ -2,7 +2,6 @@ package net.aurorisla.renaissance.arcane.block.utility.mortar;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.List;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeSerializers;
@@ -13,13 +12,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
 
 public record MortarRecipe(List<CountedIngredient> ingredients, ItemStack result, double experience)
         implements Recipe<MortarRecipe.Input> {
@@ -30,17 +27,16 @@ public record MortarRecipe(List<CountedIngredient> ingredients, ItemStack result
     ).apply(instance, MortarRecipe::new));
 
     @Override
-    public boolean matches(Input input, Level level) {
+    public boolean matches(@NotNull Input input, @NotNull Level level) {
         return this.matchConsumption(input) != null;
     }
 
-    @Nullable
     int[] matchConsumption(Input input) {
         return CountedIngredient.matchSlots(this.ingredients, input);
     }
 
     @Override
-    public ItemStack assemble(Input input, HolderLookup.Provider registries) {
+    public @NotNull ItemStack assemble(@NotNull Input input, HolderLookup.@NotNull Provider registries) {
         return this.result.copy();
     }
 
@@ -50,12 +46,12 @@ public record MortarRecipe(List<CountedIngredient> ingredients, ItemStack result
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
+    public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider registries) {
         return this.result;
     }
 
     @Override
-    public NonNullList<Ingredient> getIngredients() {
+    public @NotNull NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> result = NonNullList.create();
         this.ingredients.forEach(input -> result.add(input.ingredient()));
         return result;
@@ -67,18 +63,18 @@ public record MortarRecipe(List<CountedIngredient> ingredients, ItemStack result
     }
 
     @Override
-    public RecipeSerializer<MortarRecipe> getSerializer() {
+    public @NotNull RecipeSerializer<MortarRecipe> getSerializer() {
         return ARRecipeSerializers.MORTAR.get();
     }
 
     @Override
-    public RecipeType<MortarRecipe> getType() {
+    public @NotNull RecipeType<MortarRecipe> getType() {
         return ARRecipeTypes.MORTAR.get();
     }
 
     public record Input(List<ItemStack> items) implements RecipeInput {
         @Override
-        public ItemStack getItem(int slot) {
+        public @NotNull ItemStack getItem(int slot) {
             return this.items.get(slot);
         }
 
@@ -93,12 +89,12 @@ public record MortarRecipe(List<CountedIngredient> ingredients, ItemStack result
                 ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
 
         @Override
-        public MapCodec<MortarRecipe> codec() {
+        public @NotNull MapCodec<MortarRecipe> codec() {
             return CODEC;
         }
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, MortarRecipe> streamCodec() {
+        public @NotNull StreamCodec<RegistryFriendlyByteBuf, MortarRecipe> streamCodec() {
             return STREAM_CODEC;
         }
     }

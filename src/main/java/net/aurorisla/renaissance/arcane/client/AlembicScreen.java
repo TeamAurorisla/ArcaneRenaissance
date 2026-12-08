@@ -1,8 +1,6 @@
 package net.aurorisla.renaissance.arcane.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.util.List;
-import java.util.Optional;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicMenu;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,11 +12,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+import java.util.Optional;
 
 public final class AlembicScreen extends AbstractContainerScreen<AlembicMenu> {
     private static final String TOOLTIP = "container.arcane_renaissance.alembic.";
     private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "textures/gui/alembic.png");
+            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "textures/gui/alembic.png");
     private static final int VALVE_X = 151;
     private static final int VALVE_Y = 30;
     private static final int VALVE_WIDTH = 17;
@@ -52,17 +54,17 @@ public final class AlembicScreen extends AbstractContainerScreen<AlembicMenu> {
     protected void init() {
         super.init();
         this.addRenderableWidget(new Button(Button.builder(Component.translatable("container.arcane_renaissance.alembic.valve"),
-                button -> this.clickMenuButton(AlembicMenu.TOGGLE_VALVE))
+                        button -> this.clickMenuButton(AlembicMenu.TOGGLE_VALVE))
                 .bounds(this.leftPos + VALVE_X, this.topPos + VALVE_Y, VALVE_WIDTH, VALVE_HEIGHT)) {
             @Override
-            protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-                if (menu.status().isOpen()) {
+            protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+                if (AlembicScreen.this.menu.status().isOpen()) {
                     graphics.blit(TEXTURE, this.getX(), this.getY(), 176, 0, 17, 17);
                 }
             }
 
             @Override
-            public void playDownSound(SoundManager sounds) {
+            public void playDownSound(@NotNull SoundManager sounds) {
                 sounds.play(SimpleSoundInstance.forUI(SoundEvents.LEVER_CLICK, 1.0F));
             }
         });
@@ -115,7 +117,7 @@ public final class AlembicScreen extends AbstractContainerScreen<AlembicMenu> {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         this.renderTooltip(graphics, mouseX, mouseY);
         if (this.isHovering(TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {
@@ -124,7 +126,7 @@ public final class AlembicScreen extends AbstractContainerScreen<AlembicMenu> {
     }
 
     private void renderTankTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-        var view = this.menu.view();
+        AlembicMenu.View view = this.menu.view();
         Component solvent = view.solvent().isEmpty() ? Component.translatable(TOOLTIP + "empty")
                 : Component.translatable(TOOLTIP + "solvent", view.solvent().getHoverName(), view.solvent().getAmount());
         if (view.materials().isEmpty() && view.results().isEmpty()) {

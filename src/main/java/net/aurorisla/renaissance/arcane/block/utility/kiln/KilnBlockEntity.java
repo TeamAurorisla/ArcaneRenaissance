@@ -1,8 +1,5 @@
 package net.aurorisla.renaissance.arcane.block.utility.kiln;
 
-import java.util.ArrayList;
-import java.util.EnumSet;
-import java.util.List;
 import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntities;
@@ -31,7 +28,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
 
 public final class KilnBlockEntity extends BaseContainerBlockEntity {
     static final int BASIC_INPUTS = 2;
@@ -278,7 +280,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    public void setItem(int slot, ItemStack stack) {
+    public void setItem(int slot, @NotNull ItemStack stack) {
         if ((slot < INPUTS || slot >= PLUGINS) && !ItemStack.isSameItemSameComponents(this.getItem(slot), stack)) {
             this.resetProgress();
         }
@@ -286,7 +288,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    public ItemStack removeItem(int slot, int count) {
+    public @NotNull ItemStack removeItem(int slot, int count) {
         ItemStack removed = super.removeItem(slot, count);
         if (slot >= PLUGINS && !removed.isEmpty()) {
             this.resetProgress();
@@ -295,11 +297,11 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return this.level != null && KilnChamberBlock.isFormed(this.level, this.worldPosition.above())
                 && this.level.getBlockEntity(this.worldPosition) == this
                 && (player.canInteractWithBlock(this.worldPosition, 1.0)
-                        || player.canInteractWithBlock(this.worldPosition.above(), 1.0));
+                || player.canInteractWithBlock(this.worldPosition.above(), 1.0));
     }
 
     @Override
@@ -308,22 +310,22 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    protected NonNullList<ItemStack> getItems() {
+    protected @NotNull NonNullList<ItemStack> getItems() {
         return this.items;
     }
 
     @Override
-    protected void setItems(NonNullList<ItemStack> items) {
+    protected void setItems(@NotNull NonNullList<ItemStack> items) {
         this.items = items;
     }
 
     @Override
-    protected Component getDefaultName() {
+    protected @NotNull Component getDefaultName() {
         return Component.translatable("container.arcane_renaissance.kiln");
     }
 
     @Override
-    protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    protected @NotNull AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory) {
         return new KilnMenu(containerId, inventory, this, new ContainerData() {
             @Override
             public int get(int index) {
@@ -350,7 +352,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         this.items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, this.items, registries);
@@ -364,7 +366,7 @@ public final class KilnBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         ContainerHelper.saveAllItems(tag, this.items, registries);
         tag.putInt("FuelRemaining", this.burnTime);

@@ -10,7 +10,8 @@ public final class ARSpellBehaviors {
     public static final ResourceLocation FIREBALL = ARSpellRegistries.id("fireball");
     public static final ResourceLocation FROST_SHARD = ARSpellRegistries.id("frost_shard");
 
-    private ARSpellBehaviors() {}
+    private ARSpellBehaviors() {
+    }
 
     static void register(RegisterEvent.RegisterHelper<SpellBehavior> helper) {
         helper.register(FIREBALL, new FireballBehavior());

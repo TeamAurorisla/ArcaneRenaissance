@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 final class AlembicLiquidRenderer {
     private static final int TILE_SIZE = 16;
@@ -19,18 +20,17 @@ final class AlembicLiquidRenderer {
     private final AlembicMaterialColors materialColors = new AlembicMaterialColors();
 
     int render(GuiGraphics graphics, AlembicMenu.View contents, int x, int y, int width, int height) {
-        var solvent = contents.solvent();
+        FluidStack solvent = contents.solvent();
         if (solvent.isEmpty()) {
             return 0;
         }
         int fill = Mth.clamp(Mth.ceil((float) solvent.getAmount() * height / AlembicBlockEntity.SOLVENT_CAPACITY), 1, height);
         int bottom = y + height;
         int liquidTop = bottom - fill;
-        var extension = IClientFluidTypeExtensions.of(solvent.getFluid());
+        IClientFluidTypeExtensions extension = IClientFluidTypeExtensions.of(solvent.getFluid());
         int tint = extension.getTintColor(solvent);
         ResourceLocation texture = extension.getStillTexture(solvent);
-        TextureAtlasSprite sprite = texture == null ? null
-                : Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(texture);
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(texture);
         if (sprite == null || sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation())) {
             graphics.fill(x, liquidTop, x + width, bottom, tint);
         } else {

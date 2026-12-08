@@ -1,6 +1,5 @@
 package net.aurorisla.renaissance.arcane.registry;
 
-import java.util.function.Supplier;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.mana.ManaData;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookData;
@@ -10,13 +9,15 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.function.Supplier;
+
 public final class ARAttachments {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
-            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ArcaneRenaissance.MODID);
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ArcaneRenaissance.MOD_ID);
 
     public static final Supplier<AttachmentType<ManaData>> MANA = ATTACHMENTS.register("mana",
             () -> AttachmentType.builder(holder -> new ManaData(holder instanceof ServerPlayer player
-                    ? player.getAttributeValue(ARAttributes.MAX_STABLE) : 0.0, 0.0))
+                            ? player.getAttributeValue(ARAttributes.MAX_STABLE) : 0.0, 0.0))
                     .serialize(ManaData.CODEC)
                     .build());
 
@@ -25,7 +26,8 @@ public final class ARAttachments {
                     .serialize(SpellbookData.CODEC)
                     .build());
 
-    private ARAttachments() {}
+    private ARAttachments() {
+    }
 
     public static void register(IEventBus modBus) {
         ATTACHMENTS.register(modBus);

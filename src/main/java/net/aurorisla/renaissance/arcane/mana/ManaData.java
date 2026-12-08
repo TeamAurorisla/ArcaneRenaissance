@@ -1,9 +1,9 @@
 package net.aurorisla.renaissance.arcane.mana;
 
-import javax.annotation.Nullable;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import javax.annotation.Nullable;
 
 public final class ManaData {
     private static final Codec<Double> AMOUNT = Codec.doubleRange(0.0, Double.MAX_VALUE);
@@ -18,7 +18,8 @@ public final class ManaData {
     int regenTicks;
     int overloadTicksRemaining;
     boolean refillOnRespawn;
-    @Nullable ManaSnapshot lastSent;
+    @Nullable
+    ManaSnapshot lastSent;
 
     public ManaData(double stable, double dynamic) {
         this(stable, dynamic, 0, false);
@@ -30,5 +31,6 @@ public final class ManaData {
         this.refillOnRespawn = refillOnRespawn;
     }
 
-    record Balances(double stable, double dynamic) {}
+    record Balances(double stable, double dynamic) {
+    }
 }

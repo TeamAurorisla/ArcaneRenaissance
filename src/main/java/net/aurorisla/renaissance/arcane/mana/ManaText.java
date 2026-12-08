@@ -1,12 +1,13 @@
 package net.aurorisla.renaissance.arcane.mana;
 
+import net.minecraft.network.chat.Component;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-import net.minecraft.network.chat.Component;
-
 public final class ManaText {
-    private ManaText() {}
+    private ManaText() {
+    }
 
     public static Component stable(ManaSnapshot snapshot) {
         return Component.translatable("hud.arcane_renaissance.mana.stable",

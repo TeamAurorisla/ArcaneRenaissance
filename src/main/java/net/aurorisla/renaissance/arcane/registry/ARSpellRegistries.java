@@ -24,7 +24,8 @@ public final class ARSpellRegistries {
     private static Registry<SpellBehavior> behaviors;
     private static Registry<SpellSchool> schools;
 
-    private ARSpellRegistries() {}
+    private ARSpellRegistries() {
+    }
 
     public static void newRegistries(NewRegistryEvent event) {
         behaviors = event.create(new RegistryBuilder<>(SPELL_BEHAVIOR));
@@ -52,7 +53,7 @@ public final class ARSpellRegistries {
     }
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, path);
+        return ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, path);
     }
 
     private static <T> ResourceKey<Registry<T>> key(String path) {

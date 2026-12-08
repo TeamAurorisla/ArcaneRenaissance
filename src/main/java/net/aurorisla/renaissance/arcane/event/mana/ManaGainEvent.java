@@ -18,18 +18,20 @@ public abstract class ManaGainEvent extends Event {
     }
 
     public ServerPlayer getPlayer() {
-        return player;
+        return this.player;
     }
 
     public ManaPool getPool() {
-        return pool;
+        return this.pool;
     }
 
     public ManaGainContext getContext() {
-        return context;
+        return this.context;
     }
 
-    /** Fired on the game bus on the server thread, before the gain is clamped to capacity. */
+    /**
+     * Fired on the game bus on the server thread, before the gain is clamped to capacity.
+     */
     public static final class Pre extends ManaGainEvent implements ICancellableEvent {
         private double amount;
 
@@ -39,7 +41,7 @@ public abstract class ManaGainEvent extends Event {
         }
 
         public double getAmount() {
-            return amount;
+            return this.amount;
         }
 
         public void setAmount(double amount) {

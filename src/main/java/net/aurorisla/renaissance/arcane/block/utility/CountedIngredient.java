@@ -2,11 +2,11 @@ package net.aurorisla.renaissance.arcane.block.utility;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.List;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeInput;
-import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public record CountedIngredient(Ingredient ingredient, int count) {
     public static final Codec<CountedIngredient> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -14,7 +14,6 @@ public record CountedIngredient(Ingredient ingredient, int count) {
             Codec.intRange(1, 99).optionalFieldOf("count", 1).forGetter(CountedIngredient::count)
     ).apply(instance, CountedIngredient::new));
 
-    @Nullable
     public static int[] matchSlots(List<CountedIngredient> ingredients, RecipeInput input) {
         int occupied = 0;
         for (int slot = 0; slot < input.size(); slot++) {

@@ -6,9 +6,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 public final class ARGuiLayers {
-    private ARGuiLayers() {}
+    private ARGuiLayers() {
+    }
 
     public static void register(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "mana_hud"), ManaHud::render);
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "mana_hud"), ManaHud::render);
     }
 }

@@ -11,17 +11,12 @@ import net.aurorisla.renaissance.arcane.registry.ARTooltipComponents;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.*;
 
-@EventBusSubscriber(modid = ArcaneRenaissance.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = ArcaneRenaissance.MOD_ID, value = Dist.CLIENT)
 public final class ArcaneClientEvents {
-    private ArcaneClientEvents() {}
+    private ArcaneClientEvents() {
+    }
 
     @SubscribeEvent
     public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {

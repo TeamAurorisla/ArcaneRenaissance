@@ -1,6 +1,5 @@
 package net.aurorisla.renaissance.arcane.client;
 
-import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -8,7 +7,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public final class AlembicTankTooltip implements TooltipComponent, ClientTooltipComponent {
     private static final String KEY = "container.arcane_renaissance.alembic.";
@@ -21,7 +23,8 @@ public final class AlembicTankTooltip implements TooltipComponent, ClientTooltip
     private final int columns;
     private final List<ItemStack> materials;
     private final List<ItemStack> results;
-    @Nullable private final Component remaining;
+    @Nullable
+    private final Component remaining;
 
     AlembicTankTooltip(List<ItemStack> materials, List<ItemStack> results, int screenWidth, int screenHeight) {
         this.columns = Mth.clamp((screenWidth - 16) / ICON_PITCH, 1, MAX_COLUMNS);
@@ -47,7 +50,7 @@ public final class AlembicTankTooltip implements TooltipComponent, ClientTooltip
     }
 
     @Override
-    public int getWidth(Font font) {
+    public int getWidth(@NotNull Font font) {
         int gridWidth = Math.min(this.columns, Math.max(this.materials.size(), this.results.size())) * ICON_PITCH;
         int materialsLabelWidth = this.materials.isEmpty() ? 0 : font.width(Component.translatable(KEY + "materials"));
         int resultsLabelWidth = this.results.isEmpty() ? 0 : font.width(Component.translatable(KEY + "results"));
@@ -56,7 +59,7 @@ public final class AlembicTankTooltip implements TooltipComponent, ClientTooltip
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, GuiGraphics graphics) {
+    public void renderImage(@NotNull Font font, int x, int y, @NotNull GuiGraphics graphics) {
         if (!this.materials.isEmpty()) {
             this.renderSection(font, graphics, x, y, Component.translatable(KEY + "materials"), this.materials);
             y += this.sectionHeight(this.materials);

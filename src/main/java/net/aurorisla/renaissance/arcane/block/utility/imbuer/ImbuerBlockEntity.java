@@ -1,9 +1,5 @@
 package net.aurorisla.renaissance.arcane.block.utility.imbuer;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntities;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
@@ -14,22 +10,25 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public final class ImbuerBlockEntity extends BlockEntity implements MenuProvider {
     static final int INPUT = 0;
@@ -47,7 +46,8 @@ public final class ImbuerBlockEntity extends BlockEntity implements MenuProvider
     private final Set<BlockPos> boundPillars = new HashSet<>();
     private final RecipeManager.CachedCheck<SingleRecipeInput, ImbuerRecipe> recipeCheck =
             RecipeManager.createCheck(ARRecipeTypes.IMBUER.get());
-    @Nullable private ResourceLocation workingRecipe;
+    @Nullable
+    private ResourceLocation workingRecipe;
     private ItemStack workingInput = ItemStack.EMPTY;
     private long work;
     private long requiredWork;
@@ -70,7 +70,7 @@ public final class ImbuerBlockEntity extends BlockEntity implements MenuProvider
         }
 
         ItemStack input = this.inventory.getItem(INPUT);
-        var holder = input.isEmpty() ? null : this.recipeCheck.getRecipeFor(new SingleRecipeInput(input), level).orElse(null);
+        RecipeHolder<ImbuerRecipe> holder = input.isEmpty() ? null : this.recipeCheck.getRecipeFor(new SingleRecipeInput(input), level).orElse(null);
         if (holder == null) {
             this.clearBatch();
             this.setActive(false);
@@ -226,12 +226,12 @@ public final class ImbuerBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override
-    public Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.translatable("block.arcane_renaissance.imbuer");
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int id, Inventory playerInventory, Player player) {
+    public AbstractContainerMenu createMenu(int id, @NotNull Inventory playerInventory, @NotNull Player player) {
         if (this.level instanceof ServerLevel level) {
             this.refreshLinks(level, ImbuerBlock.hasPedestal(level, this.worldPosition));
         }
@@ -239,7 +239,7 @@ public final class ImbuerBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         this.experience.save(tag);
         ContainerHelper.saveAllItems(tag, NonNullList.of(ItemStack.EMPTY, this.inventory.getItem(INPUT),
@@ -253,7 +253,7 @@ public final class ImbuerBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         this.experience.load(tag);
         NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);

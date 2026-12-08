@@ -1,12 +1,7 @@
 package net.aurorisla.renaissance.arcane.event;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
-import net.aurorisla.renaissance.arcane.registry.ARAttributes;
-import net.aurorisla.renaissance.arcane.registry.ARCommands;
-import net.aurorisla.renaissance.arcane.registry.ARDataMaps;
-import net.aurorisla.renaissance.arcane.registry.ARDataProviders;
-import net.aurorisla.renaissance.arcane.registry.ARPayloads;
-import net.aurorisla.renaissance.arcane.registry.ARSpellRegistries;
+import net.aurorisla.renaissance.arcane.registry.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -18,9 +13,10 @@ import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-@EventBusSubscriber(modid = ArcaneRenaissance.MODID)
+@EventBusSubscriber(modid = ArcaneRenaissance.MOD_ID)
 public final class ArcaneEvents {
-    private ArcaneEvents() {}
+    private ArcaneEvents() {
+    }
 
     @SubscribeEvent
     public static void onNewRegistries(NewRegistryEvent event) {

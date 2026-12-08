@@ -1,9 +1,9 @@
 package net.aurorisla.renaissance.arcane.mana;
 
-import javax.annotation.Nullable;
-
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+
+import javax.annotation.Nullable;
 
 public record ManaGainContext(Source source, @Nullable LivingEntity target, @Nullable DamageSource damageSource) {
     public enum Source {

@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ARMenus {
     private static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(Registries.MENU, ArcaneRenaissance.MODID);
+            DeferredRegister.create(Registries.MENU, ArcaneRenaissance.MOD_ID);
 
     public static final DeferredHolder<MenuType<?>, MenuType<KilnMenu>> KILN =
             MENUS.register("kiln", () -> new MenuType<>(KilnMenu::new, FeatureFlags.DEFAULT_FLAGS));
@@ -22,7 +22,8 @@ public final class ARMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<ImbuerMenu>> IMBUER =
             MENUS.register("imbuer", () -> new MenuType<>(ImbuerMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
-    private ARMenus() {}
+    private ARMenus() {
+    }
 
     public static void register(IEventBus modBus) {
         MENUS.register(modBus);

@@ -10,7 +10,8 @@ final class ManaOverload {
     private static final int RECOVERY_SECONDS = 30;
     static final int DURATION_TICKS = (HOLD_SECONDS + RECOVERY_SECONDS) * TICKS_PER_SECOND;
 
-    private ManaOverload() {}
+    private ManaOverload() {
+    }
 
     static int secondsRemaining(int ticksRemaining) {
         return (ticksRemaining + TICKS_PER_SECOND - 1) / TICKS_PER_SECOND;

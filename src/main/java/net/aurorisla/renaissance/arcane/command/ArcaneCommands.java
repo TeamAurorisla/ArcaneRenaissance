@@ -5,13 +5,7 @@ import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
-import net.aurorisla.renaissance.arcane.mana.ManaGainContext;
-import net.aurorisla.renaissance.arcane.mana.ManaManager;
-import net.aurorisla.renaissance.arcane.mana.ManaPaymentResult;
-import net.aurorisla.renaissance.arcane.mana.ManaPool;
-import net.aurorisla.renaissance.arcane.mana.ManaSnapshot;
-import net.aurorisla.renaissance.arcane.mana.ManaText;
-import net.aurorisla.renaissance.arcane.mana.OverloadPolicy;
+import net.aurorisla.renaissance.arcane.mana.*;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -25,7 +19,8 @@ public final class ArcaneCommands {
             Component.translatable(MANA_MESSAGE + "dead_player"));
     private static final ManaGainContext COMMAND_GAIN = new ManaGainContext(ManaGainContext.Source.EXTERNAL, null, null);
 
-    private ArcaneCommands() {}
+    private ArcaneCommands() {
+    }
 
     public static LiteralArgumentBuilder<CommandSourceStack> root() {
         return Commands.literal("arcane").then(Commands.literal("mana")

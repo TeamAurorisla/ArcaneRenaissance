@@ -4,9 +4,12 @@ import com.iafenvoy.saturn.data.ability.TargetSelector;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import java.util.Optional;
 
-/** Where a spell takes effect and which Saturn selector locks its initial target. */
+/**
+ * Where a spell takes effect and which Saturn selector locks its initial target.
+ */
 public record SpellRelease(SpellReleaseType type, Optional<TargetSelector> targetSelector) {
     public static final Codec<SpellRelease> CODEC = RecordCodecBuilder.<SpellRelease>create(instance -> instance.group(
             SpellReleaseType.CODEC.fieldOf("type").forGetter(SpellRelease::type),

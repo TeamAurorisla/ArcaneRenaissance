@@ -1,6 +1,5 @@
 package net.aurorisla.renaissance.arcane.block.utility.alembic;
 
-import java.util.List;
 import net.aurorisla.renaissance.arcane.network.AlembicViewPayload;
 import net.aurorisla.renaissance.arcane.registry.ARMenus;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,9 +11,13 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public final class AlembicMenu extends AbstractContainerMenu {
     public static final int TOGGLE_VALVE = 0;
@@ -23,7 +26,8 @@ public final class AlembicMenu extends AbstractContainerMenu {
     private static final int INPUT = 0;
     private static final int PLAYER_INVENTORY_START = 3;
 
-    @Nullable private final AlembicBlockEntity alembic;
+    @Nullable
+    private final AlembicBlockEntity alembic;
     private final Player viewer;
     private final DataSlot progress = DataSlot.standalone();
     private final DataSlot status = DataSlot.standalone();
@@ -43,7 +47,7 @@ public final class AlembicMenu extends AbstractContainerMenu {
         Container input = alembic == null ? new SimpleContainer(1) : alembic.inputSlot();
         this.addSlot(new Slot(input, 0, 15, 29) {
             @Override
-            public int getMaxStackSize(ItemStack stack) {
+            public int getMaxStackSize(@NotNull ItemStack stack) {
                 return AlembicBlockEntity.containsSolvent(stack) ? 1 : super.getMaxStackSize(stack);
             }
         });
@@ -51,12 +55,12 @@ public final class AlembicMenu extends AbstractContainerMenu {
         for (int slot = 0; slot < 2; slot++) {
             this.addSlot(new Slot(output, slot, 111 + slot * 18, 66) {
                 @Override
-                public boolean mayPlace(ItemStack stack) {
+                public boolean mayPlace(@NotNull ItemStack stack) {
                     return false;
                 }
 
                 @Override
-                public void onTake(Player player, ItemStack stack) {
+                public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
                     super.onTake(player, stack);
                     if (alembic != null && player instanceof ServerPlayer serverPlayer) {
                         alembic.awardExperience(serverPlayer.serverLevel(), serverPlayer.position());
@@ -77,12 +81,12 @@ public final class AlembicMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return this.alembic == null || this.alembic.stillValid(player);
     }
 
     @Override
-    public boolean clickMenuButton(Player player, int button) {
+    public boolean clickMenuButton(@NotNull Player player, int button) {
         if (this.alembic == null || !this.stillValid(player)) {
             return false;
         }
@@ -90,7 +94,7 @@ public final class AlembicMenu extends AbstractContainerMenu {
             case TOGGLE_VALVE -> this.alembic.toggleValve();
             case RETRIEVE_DRY_MATERIALS -> this.getCarried().isEmpty() && this.alembic.retrieveFromDryTank(player);
             case TRANSFER_SOLVENT -> {
-                var transfer = this.alembic.transferSolvent(player, this.getCarried());
+                FluidActionResult transfer = this.alembic.transferSolvent(player, this.getCarried());
                 if (transfer.isSuccess()) {
                     this.setCarried(transfer.getResult());
                 }
@@ -101,7 +105,7 @@ public final class AlembicMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
+    public @NotNull ItemStack quickMoveStack(@NotNull Player player, int index) {
         if (!this.stillValid(player) || index < INPUT || index >= this.slots.size()) {
             return ItemStack.EMPTY;
         }

@@ -2,15 +2,18 @@ package net.aurorisla.renaissance.arcane.spellbook;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.aurorisla.renaissance.arcane.spell.SpellMastery;
+import net.minecraft.resources.ResourceLocation;
+
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.annotation.Nullable;
-import net.aurorisla.renaissance.arcane.spell.SpellMastery;
-import net.minecraft.resources.ResourceLocation;
 
-/** Player spellbook attachment state: unlocks, saved groups and the current group index. */
+/**
+ * Player spellbook attachment state: unlocks, saved groups and the current group index.
+ */
 public final class SpellbookData {
     public static final int MAX_GROUPS = 64;
 
@@ -26,7 +29,8 @@ public final class SpellbookData {
     Map<ResourceLocation, SpellMastery> unlocks;
     List<SpellGroup> groups;
     int currentGroup;
-    @Nullable SpellbookSnapshot lastSent;
+    @Nullable
+    SpellbookSnapshot lastSent;
 
     public SpellbookData() {
         this(Map.of(), List.of(), 0);

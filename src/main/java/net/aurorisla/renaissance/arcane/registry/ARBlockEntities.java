@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ARBlockEntities {
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ArcaneRenaissance.MODID);
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ArcaneRenaissance.MOD_ID);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KilnBlockEntity>> KILN =
             BLOCK_ENTITIES.register("kiln", () -> BlockEntityType.Builder.of(KilnBlockEntity::new, ARBlocks.KILN.get()).build(null));
@@ -27,7 +27,8 @@ public final class ARBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InductorBlockEntity>> INDUCTOR =
             BLOCK_ENTITIES.register("inductor", () -> BlockEntityType.Builder.of(InductorBlockEntity::new, ARBlocks.INDUCTOR.get()).build(null));
 
-    private ARBlockEntities() {}
+    private ARBlockEntities() {
+    }
 
     public static void register(IEventBus modBus) {
         BLOCK_ENTITIES.register(modBus);

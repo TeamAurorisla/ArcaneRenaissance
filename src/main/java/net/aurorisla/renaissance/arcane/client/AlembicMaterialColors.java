@@ -1,22 +1,19 @@
 package net.aurorisla.renaissance.arcane.client;
 
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import com.mojang.blaze3d.platform.NativeImage;
 import net.aurorisla.renaissance.arcane.registry.ARDataMaps;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.*;
 
 final class AlembicMaterialColors {
     private static final int NO_COLOR = -1;
@@ -170,8 +167,8 @@ final class AlembicMaterialColors {
 
     private record Layer(TextureAtlasSprite sprite, int tint) {
         void compose(int[] canvas, int width, int height) {
-            var spriteContents = this.sprite.contents();
-            var image = spriteContents.getOriginalImage();
+            SpriteContents spriteContents = this.sprite.contents();
+            NativeImage image = spriteContents.getOriginalImage();
             for (int y = 0; y < height; y++) {
                 int sampleY = (2 * y + 1) * spriteContents.height() / (2 * height);
                 for (int x = 0; x < width; x++) {
@@ -201,7 +198,7 @@ final class AlembicMaterialColors {
     private record Material(ItemStack stack) {
         @Override
         public boolean equals(Object other) {
-            return other instanceof Material material && ItemStack.isSameItemSameComponents(this.stack, material.stack);
+            return other instanceof Material(ItemStack stack1) && ItemStack.isSameItemSameComponents(this.stack, stack1);
         }
 
         @Override

@@ -23,11 +23,12 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class ImbuerBlock extends BaseEntityBlock {
     private static final MapCodec<ImbuerBlock> CODEC = simpleCodec(ImbuerBlock::new);
-    private static final VoxelShape SHAPE = Block.box(2, 2, 2, 14, 14, 14);
+    private static final VoxelShape SHAPE = box(2, 2, 2, 14, 14, 14);
     public static final BooleanProperty ACTIVE = BlockStateProperties.LIT;
 
     public ImbuerBlock(Properties properties) {
@@ -36,7 +37,7 @@ public final class ImbuerBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<ImbuerBlock> codec() {
+    protected @NotNull MapCodec<ImbuerBlock> codec() {
         return CODEC;
     }
 
@@ -46,7 +47,7 @@ public final class ImbuerBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    protected boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
         return hasPedestal(level, pos);
     }
 
@@ -55,29 +56,29 @@ public final class ImbuerBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    protected @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new ImbuerBlockEntity(pos, state);
     }
 
     @Override
     @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state, @NotNull BlockEntityType<T> type) {
         return level instanceof ServerLevel server ? createTickerHelper(type, ARBlockEntities.IMBUER.get(),
                 (ignored, pos, current, imbuer) -> imbuer.serverTick(server)) : null;
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hit) {
         return openMenu(level, pos, player);
     }
 
@@ -92,7 +93,7 @@ public final class ImbuerBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+    protected void onRemove(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, BlockState replacement, boolean moving) {
         if (!replacement.is(this) && level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof ImbuerBlockEntity imbuer) {
             imbuer.onRemoved(server);
         }

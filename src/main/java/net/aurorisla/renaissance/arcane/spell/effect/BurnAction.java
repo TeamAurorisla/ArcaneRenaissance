@@ -7,6 +7,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Applies the blaze school's burn attribute. Existing burn keeps the longer remaining duration.
@@ -18,7 +19,7 @@ public record BurnAction(double chance, int durationTicks) implements BiEntityAc
     ).apply(instance, BurnAction::new));
 
     @Override
-    public MapCodec<BurnAction> codec() {
+    public @NotNull MapCodec<BurnAction> codec() {
         return CODEC;
     }
 

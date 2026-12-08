@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.spell;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
+import org.jetbrains.annotations.NotNull;
 
 public enum ConditionMode implements StringRepresentable {
     REQUIRED("required"),
@@ -15,7 +16,7 @@ public enum ConditionMode implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NotNull String getSerializedName() {
         return this.id;
     }
 }

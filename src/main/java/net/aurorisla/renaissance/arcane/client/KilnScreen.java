@@ -13,10 +13,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import org.jetbrains.annotations.NotNull;
 
 public final class KilnScreen extends AbstractContainerScreen<KilnMenu> {
     private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "textures/gui/kiln.png");
+            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "textures/gui/kiln.png");
     private static final int PANEL_WIDTH = 176;
     private static final int PANEL_HEIGHT = 195;
     private static final int PLUGIN_PANEL_WIDTH = 27;
@@ -47,7 +48,7 @@ public final class KilnScreen extends AbstractContainerScreen<KilnMenu> {
                 .bounds(this.leftPos + PLUGIN_BUTTON_X, this.topPos + PLUGIN_BUTTON_Y, 21, 19)) {
             @Override
             protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-                boolean expanded = menu.arePluginSlotsVisible();
+                boolean expanded = KilnScreen.this.menu.arePluginSlotsVisible();
                 int textureX = expanded ? PLUGIN_BUTTON_ACTIVE_TEXTURE_X : PLUGIN_BUTTON_X;
                 graphics.blit(TEXTURE, this.getX(), this.getY(), textureX, PLUGIN_BUTTON_Y, this.getWidth(), this.getHeight());
                 if (expanded) {
@@ -65,7 +66,7 @@ public final class KilnScreen extends AbstractContainerScreen<KilnMenu> {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         this.renderTooltip(graphics, mouseX, mouseY);
         if (this.menu.isOutputFull() && this.isHovering(72, 30, 32, 15, mouseX, mouseY)) {

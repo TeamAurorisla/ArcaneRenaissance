@@ -1,7 +1,5 @@
 package net.aurorisla.renaissance.arcane.block.utility.mortar;
 
-import java.util.ArrayList;
-import java.util.List;
 import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntities;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
@@ -20,11 +18,16 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class MortarBlockEntity extends BlockEntity {
     public static final int INPUT_SLOTS = 4;
@@ -96,8 +99,8 @@ public final class MortarBlockEntity extends BlockEntity {
     }
 
     boolean grind(ServerLevel server) {
-        var input = new MortarRecipe.Input(this.inputs);
-        var holder = this.recipes.getRecipeFor(input, server).orElse(null);
+        MortarRecipe.Input input = new MortarRecipe.Input(this.inputs);
+        RecipeHolder<MortarRecipe> holder = this.recipes.getRecipeFor(input, server).orElse(null);
         if (holder == null) {
             return false;
         }
@@ -178,7 +181,7 @@ public final class MortarBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         this.inputs.clear();
         ContainerHelper.loadAllItems(tag, this.inputs, registries);
@@ -186,7 +189,7 @@ public final class MortarBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         ContainerHelper.saveAllItems(tag, this.inputs, registries);
         tag.putInt("RecentSlot", this.recentSlot);
@@ -198,7 +201,7 @@ public final class MortarBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 }

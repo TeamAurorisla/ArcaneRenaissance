@@ -2,8 +2,11 @@ package net.aurorisla.renaissance.arcane.spell;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
+import org.jetbrains.annotations.NotNull;
 
-/** Fixed mastery ladder. Declaration order is the advancement order. */
+/**
+ * Fixed mastery ladder. Declaration order is the advancement order.
+ */
 public enum SpellMastery implements StringRepresentable {
     NOVICE("novice"),
     ADEPT("adept"),
@@ -19,7 +22,7 @@ public enum SpellMastery implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NotNull String getSerializedName() {
         return this.id;
     }
 

@@ -15,7 +15,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ARBlocks {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ArcaneRenaissance.MODID);
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ArcaneRenaissance.MOD_ID);
 
     public static final DeferredBlock<KilnBlock> KILN = BLOCKS.register("kiln",
             () -> new KilnBlock(stoneProperties().lightLevel(state -> state.getValue(KilnBlock.LIT) ? 13 : 0)));
@@ -32,7 +32,8 @@ public final class ARBlocks {
     public static final DeferredBlock<InductorBlock> INDUCTOR = BLOCKS.register("inductor",
             () -> new InductorBlock(stoneProperties().noOcclusion()));
 
-    private ARBlocks() {}
+    private ARBlocks() {
+    }
 
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);

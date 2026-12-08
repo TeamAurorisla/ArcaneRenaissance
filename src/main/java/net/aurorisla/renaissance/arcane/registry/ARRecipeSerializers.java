@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ARRecipeSerializers {
     private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
-            DeferredRegister.create(Registries.RECIPE_SERIALIZER, ArcaneRenaissance.MODID);
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, ArcaneRenaissance.MOD_ID);
 
     public static final DeferredHolder<RecipeSerializer<?>, KilnRecipe.Serializer> KILN =
             RECIPE_SERIALIZERS.register("kiln", KilnRecipe.Serializer::new);
@@ -24,7 +24,8 @@ public final class ARRecipeSerializers {
     public static final DeferredHolder<RecipeSerializer<?>, ImbuerRecipe.Serializer> IMBUER =
             RECIPE_SERIALIZERS.register("imbuer", ImbuerRecipe.Serializer::new);
 
-    private ARRecipeSerializers() {}
+    private ARRecipeSerializers() {
+    }
 
     public static void register(IEventBus modBus) {
         RECIPE_SERIALIZERS.register(modBus);

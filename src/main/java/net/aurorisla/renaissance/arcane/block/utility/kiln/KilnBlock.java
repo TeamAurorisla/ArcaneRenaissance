@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class KilnBlock extends BaseEntityBlock {
@@ -36,7 +37,7 @@ public final class KilnBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<KilnBlock> codec() {
+    protected @NotNull MapCodec<KilnBlock> codec() {
         return CODEC;
     }
 
@@ -46,23 +47,23 @@ public final class KilnBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    protected @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new KilnBlockEntity(pos, state);
     }
 
     @Override
     @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, @NotNull BlockState state, @NotNull BlockEntityType<T> type) {
         return level.isClientSide ? null : createTickerHelper(type, ARBlockEntities.KILN.get(), KilnBlockEntity::serverTick);
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull BlockHitResult hit) {
         return openKiln(level, pos, player);
     }
 
@@ -86,12 +87,12 @@ public final class KilnBlock extends BaseEntityBlock {
 
     @Override
     @Nullable
-    protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
+    protected MenuProvider getMenuProvider(@NotNull BlockState state, @NotNull Level level, BlockPos pos) {
         return KilnChamberBlock.isFormed(level, pos.above()) ? super.getMenuProvider(state, level, pos) : null;
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+    protected void onRemove(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, BlockState next, boolean moving) {
         if (!next.is(this) && level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof KilnBlockEntity kiln) {
             Containers.dropContents(level, pos, kiln);
             kiln.awardExperience(serverLevel, Vec3.atCenterOf(pos));

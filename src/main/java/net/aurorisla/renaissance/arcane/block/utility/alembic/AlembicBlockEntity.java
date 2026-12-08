@@ -1,7 +1,5 @@
 package net.aurorisla.renaissance.arcane.block.utility.alembic;
 
-import java.util.ArrayList;
-import java.util.List;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntities;
@@ -18,13 +16,10 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -45,10 +40,15 @@ import net.neoforged.neoforge.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class AlembicBlockEntity extends BlockEntity implements MenuProvider {
     public static final int INPUT_CAPACITY = 64;
@@ -59,7 +59,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
     private static final int DRAIN_AMOUNT = 10;
     private static final int RECOVERY_TICKS = 40;
     private static final TagKey<Item> MATERIALS = TagKey.create(Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "alembic_inputs"));
+            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "alembic_inputs"));
 
     private final List<ItemStack> materials = new ArrayList<>();
     private final WorkshopExperience experience = new WorkshopExperience();
@@ -86,8 +86,10 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
     };
 
     private Status status = Status.IDLE;
-    @Nullable private ResourceLocation recipeId;
-    @Nullable private Batch batch;
+    @Nullable
+    private ResourceLocation recipeId;
+    @Nullable
+    private Batch batch;
     private int progress;
     private int duration;
     private int solventTicks;
@@ -115,7 +117,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         if (container.isEmpty()) {
             return FluidActionResult.FAILURE;
         }
-        var inventory = new PlayerMainInvWrapper(player.getInventory());
+        PlayerMainInvWrapper inventory = new PlayerMainInvWrapper(player.getInventory());
         return FluidUtil.tryFillContainerAndStow(container, this.tank, inventory, Integer.MAX_VALUE, player, true);
     }
 
@@ -125,7 +127,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
             return filled == 0 ? FluidActionResult.FAILURE
                     : replacePouredContainer(player, container, new ItemStack(Items.GLASS_BOTTLE));
         }
-        var handler = FluidUtil.getFluidHandler(container.copyWithCount(1)).orElse(null);
+        IFluidHandlerItem handler = FluidUtil.getFluidHandler(container.copyWithCount(1)).orElse(null);
         if (handler == null) {
             return FluidActionResult.FAILURE;
         }
@@ -145,7 +147,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
             return FluidActionResult.FAILURE;
         }
         if (player != null) {
-            var sound = drained.getFluidType().getSound(drained, SoundActions.BUCKET_EMPTY);
+            SoundEvent sound = drained.getFluidType().getSound(drained, SoundActions.BUCKET_EMPTY);
             if (sound != null) {
                 player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), sound, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
@@ -188,7 +190,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         }
         if (containsSolvent(stack)) {
             if (stack.getCount() == 1) {
-                var transfer = this.pourSolvent(null, stack);
+                FluidActionResult transfer = this.pourSolvent(null, stack);
                 if (transfer.isSuccess()) {
                     this.inputSlot.setItem(0, transfer.getResult());
                 }
@@ -239,7 +241,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         if (!this.tank.isEmpty() || this.materials.isEmpty() || this.status.isOpen()) {
             return false;
         }
-        var inventory = new PlayerMainInvWrapper(player.getInventory());
+        PlayerMainInvWrapper inventory = new PlayerMainInvWrapper(player.getInventory());
         for (ItemStack material : this.materials) {
             ItemStack remainder = ItemHandlerHelper.insertItemStacked(inventory, material.copy(), false);
             material.setCount(remainder.getCount());
@@ -459,9 +461,9 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
         if (this.materials.isEmpty() || this.tank.isEmpty()) {
             return null;
         }
-        var input = this.input();
+        AlembicRecipe.Input input = this.input();
         Batch best = null;
-        for (var holder : level.getRecipeManager().getAllRecipesFor(ARRecipeTypes.ALEMBIC.get())) {
+        for (RecipeHolder<AlembicRecipe> holder : level.getRecipeManager().getAllRecipesFor(ARRecipeTypes.ALEMBIC.get())) {
             int[] consumption = holder.value().matchConsumption(input);
             if (consumption != null) {
                 Batch candidate = new Batch(holder, consumption);
@@ -492,17 +494,17 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    public Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.translatable("container.arcane_renaissance.alembic");
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+    public AbstractContainerMenu createMenu(int id, @NotNull Inventory inventory, @NotNull Player player) {
         return new AlembicMenu(id, inventory, this);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         this.experience.save(tag);
         ListTag inputs = new ListTag();
@@ -524,7 +526,7 @@ public final class AlembicBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         this.experience.load(tag);
         this.materials.clear();

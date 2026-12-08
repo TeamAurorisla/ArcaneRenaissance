@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class InductorBlockEntity extends BlockEntity {
@@ -22,7 +23,8 @@ public final class InductorBlockEntity extends BlockEntity {
     private static final int LINK_PARTICLE_INTERVAL = 6;
     private static final double LINK_PARTICLE_SPACING = 0.3;
 
-    @Nullable private BlockPos owner;
+    @Nullable
+    private BlockPos owner;
 
     public InductorBlockEntity(BlockPos pos, BlockState blockState) {
         super(ARBlockEntities.INDUCTOR.get(), pos, blockState);
@@ -113,7 +115,7 @@ public final class InductorBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
         CompoundTag tag = this.saveWithoutMetadata(registries);
         if (tag.isEmpty()) {
             // Empty update tags are ignored by NeoForge's default packet handler.
@@ -123,7 +125,7 @@ public final class InductorBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         if (this.owner != null) {
             tag.putLong(OWNER_TAG, this.owner.asLong());
@@ -131,7 +133,7 @@ public final class InductorBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         this.owner = tag.contains(OWNER_TAG, Tag.TAG_LONG) ? BlockPos.of(tag.getLong(OWNER_TAG)) : null;
     }

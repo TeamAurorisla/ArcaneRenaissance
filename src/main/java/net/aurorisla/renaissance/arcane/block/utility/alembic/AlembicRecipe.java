@@ -4,10 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
@@ -19,15 +15,16 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
 
 public record AlembicRecipe(List<CountedIngredient> ingredients, Optional<FluidIngredient> solvent,
                             List<ItemStack> results, int cookingTime, int weight, double experience)
@@ -53,11 +50,10 @@ public record AlembicRecipe(List<CountedIngredient> ingredients, Optional<FluidI
     }
 
     @Override
-    public boolean matches(Input input, Level level) {
+    public boolean matches(@NotNull Input input, @NotNull Level level) {
         return this.matchConsumption(input) != null;
     }
 
-    @Nullable
     int[] matchConsumption(Input input) {
         if (!this.matchesSolvent(input.solvent())) {
             return null;
@@ -115,7 +111,7 @@ public record AlembicRecipe(List<CountedIngredient> ingredients, Optional<FluidI
     }
 
     @Override
-    public ItemStack assemble(Input input, HolderLookup.Provider registries) {
+    public @NotNull ItemStack assemble(@NotNull Input input, HolderLookup.@NotNull Provider registries) {
         return this.getResultItem(registries).copy();
     }
 
@@ -125,19 +121,19 @@ public record AlembicRecipe(List<CountedIngredient> ingredients, Optional<FluidI
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
+    public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider registries) {
         return this.results.getFirst();
     }
 
     @Override
-    public NonNullList<Ingredient> getIngredients() {
+    public @NotNull NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> result = NonNullList.create();
         this.ingredients.forEach(ingredient -> result.add(ingredient.ingredient()));
         return result;
     }
 
     @Override
-    public ItemStack getToastSymbol() {
+    public @NotNull ItemStack getToastSymbol() {
         return new ItemStack(ARItems.ALEMBIC.get());
     }
 
@@ -147,18 +143,18 @@ public record AlembicRecipe(List<CountedIngredient> ingredients, Optional<FluidI
     }
 
     @Override
-    public RecipeSerializer<AlembicRecipe> getSerializer() {
+    public @NotNull RecipeSerializer<AlembicRecipe> getSerializer() {
         return ARRecipeSerializers.ALEMBIC.get();
     }
 
     @Override
-    public RecipeType<AlembicRecipe> getType() {
+    public @NotNull RecipeType<AlembicRecipe> getType() {
         return ARRecipeTypes.ALEMBIC.get();
     }
 
     public record Input(List<ItemStack> materials, FluidStack solvent) implements RecipeInput {
         @Override
-        public ItemStack getItem(int index) {
+        public @NotNull ItemStack getItem(int index) {
             return this.materials.get(index);
         }
 
@@ -173,12 +169,12 @@ public record AlembicRecipe(List<CountedIngredient> ingredients, Optional<FluidI
                 ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
 
         @Override
-        public MapCodec<AlembicRecipe> codec() {
+        public @NotNull MapCodec<AlembicRecipe> codec() {
             return CODEC;
         }
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, AlembicRecipe> streamCodec() {
+        public @NotNull StreamCodec<RegistryFriendlyByteBuf, AlembicRecipe> streamCodec() {
             return STREAM_CODEC;
         }
     }

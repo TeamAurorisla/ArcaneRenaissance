@@ -13,11 +13,12 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-@EventBusSubscriber(modid = ArcaneRenaissance.MODID)
+@EventBusSubscriber(modid = ArcaneRenaissance.MOD_ID)
 public final class ManaEvents {
     private static final double BASE_DYNAMIC_GAIN_PER_HIT = 1.0;
 
-    private ManaEvents() {}
+    private ManaEvents() {
+    }
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -31,7 +32,7 @@ public final class ManaEvents {
         DamageSource source = event.getSource();
         if (source.getDirectEntity() instanceof ServerPlayer player && source.is(DamageTypes.PLAYER_ATTACK)
                 && event.getEntity() != player && event.getNewDamage() > 0.0F) {
-            var context = new ManaGainContext(ManaGainContext.Source.MELEE_HIT, event.getEntity(), source);
+            ManaGainContext context = new ManaGainContext(ManaGainContext.Source.MELEE_HIT, event.getEntity(), source);
             ManaManager.gain(player, ManaPool.DYNAMIC, BASE_DYNAMIC_GAIN_PER_HIT, context);
         }
     }

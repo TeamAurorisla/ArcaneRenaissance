@@ -11,9 +11,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-@EventBusSubscriber(modid = ArcaneRenaissance.MODID)
+@EventBusSubscriber(modid = ArcaneRenaissance.MOD_ID)
 public final class SpellEvents {
-    private SpellEvents() {}
+    private SpellEvents() {
+    }
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {

@@ -1,13 +1,9 @@
 package net.aurorisla.renaissance.arcane.registry;
 
-import java.util.Comparator;
-import java.util.function.Supplier;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
 import net.aurorisla.renaissance.arcane.item.SpellScrollItem;
-import net.aurorisla.renaissance.arcane.spell.SpellDefinition;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -19,15 +15,17 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Comparator;
+import java.util.function.Supplier;
+
 public final class ARCreativeTabs {
     private static final DeferredRegister<CreativeModeTab> TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ArcaneRenaissance.MODID);
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ArcaneRenaissance.MOD_ID);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SPELLS = TABS.register("spells", id ->
             tab(id, Items.ENCHANTED_BOOK::getDefaultInstance, CreativeModeTabs.SPAWN_EGGS.location())
                     .displayItems((parameters, output) -> SpellDefinitions.all(parameters.holders())
-                            .sorted(Comparator.comparing((Holder.Reference<SpellDefinition> holder) ->
-                                    holder.key().location()))
+                            .sorted(Comparator.comparing(holder -> holder.key().location()))
                             .forEach(holder -> output.accept(SpellScrollItem.create(holder.key().location()))))
                     .build());
 
@@ -58,7 +56,8 @@ public final class ARCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BUILDING_BLOCKS = TABS.register("building_blocks", id ->
             tab(id, Items.BRICKS::getDefaultInstance, TOOLS.getId()).build());
 
-    private ARCreativeTabs() {}
+    private ARCreativeTabs() {
+    }
 
     private static CreativeModeTab.Builder tab(ResourceLocation id, Supplier<ItemStack> icon, ResourceLocation precedingTab) {
         return CreativeModeTab.builder().title(Component.translatable(titleKey(id))).icon(icon).withTabsBefore(precedingTab);

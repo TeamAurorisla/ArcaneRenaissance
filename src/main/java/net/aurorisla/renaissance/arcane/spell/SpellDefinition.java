@@ -3,8 +3,9 @@ package net.aurorisla.renaissance.arcane.spell;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
+
+import java.util.Map;
 
 /**
  * Datapack spell definition. The registry id is the spell id used by scrolls, the spellbook and the
@@ -30,7 +31,9 @@ public record SpellDefinition(ResourceLocation school, SpellCategory category, S
                     .forGetter(SpellDefinition::mastery)
     ).apply(instance, SpellDefinition::new)).validate(SpellDefinition::validate);
 
-    /** Highest configured stage, or novice when no mastery stage is declared. */
+    /**
+     * Highest configured stage, or novice when no mastery stage is declared.
+     */
     public SpellMastery maxMastery() {
         return SpellMastery.values()[this.maxMasteryOrdinal()];
     }
@@ -43,7 +46,9 @@ public record SpellDefinition(ResourceLocation school, SpellCategory category, S
         return max;
     }
 
-    /** Effective mana cost at a stage: the newest override at or below it, else the base value. */
+    /**
+     * Effective mana cost at a stage: the newest override at or below it, else the base value.
+     */
     public double manaCostFor(SpellMastery stage) {
         for (int index = stage.ordinal(); index > 0; --index) {
             MasteryStage candidate = this.mastery.get(SpellMastery.values()[index]);
@@ -54,7 +59,9 @@ public record SpellDefinition(ResourceLocation school, SpellCategory category, S
         return this.manaCost;
     }
 
-    /** Effective strength scale at a stage: the newest override at or below it, else the base value. */
+    /**
+     * Effective strength scale at a stage: the newest override at or below it, else the base value.
+     */
     public double strengthScaleFor(SpellMastery stage) {
         for (int index = stage.ordinal(); index > 0; --index) {
             MasteryStage candidate = this.mastery.get(SpellMastery.values()[index]);
@@ -65,7 +72,9 @@ public record SpellDefinition(ResourceLocation school, SpellCategory category, S
         return this.strengthScale;
     }
 
-    /** Effective release at a stage: the newest override at or below it, else the base value. */
+    /**
+     * Effective release at a stage: the newest override at or below it, else the base value.
+     */
     public SpellRelease releaseFor(SpellMastery stage) {
         for (int index = stage.ordinal(); index > 0; --index) {
             MasteryStage candidate = this.mastery.get(SpellMastery.values()[index]);

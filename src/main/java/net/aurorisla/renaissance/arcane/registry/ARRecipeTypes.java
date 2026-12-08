@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ARRecipeTypes {
     private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =
-            DeferredRegister.create(Registries.RECIPE_TYPE, ArcaneRenaissance.MODID);
+            DeferredRegister.create(Registries.RECIPE_TYPE, ArcaneRenaissance.MOD_ID);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<KilnRecipe>> KILN =
             RECIPE_TYPES.register("kiln", RecipeType::simple);
@@ -24,7 +24,8 @@ public final class ARRecipeTypes {
     public static final DeferredHolder<RecipeType<?>, RecipeType<ImbuerRecipe>> IMBUER =
             RECIPE_TYPES.register("imbuer", RecipeType::simple);
 
-    private ARRecipeTypes() {}
+    private ARRecipeTypes() {
+    }
 
     public static void register(IEventBus modBus) {
         RECIPE_TYPES.register(modBus);

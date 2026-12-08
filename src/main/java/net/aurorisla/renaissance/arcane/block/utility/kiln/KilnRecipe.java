@@ -4,8 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.List;
-import java.util.Set;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 import net.aurorisla.renaissance.arcane.block.utility.WorkshopExperience;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeSerializers;
@@ -16,15 +14,15 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
 
-public record KilnRecipe(List<CountedIngredient> ingredients, List<Product> products, int cookingTime, double experience,
+import java.util.List;
+import java.util.Set;
+
+public record KilnRecipe(List<CountedIngredient> ingredients, List<Product> products, int cookingTime,
+                         double experience,
                          List<KilnPlugin> requiredPlugins) implements Recipe<KilnRecipe.Input> {
     private static final MapCodec<KilnRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             CountedIngredient.CODEC.listOf(1, 4).fieldOf("ingredients").forGetter(KilnRecipe::ingredients),
@@ -35,11 +33,10 @@ public record KilnRecipe(List<CountedIngredient> ingredients, List<Product> prod
     ).apply(instance, KilnRecipe::new));
 
     @Override
-    public boolean matches(Input input, Level level) {
+    public boolean matches(@NotNull Input input, @NotNull Level level) {
         return this.matchConsumption(input) != null;
     }
 
-    @Nullable
     int[] matchConsumption(Input input) {
         return input.plugins().containsAll(this.requiredPlugins) ? CountedIngredient.matchSlots(this.ingredients, input) : null;
     }
@@ -50,7 +47,7 @@ public record KilnRecipe(List<CountedIngredient> ingredients, List<Product> prod
     }
 
     @Override
-    public ItemStack assemble(Input input, HolderLookup.Provider registries) {
+    public @NotNull ItemStack assemble(@NotNull Input input, HolderLookup.@NotNull Provider registries) {
         return this.getResultItem(registries).copy();
     }
 
@@ -60,12 +57,12 @@ public record KilnRecipe(List<CountedIngredient> ingredients, List<Product> prod
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
+    public @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider registries) {
         return this.products.getFirst().stack();
     }
 
     @Override
-    public NonNullList<Ingredient> getIngredients() {
+    public @NotNull NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> result = NonNullList.create();
         this.ingredients.forEach(input -> result.add(input.ingredient()));
         return result;
@@ -77,18 +74,18 @@ public record KilnRecipe(List<CountedIngredient> ingredients, List<Product> prod
     }
 
     @Override
-    public RecipeSerializer<KilnRecipe> getSerializer() {
+    public @NotNull RecipeSerializer<KilnRecipe> getSerializer() {
         return ARRecipeSerializers.KILN.get();
     }
 
     @Override
-    public RecipeType<KilnRecipe> getType() {
+    public @NotNull RecipeType<KilnRecipe> getType() {
         return ARRecipeTypes.KILN.get();
     }
 
     public record Input(List<ItemStack> stacks, Set<KilnPlugin> plugins) implements RecipeInput {
         @Override
-        public ItemStack getItem(int index) {
+        public @NotNull ItemStack getItem(int index) {
             return this.stacks.get(index);
         }
 
@@ -113,12 +110,12 @@ public record KilnRecipe(List<CountedIngredient> ingredients, List<Product> prod
                 ByteBufCodecs.fromCodecWithRegistries(CODEC.codec());
 
         @Override
-        public MapCodec<KilnRecipe> codec() {
+        public @NotNull MapCodec<KilnRecipe> codec() {
             return CODEC;
         }
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, KilnRecipe> streamCodec() {
+        public @NotNull StreamCodec<RegistryFriendlyByteBuf, KilnRecipe> streamCodec() {
             return STREAM_CODEC;
         }
     }

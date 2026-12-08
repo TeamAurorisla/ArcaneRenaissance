@@ -1,8 +1,6 @@
 package net.aurorisla.renaissance.arcane.spell;
 
 import com.mojang.logging.LogUtils;
-import java.util.Optional;
-import java.util.stream.Stream;
 import net.aurorisla.renaissance.arcane.registry.ARSpellEffects;
 import net.aurorisla.renaissance.arcane.registry.ARSpellRegistries;
 import net.minecraft.core.Holder;
@@ -13,11 +11,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import org.slf4j.Logger;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
+
 public final class SpellDefinitions {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static Registry<SpellDefinition> validated;
 
-    private SpellDefinitions() {}
+    private SpellDefinitions() {
+    }
 
     public static Optional<SpellDefinition> get(HolderLookup.Provider registries, ResourceLocation id) {
         return registries.lookup(ARSpellRegistries.SPELL)
@@ -43,7 +46,9 @@ public final class SpellDefinitions {
         return "spell_school." + id.getNamespace() + "." + id.getPath();
     }
 
-    /** Logs every cross-registry problem once per loaded spell registry. */
+    /**
+     * Logs every cross-registry problem once per loaded spell registry.
+     */
     public static void validateOnce(MinecraftServer server) {
         Registry<SpellDefinition> registry = server.registryAccess()
                 .registryOrThrow(ARSpellRegistries.SPELL);
@@ -54,11 +59,13 @@ public final class SpellDefinitions {
         validate(server.registryAccess());
     }
 
-    /** Checks school ids, behaviour ids and release compatibility. */
+    /**
+     * Checks school ids, behaviour ids and release compatibility.
+     */
     public static void validate(HolderLookup.Provider registries) {
         Registry<SpellBehavior> behaviors = ARSpellRegistries.behaviors();
         Registry<SpellSchool> schools = ARSpellRegistries.schools();
-        var definitions = all(registries).toList();
+        List<Holder.Reference<SpellDefinition>> definitions = all(registries).toList();
         for (Holder.Reference<SpellDefinition> holder : definitions) {
             ResourceLocation id = holder.key().location();
             SpellDefinition definition = holder.value();

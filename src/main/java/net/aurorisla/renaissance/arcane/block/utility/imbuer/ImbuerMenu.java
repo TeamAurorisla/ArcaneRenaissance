@@ -10,10 +10,12 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public final class ImbuerMenu extends AbstractContainerMenu {
-    @Nullable private final ImbuerBlockEntity imbuer;
+    @Nullable
+    private final ImbuerBlockEntity imbuer;
     private final DataSlot progress = DataSlot.standalone();
     private final DataSlot pillars = DataSlot.standalone();
 
@@ -28,12 +30,12 @@ public final class ImbuerMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(inventory, ImbuerBlockEntity.INPUT, 25, 43));
         this.addSlot(new Slot(inventory, ImbuerBlockEntity.OUTPUT, 128, 43) {
             @Override
-            public boolean mayPlace(ItemStack stack) {
+            public boolean mayPlace(@NotNull ItemStack stack) {
                 return false;
             }
 
             @Override
-            public void onTake(Player player, ItemStack stack) {
+            public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
                 super.onTake(player, stack);
                 if (imbuer != null && player instanceof ServerPlayer serverPlayer) {
                     imbuer.awardExperience(serverPlayer.serverLevel(), serverPlayer.position());
@@ -67,12 +69,12 @@ public final class ImbuerMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return this.imbuer == null || Container.stillValidBlockEntity(this.imbuer, player);
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
+    public @NotNull ItemStack quickMoveStack(@NotNull Player player, int index) {
         Slot slot = this.getSlot(index);
         if (!slot.hasItem() || !slot.mayPickup(player)) {
             return ItemStack.EMPTY;
