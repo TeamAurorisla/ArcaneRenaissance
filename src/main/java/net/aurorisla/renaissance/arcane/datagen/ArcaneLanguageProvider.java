@@ -135,6 +135,12 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         this.addPair("container.arcane_renaissance.inscriber.lava", "Lava %s/%s mB", "岩浆 %s/%s mB");
         this.addPair("container.arcane_renaissance.inscriber.conflict", "Recipe conflict", "配方冲突");
         this.addPair("container.arcane_renaissance.archive", "Archive Table", "档案台");
+        this.addPair("jei.arcane_renaissance.inscriber", "Inscribing", "铭刻");
+        this.addPair("jei.arcane_renaissance.codifier", "Codifying", "编纂");
+        this.addPair("jei.arcane_renaissance.kiln", "Kiln", "窑炉");
+        this.addPair("jei.arcane_renaissance.mortar", "Grinding", "研磨");
+        this.addPair("jei.arcane_renaissance.imbuer", "Imbuing", "蕴仪");
+        this.addPair("jei.arcane_renaissance.time", "%.1fs", "%.1f 秒");
         this.addPair("block.arcane_renaissance.mortar.full", "The mortar has no room for this material.", "研钵放不下这种材料了。");
         this.addPair(ARItems.ROSE_COPPER.get().getDescriptionId(), "Rose Copper Ingot", "紫铜锭");
         this.addPair(ARItems.IRIDESCENT_GLASS.get().getDescriptionId(), "Iridescent Glass", "琉璃");
@@ -244,6 +250,11 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
                 "%s  |  积势 %s/%s");
         this.addPair("commands.arcane_renaissance.momentum.set", "Set momentum for %s.  |  %s/%s",
                 "已设置 %s 的积势。  |  %s/%s");
+        this.addPair("commands.arcane_renaissance.stats.header", "Spell stats for %s", "%s 的法术统计");
+        this.addPair("commands.arcane_renaissance.stats.line", "  %s  |  casts %s  |  mastery %s",
+                "  %s  |  施放 %s  |  精进 %s");
+        this.addPair("commands.arcane_renaissance.stats.empty", "%s has no recorded spell stats.",
+                "%s 还没有法术统计记录。");
         this.addPair("item.arcane_renaissance.staff.hint", "Right-click to cast the selected spell.",
                 "右键施放当前选中的法术。");
         this.addPair("item.arcane_renaissance.staff.select", "Scroll to change the selection.",

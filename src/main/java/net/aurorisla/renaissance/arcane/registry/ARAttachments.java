@@ -4,6 +4,7 @@ import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.mana.ManaData;
 import net.aurorisla.renaissance.arcane.momentum.MomentumData;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookData;
+import net.aurorisla.renaissance.arcane.spellstats.SpellStatsData;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -30,6 +31,11 @@ public final class ARAttachments {
     public static final Supplier<AttachmentType<MomentumData>> MOMENTUM = ATTACHMENTS.register("momentum",
             () -> AttachmentType.builder(holder -> new MomentumData())
                     .serialize(MomentumData.CODEC)
+                    .build());
+
+    public static final Supplier<AttachmentType<SpellStatsData>> SPELL_STATS = ATTACHMENTS.register("spell_stats",
+            () -> AttachmentType.builder(holder -> new SpellStatsData())
+                    .serialize(SpellStatsData.CODEC)
                     .build());
 
     private ARAttachments() {

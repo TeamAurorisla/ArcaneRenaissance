@@ -12,6 +12,7 @@ import net.aurorisla.renaissance.arcane.spell.SpellDefinition;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.aurorisla.renaissance.arcane.spell.SpellMastery;
 import net.aurorisla.renaissance.arcane.spell.StageCondition;
+import net.aurorisla.renaissance.arcane.spellstats.SpellStatsManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -201,6 +202,7 @@ public final class SpellbookManager {
         consume(player, materials);
         data.unlocks.put(spell, next);
         data.lastSent = null;
+        SpellStatsManager.recordMastery(player, spell);
         return MasteryResult.OK;
     }
 

@@ -13,6 +13,7 @@ import net.aurorisla.renaissance.arcane.spell.SpellBehavior;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinition;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.aurorisla.renaissance.arcane.spell.SpellMastery;
+import net.aurorisla.renaissance.arcane.spellstats.SpellStatsManager;
 import net.aurorisla.renaissance.arcane.spell.SpellRarity;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookManager;
 import net.minecraft.resources.ResourceLocation;
@@ -127,6 +128,7 @@ public final class SpellCasting {
 
         release(player, spellId, definition, behavior, stage, MomentumManager.damageMultiplier(momentum));
         MomentumManager.onCast(player, definition.rarity() == SpellRarity.EPIC);
+        SpellStatsManager.recordCast(player, spellId);
         session.advance();
         session.setCooldown(CAST_COOLDOWN_TICKS);
         player.swing(InteractionHand.MAIN_HAND, true);
@@ -147,6 +149,7 @@ public final class SpellCasting {
             return CastResult.UNAVAILABLE;
         }
         release(player, spellId, definition, behavior, stage, 1.0);
+        SpellStatsManager.recordCast(player, spellId);
         return CastResult.SUCCESS;
     }
 
