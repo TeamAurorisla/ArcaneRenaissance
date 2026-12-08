@@ -1,0 +1,8 @@
+{
+  "affinities": {
+    "arcane_renaissance:divine": 10.0
+  },
+  "efficiency": 5.0,
+  "school": "arcane_renaissance:divine",
+  "spell_power": 5.0
+}

@@ -6,6 +6,11 @@
     "arcane_renaissance:alembic",
     "arcane_renaissance:imbuer",
     "arcane_renaissance:imbuer_pedestal",
-    "arcane_renaissance:inductor"
+    "arcane_renaissance:inductor",
+    "arcane_renaissance:inscriber",
+    "arcane_renaissance:archive",
+    "arcane_renaissance:staff_assembler",
+    "arcane_renaissance:codifier_frame",
+    "arcane_renaissance:codifier"
   ]
 }
