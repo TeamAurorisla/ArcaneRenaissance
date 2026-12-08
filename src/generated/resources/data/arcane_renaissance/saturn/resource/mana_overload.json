@@ -1,0 +1,35 @@
+{
+  "bars": [
+    {
+      "anchor": "right",
+      "order": 2,
+      "renderer": {
+        "type": "saturn:textured_bar",
+        "background_sprite": {
+          "region": {},
+          "texture": "saturn:textures/gui/resource_bar.png"
+        },
+        "fill_sprite": {
+          "region": {
+            "v": 80
+          },
+          "texture": "saturn:textures/gui/resource_bar.png"
+        },
+        "height": 5,
+        "show_value": true,
+        "width": 71
+      },
+      "visibility": {
+        "type": "saturn:non_zero"
+      }
+    }
+  ],
+  "default_value": {
+    "type": "saturn:constant",
+    "value": 0.0
+  },
+  "max": {
+    "type": "saturn:constant",
+    "value": 60.0
+  }
+}

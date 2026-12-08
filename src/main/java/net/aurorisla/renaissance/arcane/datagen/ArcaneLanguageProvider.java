@@ -6,6 +6,7 @@ import net.aurorisla.renaissance.arcane.registry.ARAttributes;
 import net.aurorisla.renaissance.arcane.registry.ARBlocks;
 import net.aurorisla.renaissance.arcane.registry.ARCreativeTabs;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
+import net.aurorisla.renaissance.arcane.registry.ARResources;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -25,6 +26,9 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         this.addPair("hud.arcane_renaissance.mana.stable", "Stable Mana %s/%s", "稳态魔力 %s/%s");
         this.addPair("hud.arcane_renaissance.mana.dynamic", "Dynamic Mana %s/%s", "涌态魔力 %s/%s");
         this.addPair("hud.arcane_renaissance.mana.overload", "Overloaded: %s s", "超载剩余 %s 秒");
+        this.addPair(ARResources.nameKey(ARResources.STABLE_MANA), "Stable Mana", "稳态魔力");
+        this.addPair(ARResources.nameKey(ARResources.DYNAMIC_MANA), "Dynamic Mana", "涌态魔力");
+        this.addPair(ARResources.nameKey(ARResources.MANA_OVERLOAD), "Mana Overload", "魔力超载");
         this.addPair("commands.arcane_renaissance.mana.get", "%s  |  %s  |  %s", "%s  |  %s  |  %s");
         this.addPair("commands.arcane_renaissance.mana.set", "Updated mana for %s. %s  |  %s", "已设置 %s 的魔力。%s  |  %s");
         this.addPair("commands.arcane_renaissance.mana.add", "%s gained %s mana. %s  |  %s", "%s 获得了 %s 点魔力。%s  |  %s");

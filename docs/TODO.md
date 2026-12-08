@@ -9,7 +9,7 @@
 - [ ] 回复和获取规则（自然回复、攻击与受击回魔、支付与返还）
   - 自然回复、近战回魔、支付与超载已实现；受击回魔与命中返还待做
 - [ ] HUD 与美术
-  - 左上角文字 HUD 已实现，美术未接入
+  - 已改用 Saturn 纹理资源条（`saturn:textured_bar`，复用其内置贴图）；名称标签、图标与美术未接入
 
 [魔力 Design](design/systems/mana.md) · [Mana Plan](plan/mana.md)
 

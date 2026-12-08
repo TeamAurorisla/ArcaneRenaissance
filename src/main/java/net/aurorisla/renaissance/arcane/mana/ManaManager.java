@@ -172,6 +172,7 @@ public final class ManaManager {
         ManaSnapshot current = snapshot(player);
         if (!current.equals(mana.lastSent)) {
             ManaStatePayload.sendTo(player, current);
+            ManaResourceBridge.mirror(player, current);
             mana.lastSent = current;
         }
     }

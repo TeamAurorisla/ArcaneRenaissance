@@ -35,7 +35,7 @@ Manager 读取应用修饰器后的有效属性。上限下降时裁剪超额储
 | 普通换维度、从末地返回 | 保留储量和超载剩余刻数，标记重发快照 |
 | 死亡后复活 | 只从旧玩家复制超载剩余刻数。新玩家首个存活的服务端刻，在装备修饰生效后按有效上限填满稳态、将涌态归零并重新开始自然回复计时 |
 
-`ManaManager.tick` 在每个玩家刻结束时比较当前快照和上次发送的快照。登录、换维度和末地返回会标记需要完整快照，死亡复活后会从新数据发送首个快照。`arcane_renaissance:mana_state` S2C Payload 只发送给玩家本人，内容为两轨储量、各自有效上限和超载剩余秒数。客户端缓存供 HUD 读取，断线时清除。 [快照类型](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaSnapshot.java) · [Payload](../../src/main/java/net/aurorisla/renaissance/arcane/network/ManaStatePayload.java)
+`ManaManager.tick` 在每个玩家刻结束时比较当前快照和上次发送的快照。登录、换维度和末地返回会标记需要完整快照，死亡复活后会从新数据发送首个快照。`arcane_renaissance:mana_state` S2C Payload 只发送给玩家本人，内容为两轨储量、各自有效上限和超载剩余秒数。客户端缓存供界面读取，断线时清除。同一快照还会经 `ManaResourceBridge` 投影到 Saturn 的资源附件，数据驱动资源条由此渲染。 [快照类型](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaSnapshot.java) · [Payload](../../src/main/java/net/aurorisla/renaissance/arcane/network/ManaStatePayload.java)
 
 ## ManaManager 方法列表
 
@@ -75,10 +75,29 @@ Manager 读取应用修饰器后的有效属性。上限下降时裁剪超额储
 | [`event`](../../src/main/java/net/aurorisla/renaissance/arcane/event) | 集中订阅 NeoForge 事件。Mana 的回魔、生命周期监听和自定义事件放在 `event.mana`。HUD 与客户端断线清理只在客户端订阅 |
 | [`ArcaneCommands`](../../src/main/java/net/aurorisla/renaissance/arcane/command/ArcaneCommands.java) | 构造 `/arcane mana` 子树。`/ar` 重定向到同一棵树，两个入口共享权限和反馈 |
 | [`ManaManager`](../../src/main/java/net/aurorisla/renaissance/arcane/mana/ManaManager.java) | 调用 `snapshot` 读取，调用 `set` 写入指定魔力轨并按有效上限裁剪。确实变动时发布 `ManaChangedEvent`，原有 S2C 快照在玩家刻结束时同步给本人 |
-| [`ManaHud`](../../src/main/java/net/aurorisla/renaissance/arcane/client/ManaHud.java) | 读取客户端快照，在左上角画两行当前量和上限，超载时追加倒计时。进入游戏并收到快照后显示，F1 隐藏界面及 F3 调试界面下隐藏。界面和命令共用生成的文本，数值显示至多两位小数 |
+| `ManaResourceBridge` | 快照变化时把两轨当前值与 `0` 到有效上限写入 Saturn 的 `ResourceHolderAttachment`，供数据驱动资源条读取 |
+| [`ArcaneResourceProvider`](../../src/main/java/net/aurorisla/renaissance/arcane/datagen/ArcaneResourceProvider.java) | 用 `saturn:textured_bar` 生成三条资源条，复用 Saturn 自带的 `saturn:gui/resource_bar` 贴图：暗色条块作空槽，彩色条块作填充 |
 | [`ArcaneLanguageProvider`](../../src/main/java/net/aurorisla/renaissance/arcane/datagen/ArcaneLanguageProvider.java) | 用同一份键定义生成 `en_us.json` 和 `zh_cn.json`。生成文件进入 `src/generated/resources`，资源处理排除 DataGen 的 `.cache` |
 
 属性 ID、`arcane_renaissance:mana` Attachment ID、存档中的 `stable` 与 `dynamic` 字段，以及 `arcane_renaissance:mana_state` Payload 均沿用原值。新增 `spellbook_state` Payload 后，Payload 通道版本由 `2` 升到 `3`，见[法术数据实现报告](spell-data.md)。
+
+## 资源条（Saturn Resource Bar）
+
+HUD 改由 Saturn 的数据驱动资源条渲染，模组不再直接绘制。`saturn:resource` 数据包条目声明资源，条目内的 `bars` 指定 context、anchor、order、visibility 与 renderer，客户端由 Saturn 的 `ResourceBarOverlay` 统一排版。
+
+| 资源 | 用途 | 条配置 |
+| --- | --- | --- |
+| `arcane_renaissance:stable_mana` | 稳态当前值与有效上限 | 右侧、`order 0`、常显 |
+| `arcane_renaissance:dynamic_mana` | 涌态当前值与有效上限 | 右侧、`order 1`、常显 |
+| `arcane_renaissance:mana_overload` | 超载剩余秒数 | 右侧、`order 2`、非零才显示 |
+
+- 条目由 DataGen 生成到 `data/arcane_renaissance/saturn/resource/`，渲染器类型为 `saturn:textured_bar`，直接引用 Saturn 自带的 `saturn:gui/resource_bar` 贴图。
+- 贴图为 256×256，每种条样式是从 x=0、y=0/10/20/…/90 起的一块 71×5 条块。背景取 y=0 的暗色条，填充分别取 y=20（稳态）、y=40（涌态）、y=80（超载）。
+- `show_value` 打开后由 Saturn 居中绘制 `当前值/上限`，`value_display` 设为 `none` 避免再叠一层；文本颜色取 `fill_color`。超载条因此显示为 `剩余秒数/60`。
+- 名称由资源条目 id 推导：`saturn.resource.<命名空间>.<路径>`，当前为 `saturn.resource.arcane_renaissance.stable_mana` 等三个键。Saturn 的 `config.saturn.resource_bars.show_names` 默认开启，名称显示在条右侧；图标仍未接入。
+- 数值仍以 `arcane_renaissance:mana` Attachment 为准。`ManaManager` 在快照变化时调用 `ManaResourceBridge`，写入当前值、`0` 与有效上限（超载条写入剩余秒数与 60 秒上限），Saturn 负责把附件同步给客户端。
+- 旧的 `ManaHud` 与 `ARGuiLayers` 已删除；`mana_state` Payload 与 `ClientManaState` 保留，供后续界面复用。
+- 验证：专用服启动日志输出 `Loaded 3 Saturn resource(s) for the mana HUD`，说明三个条目、数据包注册表与 `mana_text` 渲染器类型均正确加载。取色、右对齐与文本换行只在代码层确认，开发客户端画面未实机核对。
 
 ## 指令
 

@@ -5,22 +5,21 @@ import net.aurorisla.renaissance.arcane.client.ClientManaState;
 import net.aurorisla.renaissance.arcane.client.ClientSpellbookState;
 import net.aurorisla.renaissance.arcane.client.MortarGrindInput;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntityRenderers;
-import net.aurorisla.renaissance.arcane.registry.ARGuiLayers;
 import net.aurorisla.renaissance.arcane.registry.ARMenuScreens;
 import net.aurorisla.renaissance.arcane.registry.ARTooltipComponents;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid = ArcaneRenaissance.MOD_ID, value = Dist.CLIENT)
 public final class ArcaneClientEvents {
     private ArcaneClientEvents() {
-    }
-
-    @SubscribeEvent
-    public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
-        ARGuiLayers.register(event);
     }
 
     @SubscribeEvent

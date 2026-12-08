@@ -1,5 +1,8 @@
 package net.aurorisla.renaissance.arcane.event.mana;
 
+import com.iafenvoy.saturn.registry.SaturnDatapackRegistries;
+import com.iafenvoy.saturn.registry.SaturnResourceKeys;
+import com.mojang.logging.LogUtils;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.mana.ManaGainContext;
 import net.aurorisla.renaissance.arcane.mana.ManaManager;
@@ -11,10 +14,13 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import org.slf4j.Logger;
 
 @EventBusSubscriber(modid = ArcaneRenaissance.MOD_ID)
 public final class ManaEvents {
+    private static final Logger LOGGER = LogUtils.getLogger();
     private static final double BASE_DYNAMIC_GAIN_PER_HIT = 1.0;
 
     private ManaEvents() {
@@ -64,5 +70,13 @@ public final class ManaEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             ManaManager.requestSnapshot(player);
         }
+    }
+
+    @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        int resources = SaturnDatapackRegistries
+                .holders(event.getServer().registryAccess(), SaturnResourceKeys.RESOURCE)
+                .toList().size();
+        LOGGER.info("Loaded {} Saturn resource(s) for the mana HUD", resources);
     }
 }

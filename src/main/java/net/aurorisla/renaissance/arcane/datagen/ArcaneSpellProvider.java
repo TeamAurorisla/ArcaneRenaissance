@@ -41,6 +41,11 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
         super(output, registries, BUILDER, Set.of(ArcaneRenaissance.MOD_ID));
     }
 
+    @Override
+    public String getName() {
+        return "Arcane Spell Definitions";
+    }
+
     private static void bootstrap(BootstrapContext<SpellDefinition> context) {
         context.register(FIREBALL, fireball());
         context.register(FROST_SHARD, frostShard());
@@ -76,3 +81,4 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
         return ResourceKey.create(ARSpellRegistries.SPELL, ARSpellRegistries.id(path));
     }
 }
+
