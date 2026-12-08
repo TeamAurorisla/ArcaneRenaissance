@@ -1,8 +1,8 @@
 # JEI 与统计实现报告
 
-本轮接入 [JEI](https://github.com/mezz/JustEnoughItems) 配方展示，并补上设计稿要求、此前只有字段没有计数的「法术使用与精进统计」。
+接入 [JEI](https://github.com/mezz/JustEnoughItems) 配方展示，并补上设计稿要求、此前只有字段没有计数的「法术使用与精进统计」；凝练仪分类随后一并接入。
 
-状态：JEI 五个分类、催化剂登记与统计附件已实现，编译、DataGen、专用服启动与构建通过；JEI 分类在客户端中的实际显示未实机验收（本轮没有可用的图形环境）。
+状态：JEI 六个分类、催化剂登记与统计附件已实现，编译、DataGen、专用服启动与构建通过；JEI 分类在客户端中的实际显示未实机验收（本轮没有可用的图形环境）。
 
 ## JEI 接入
 
@@ -17,6 +17,7 @@
 | 窑炉 | `arcane_renaissance:kiln` | 材料 | 产物（多产物时逐格显示） |
 | 研磨 | `arcane_renaissance:mortar` | 材料 | 产物 |
 | 蕴仪 | `arcane_renaissance:imbuer` | 输入物 | 产物 |
+| 凝聚 | `arcane_renaissance:concentrator` | 主体材料 + 引导介质 + 稳定剂 + 激发剂 | 产物 |
 
 - 数量通过「按份数复制 `ItemStack`」显示，因此 `count > 1` 的试剂在格子里能直接看出份数。
 - 催化剂分别是铭刻仪、编纂仪、窑炉炉室、研钵与蕴仪方块，在对应物品页可跳转到配方。
