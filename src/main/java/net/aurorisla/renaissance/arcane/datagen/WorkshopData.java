@@ -49,7 +49,7 @@ public final class WorkshopData {
                         .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get(),
                                 ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get(),
                                 ARBlocks.INSCRIBER.get(), ARBlocks.ARCHIVE.get(), ARBlocks.STAFF_ASSEMBLER.get(),
-                                ARBlocks.CODIFIER_FRAME.get(), ARBlocks.CODIFIER.get());
+                                ARBlocks.CONCENTRATOR.get(), ARBlocks.CODIFIER_FRAME.get(), ARBlocks.CODIFIER.get());
             }
 
             @Override
@@ -76,6 +76,7 @@ public final class WorkshopData {
             this.dropSelf(ARBlocks.INSCRIBER.get());
             this.dropSelf(ARBlocks.ARCHIVE.get());
             this.dropSelf(ARBlocks.STAFF_ASSEMBLER.get());
+            this.dropSelf(ARBlocks.CONCENTRATOR.get());
             this.dropSelf(ARBlocks.CODIFIER_FRAME.get());
             this.dropSelf(ARBlocks.CODIFIER.get());
         }
@@ -85,7 +86,7 @@ public final class WorkshopData {
             return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get(),
                     ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get(),
                     ARBlocks.INSCRIBER.get(), ARBlocks.ARCHIVE.get(), ARBlocks.STAFF_ASSEMBLER.get(),
-                    ARBlocks.CODIFIER_FRAME.get(), ARBlocks.CODIFIER.get());
+                    ARBlocks.CONCENTRATOR.get(), ARBlocks.CODIFIER_FRAME.get(), ARBlocks.CODIFIER.get());
         }
     }
 

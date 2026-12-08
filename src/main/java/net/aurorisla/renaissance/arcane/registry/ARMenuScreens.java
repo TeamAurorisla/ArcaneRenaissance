@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.client.AlembicScreen;
 import net.aurorisla.renaissance.arcane.client.ArchiveScreen;
+import net.aurorisla.renaissance.arcane.client.ConcentratorScreen;
 import net.aurorisla.renaissance.arcane.client.ImbuerScreen;
 import net.aurorisla.renaissance.arcane.client.InscriberScreen;
 import net.aurorisla.renaissance.arcane.client.KilnScreen;
@@ -19,5 +20,6 @@ public final class ARMenuScreens {
         event.register(ARMenus.INSCRIBER.get(), InscriberScreen::new);
         event.register(ARMenus.ARCHIVE.get(), ArchiveScreen::new);
         event.register(ARMenus.STAFF_ASSEMBLER.get(), StaffAssemblerScreen::new);
+        event.register(ARMenus.CONCENTRATOR.get(), ConcentratorScreen::new);
     }
 }

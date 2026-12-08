@@ -53,6 +53,15 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         this.addPair(ARBlocks.STAFF_ASSEMBLER.get().getDescriptionId(), "Staff Assembler", "法杖装配台");
         this.addPair(ARBlocks.CODIFIER_FRAME.get().getDescriptionId(), "Codifier Frame", "编纂仪框架");
         this.addPair(ARBlocks.CODIFIER.get().getDescriptionId(), "Codifier", "编纂仪");
+        this.addPair(ARBlocks.CONCENTRATOR.get().getDescriptionId(), "Concentrator", "凝练仪");
+        this.addPair("container.arcane_renaissance.concentrator", "Concentrator", "凝练仪");
+        this.addPair("container.arcane_renaissance.concentrator.fuel", "Lava %s/%s mB", "岩浆 %s/%s mB");
+        this.addPair("container.arcane_renaissance.concentrator.output", "Product", "产物");
+        this.addPair("concentrator.arcane_renaissance.core", "Body material", "主体材料");
+        this.addPair("concentrator.arcane_renaissance.guide", "Guiding medium", "引导介质");
+        this.addPair("concentrator.arcane_renaissance.stabilizer", "Stabilizer", "稳定剂");
+        this.addPair("concentrator.arcane_renaissance.activator", "Activator", "激发剂");
+        this.addPair("jei.arcane_renaissance.concentrator", "Concentrating", "凝聚");
         this.addPair(ARItems.MANA_SALT_COMMON.get().getDescriptionId(), "Common Mana Salt", "平凡之盐");
         this.addPair(ARItems.MANA_SALT_RARE.get().getDescriptionId(), "Rare Mana Salt", "非凡之盐");
         this.addPair(ARItems.MANA_SALT_EPIC.get().getDescriptionId(), "Epic Mana Salt", "哲人之盐");

@@ -29,6 +29,7 @@ public final class WorkshopModels extends BlockStateProvider {
         this.inscriber();
         this.archive();
         this.staffAssembler();
+        this.concentrator();
         this.codifier();
         this.itemModels().singleTexture(ARItems.SCARLET_FLOSS.getId().getPath(),
                 this.mcLoc("item/generated"), "layer0", this.mcLoc("item/redstone"));
@@ -146,6 +147,24 @@ public final class WorkshopModels extends BlockStateProvider {
         part(model, "metal", 2, 13, 6, 14, 14, 10);
         this.simpleBlock(ARBlocks.STAFF_ASSEMBLER.get(), model);
         this.simpleBlockItem(ARBlocks.STAFF_ASSEMBLER.get(), model);
+    }
+
+    private void concentrator() {
+        BlockModelBuilder model = this.models().withExistingParent("concentrator", this.mcLoc("block/block"))
+                .texture("wood", this.mcLoc("block/dark_oak_planks"))
+                .texture("metal", this.mcLoc("block/copper_block"))
+                .texture("crystal", this.mcLoc("block/amethyst_block"))
+                .texture("particle", "#metal");
+        part(model, "wood", 0, 0, 0, 16, 3, 16);
+        part(model, "metal", 1, 3, 1, 15, 5, 15);
+        part(model, "metal", 3, 5, 3, 13, 6, 13);
+        part(model, "crystal", 6, 6, 6, 10, 12, 10);
+        part(model, "metal", 2, 5, 2, 4, 11, 4);
+        part(model, "metal", 12, 5, 2, 14, 11, 4);
+        part(model, "metal", 2, 5, 12, 4, 11, 14);
+        part(model, "metal", 12, 5, 12, 14, 11, 14);
+        this.simpleBlock(ARBlocks.CONCENTRATOR.get(), model);
+        this.simpleBlockItem(ARBlocks.CONCENTRATOR.get(), model);
     }
 
     private void codifier() {

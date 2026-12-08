@@ -73,6 +73,7 @@ public final class ARCreativeTabs {
                         output.accept(ARItems.INSCRIBER.get());
                         output.accept(ARItems.ARCHIVE.get());
                         output.accept(ARItems.STAFF_ASSEMBLER.get());
+                        output.accept(ARItems.CONCENTRATOR.get());
                         output.accept(ARItems.CODIFIER_FRAME.get());
                         output.accept(ARItems.CODIFIER.get());
                         for (KilnPlugin plugin : KilnPlugin.values()) {

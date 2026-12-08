@@ -10,6 +10,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 import net.aurorisla.renaissance.arcane.block.utility.codifier.CodifierRecipe;
+import net.aurorisla.renaissance.arcane.block.utility.concentrator.ConcentratorRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.inscriber.InscriberRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnRecipe;
@@ -46,6 +47,8 @@ public final class ArcaneJeiPlugin implements IModPlugin {
             RecipeType.create(NS, "mortar", ArcaneRecipeView.class);
     public static final RecipeType<ArcaneRecipeView> IMBUER =
             RecipeType.create(NS, "imbuer", ArcaneRecipeView.class);
+    public static final RecipeType<ArcaneRecipeView> CONCENTRATOR =
+            RecipeType.create(NS, "concentrator", ArcaneRecipeView.class);
 
     @Override
     public @NotNull ResourceLocation getPluginUid() {
@@ -60,7 +63,8 @@ public final class ArcaneJeiPlugin implements IModPlugin {
                 this.category(CODIFIER, "codifier", ARBlocks.CODIFIER.get(), helper),
                 this.category(KILN, "kiln", ARBlocks.KILN_CHAMBER.get(), helper),
                 this.category(MORTAR, "mortar", ARBlocks.MORTAR.get(), helper),
-                this.category(IMBUER, "imbuer", ARBlocks.IMBUER.get(), helper));
+                this.category(IMBUER, "imbuer", ARBlocks.IMBUER.get(), helper),
+                this.category(CONCENTRATOR, "concentrator", ARBlocks.CONCENTRATOR.get(), helper));
     }
 
     private ArcaneMachineCategory category(RecipeType<ArcaneRecipeView> type, String path,
@@ -94,6 +98,7 @@ public final class ArcaneJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(ARBlocks.KILN_CHAMBER.get(), KILN);
         registration.addRecipeCatalyst(ARBlocks.MORTAR.get(), MORTAR);
         registration.addRecipeCatalyst(ARBlocks.IMBUER.get(), IMBUER);
+        registration.addRecipeCatalyst(ARBlocks.CONCENTRATOR.get(), CONCENTRATOR);
     }
 
     private static ArcaneRecipeView inscriber(RecipeHolder<InscriberRecipe> holder) {
@@ -123,6 +128,16 @@ public final class ArcaneJeiPlugin implements IModPlugin {
     private static ArcaneRecipeView mortar(RecipeHolder<MortarRecipe> holder) {
         MortarRecipe recipe = holder.value();
         return new ArcaneRecipeView(holder.id(), recipe.ingredients(), List.of(recipe.result()), 0);
+    }
+
+    private static ArcaneRecipeView concentrator(RecipeHolder<ConcentratorRecipe> holder) {
+        ConcentratorRecipe recipe = holder.value();
+        List<CountedIngredient> inputs = List.of(
+                new CountedIngredient(recipe.core(), 1),
+                new CountedIngredient(recipe.guide(), 1),
+                new CountedIngredient(recipe.stabilizer(), 1),
+                new CountedIngredient(recipe.activator(), 1));
+        return new ArcaneRecipeView(holder.id(), inputs, List.of(recipe.result()), recipe.time());
     }
 
     private static ArcaneRecipeView imbuer(RecipeHolder<ImbuerRecipe> holder) {

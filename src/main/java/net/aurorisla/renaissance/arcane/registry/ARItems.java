@@ -33,6 +33,7 @@ public final class ARItems {
     public static final DeferredItem<BlockItem> STAFF_ASSEMBLER = ITEMS.registerSimpleBlockItem(ARBlocks.STAFF_ASSEMBLER);
     public static final DeferredItem<BlockItem> CODIFIER_FRAME = ITEMS.registerSimpleBlockItem(ARBlocks.CODIFIER_FRAME);
     public static final DeferredItem<BlockItem> CODIFIER = ITEMS.registerSimpleBlockItem(ARBlocks.CODIFIER);
+    public static final DeferredItem<BlockItem> CONCENTRATOR = ITEMS.registerSimpleBlockItem(ARBlocks.CONCENTRATOR);
     public static final DeferredItem<Item> MANA_SALT_COMMON = ITEMS.registerSimpleItem("mana_salt_common");
     public static final DeferredItem<Item> MANA_SALT_RARE = ITEMS.registerSimpleItem("mana_salt_rare");
     public static final DeferredItem<Item> MANA_SALT_EPIC = ITEMS.registerSimpleItem("mana_salt_epic");

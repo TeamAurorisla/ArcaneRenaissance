@@ -4,6 +4,7 @@ import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicBlockEntity;
 import net.aurorisla.renaissance.arcane.block.utility.assembler.StaffAssemblerBlockEntity;
 import net.aurorisla.renaissance.arcane.block.utility.codifier.CodifierBlockEntity;
+import net.aurorisla.renaissance.arcane.block.utility.concentrator.ConcentratorBlockEntity;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerBlockEntity;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.InductorBlockEntity;
 import net.aurorisla.renaissance.arcane.block.utility.inscriber.InscriberBlockEntity;
@@ -33,6 +34,8 @@ public final class ARBlockEntities {
             BLOCK_ENTITIES.register("inscriber", () -> BlockEntityType.Builder.of(InscriberBlockEntity::new, ARBlocks.INSCRIBER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StaffAssemblerBlockEntity>> STAFF_ASSEMBLER =
             BLOCK_ENTITIES.register("staff_assembler", () -> BlockEntityType.Builder.of(StaffAssemblerBlockEntity::new, ARBlocks.STAFF_ASSEMBLER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ConcentratorBlockEntity>> CONCENTRATOR =
+            BLOCK_ENTITIES.register("concentrator", () -> BlockEntityType.Builder.of(ConcentratorBlockEntity::new, ARBlocks.CONCENTRATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CodifierBlockEntity>> CODIFIER =
             BLOCK_ENTITIES.register("codifier", () -> BlockEntityType.Builder.of(CodifierBlockEntity::new, ARBlocks.CODIFIER.get()).build(null));
 

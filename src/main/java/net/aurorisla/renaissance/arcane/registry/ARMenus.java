@@ -4,6 +4,7 @@ import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicMenu;
 import net.aurorisla.renaissance.arcane.block.utility.archive.ArchiveMenu;
 import net.aurorisla.renaissance.arcane.block.utility.assembler.StaffAssemblerMenu;
+import net.aurorisla.renaissance.arcane.block.utility.concentrator.ConcentratorMenu;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerMenu;
 import net.aurorisla.renaissance.arcane.block.utility.inscriber.InscriberMenu;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnMenu;
@@ -30,6 +31,8 @@ public final class ARMenus {
             MENUS.register("archive", () -> new MenuType<>(ArchiveMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<StaffAssemblerMenu>> STAFF_ASSEMBLER =
             MENUS.register("staff_assembler", () -> new MenuType<>(StaffAssemblerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<ConcentratorMenu>> CONCENTRATOR =
+            MENUS.register("concentrator", () -> new MenuType<>(ConcentratorMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     private ARMenus() {
     }

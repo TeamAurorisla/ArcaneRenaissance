@@ -108,6 +108,9 @@ public final class SpellEvents {
         int inscriberRecipes = event.getServer().getRecipeManager()
                 .getAllRecipesFor(ARRecipeTypes.INSCRIBER.get()).size();
         LOGGER.info("Loaded {} inscriber recipe(s)", inscriberRecipes);
+        int concentratorRecipes = event.getServer().getRecipeManager()
+                .getAllRecipesFor(ARRecipeTypes.CONCENTRATOR.get()).size();
+        LOGGER.info("Loaded {} concentrator recipe(s)", concentratorRecipes);
         StaffMaterial gold = Items.GOLD_INGOT.builtInRegistryHolder().getData(ARDataMaps.STAFF_MATERIAL);
         LOGGER.info("Staff material map bound: {}", gold != null);
         int runes = event.getServer().registryAccess().registryOrThrow(ARSpellRegistries.RUNE).size();

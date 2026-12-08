@@ -6,6 +6,7 @@ import net.aurorisla.renaissance.arcane.block.utility.archive.ArchiveBlock;
 import net.aurorisla.renaissance.arcane.block.utility.assembler.StaffAssemblerBlock;
 import net.aurorisla.renaissance.arcane.block.utility.codifier.CodifierCoreBlock;
 import net.aurorisla.renaissance.arcane.block.utility.codifier.CodifierFrameBlock;
+import net.aurorisla.renaissance.arcane.block.utility.concentrator.ConcentratorBlock;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerBlock;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerPedestalBlock;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.InductorBlock;
@@ -44,6 +45,8 @@ public final class ARBlocks {
             () -> new StaffAssemblerBlock(stoneProperties().noOcclusion()));
     public static final DeferredBlock<CodifierFrameBlock> CODIFIER_FRAME = BLOCKS.register("codifier_frame",
             () -> new CodifierFrameBlock(stoneProperties().noOcclusion()));
+    public static final DeferredBlock<ConcentratorBlock> CONCENTRATOR = BLOCKS.register("concentrator",
+            () -> new ConcentratorBlock(stoneProperties().noOcclusion().lightLevel(state -> state.getValue(ConcentratorBlock.ACTIVE) ? 7 : 0)));
     public static final DeferredBlock<CodifierCoreBlock> CODIFIER = BLOCKS.register("codifier",
             () -> new CodifierCoreBlock(stoneProperties().noOcclusion().lightLevel(state -> state.getValue(CodifierCoreBlock.CRAFTING) ? 9 : 0)));
 
