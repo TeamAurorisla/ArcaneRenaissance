@@ -1,7 +1,10 @@
 package net.aurorisla.renaissance.arcane.registry;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
@@ -18,10 +21,25 @@ public final class ARAttributes {
     public static final DeferredHolder<Attribute, RangedAttribute> MAX_DYNAMIC = register("mana.max_dynamic", 10.0);
     public static final DeferredHolder<Attribute, RangedAttribute> STABLE_REGEN_RATE = register("mana.stable_regen_rate", 1.0);
 
+    /** One signed affinity per built-in school, keyed by the school id. */
+    private static final Map<ResourceLocation, DeferredHolder<Attribute, RangedAttribute>> AFFINITIES =
+            new LinkedHashMap<>();
+
+    static {
+        for (ResourceLocation school : ARSpellSchools.BUILT_IN) {
+            ResourceLocation id = ARSpellSchools.affinityAttribute(school);
+            AFFINITIES.put(id, registerSigned(id.getPath()));
+        }
+    }
+
     private ARAttributes() {}
 
     public static void register(IEventBus modBus) {
         ATTRIBUTES.register(modBus);
+    }
+
+    public static Map<ResourceLocation, DeferredHolder<Attribute, RangedAttribute>> affinities() {
+        return AFFINITIES;
     }
 
     private static DeferredHolder<Attribute, RangedAttribute> register(String path, double defaultValue) {
@@ -29,9 +47,15 @@ public final class ARAttributes {
                 "attribute.name." + ArcaneRenaissance.MODID + "." + path, defaultValue, 0.0, 1024.0));
     }
 
+    private static DeferredHolder<Attribute, RangedAttribute> registerSigned(String path) {
+        return ATTRIBUTES.register(path, () -> new RangedAttribute(
+                "attribute.name." + ArcaneRenaissance.MODID + "." + path, 0.0, -1024.0, 1024.0));
+    }
+
     public static void addPlayerAttributes(EntityAttributeModificationEvent event) {
         event.add(EntityType.PLAYER, MAX_STABLE);
         event.add(EntityType.PLAYER, MAX_DYNAMIC);
         event.add(EntityType.PLAYER, STABLE_REGEN_RATE);
+        AFFINITIES.values().forEach(attribute -> event.add(EntityType.PLAYER, attribute));
     }
 }

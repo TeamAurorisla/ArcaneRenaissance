@@ -5,6 +5,7 @@ import java.util.Map;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
 import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
+import net.aurorisla.renaissance.arcane.item.SpellScrollItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -25,6 +26,8 @@ public final class ARItems {
     public static final DeferredItem<Item> BASALT_INGOT = ITEMS.registerSimpleItem("basalt_ingot");
     public static final DeferredItem<Item> SCARLET_FLOSS = ITEMS.registerSimpleItem("scarlet_floss");
     public static final DeferredItem<Item> IMBUED_DRAGONS_BREATH = ITEMS.registerSimpleItem("imbued_dragons_breath");
+    public static final DeferredItem<SpellScrollItem> SPELL_SCROLL = ITEMS.register("spell_scroll",
+            () -> new SpellScrollItem(new Item.Properties().stacksTo(1)));
 
     private static final Map<KilnPlugin, DeferredItem<KilnPluginItem>> KILN_PLUGINS = new EnumMap<>(KilnPlugin.class);
 

@@ -3,6 +3,7 @@ package net.aurorisla.renaissance.arcane.registry;
 import java.util.function.Supplier;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.mana.ManaData;
+import net.aurorisla.renaissance.arcane.spellbook.SpellbookData;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -17,6 +18,11 @@ public final class ARAttachments {
             () -> AttachmentType.builder(holder -> new ManaData(holder instanceof ServerPlayer player
                     ? player.getAttributeValue(ARAttributes.MAX_STABLE) : 0.0, 0.0))
                     .serialize(ManaData.CODEC)
+                    .build());
+
+    public static final Supplier<AttachmentType<SpellbookData>> SPELLBOOK = ATTACHMENTS.register("spellbook",
+            () -> AttachmentType.builder(holder -> new SpellbookData())
+                    .serialize(SpellbookData.CODEC)
                     .build());
 
     private ARAttachments() {}

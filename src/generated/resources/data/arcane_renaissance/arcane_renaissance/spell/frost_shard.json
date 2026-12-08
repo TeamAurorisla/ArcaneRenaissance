@@ -1,0 +1,11 @@
+{
+  "behavior": "arcane_renaissance:frost_shard",
+  "category": "attack",
+  "mana_cost": 4.0,
+  "rarity": "common",
+  "release": {
+    "type": "projectile"
+  },
+  "school": "arcane_renaissance:frost",
+  "strength_scale": 0.3
+}

@@ -28,6 +28,8 @@ public final class WorkshopModels extends BlockStateProvider {
         this.imbuer();
         this.itemModels().singleTexture(ARItems.SCARLET_FLOSS.getId().getPath(),
                 mcLoc("item/generated"), "layer0", mcLoc("item/redstone"));
+        this.itemModels().singleTexture(ARItems.SPELL_SCROLL.getId().getPath(),
+                mcLoc("item/generated"), "layer0", mcLoc("item/paper"));
     }
 
     private void alembic() {

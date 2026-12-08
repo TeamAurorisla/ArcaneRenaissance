@@ -78,7 +78,7 @@ Manager 读取应用修饰器后的有效属性。上限下降时裁剪超额储
 | [`ManaHud`](../../src/main/java/net/aurorisla/renaissance/arcane/client/ManaHud.java) | 读取客户端快照，在左上角画两行当前量和上限，超载时追加倒计时。进入游戏并收到快照后显示，F1 隐藏界面及 F3 调试界面下隐藏。界面和命令共用生成的文本，数值显示至多两位小数 |
 | [`ArcaneLanguageProvider`](../../src/main/java/net/aurorisla/renaissance/arcane/datagen/ArcaneLanguageProvider.java) | 用同一份键定义生成 `en_us.json` 和 `zh_cn.json`。生成文件进入 `src/generated/resources`，资源处理排除 DataGen 的 `.cache` |
 
-属性 ID、`arcane_renaissance:mana` Attachment ID、存档中的 `stable` 与 `dynamic` 字段，以及 `arcane_renaissance:mana_state` Payload 均沿用原值。
+属性 ID、`arcane_renaissance:mana` Attachment ID、存档中的 `stable` 与 `dynamic` 字段，以及 `arcane_renaissance:mana_state` Payload 均沿用原值。新增 `spellbook_state` Payload 后，Payload 通道版本由 `2` 升到 `3`，见[法术数据实现报告](spell-data.md)。
 
 ## 指令
 

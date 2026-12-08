@@ -1,8 +1,13 @@
 package net.aurorisla.renaissance.arcane.registry;
 
+import java.util.Comparator;
 import java.util.function.Supplier;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
+import net.aurorisla.renaissance.arcane.item.SpellScrollItem;
+import net.aurorisla.renaissance.arcane.spell.SpellDefinition;
+import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -19,7 +24,12 @@ public final class ARCreativeTabs {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ArcaneRenaissance.MODID);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SPELLS = TABS.register("spells", id ->
-            tab(id, Items.ENCHANTED_BOOK::getDefaultInstance, CreativeModeTabs.SPAWN_EGGS.location()).build());
+            tab(id, Items.ENCHANTED_BOOK::getDefaultInstance, CreativeModeTabs.SPAWN_EGGS.location())
+                    .displayItems((parameters, output) -> SpellDefinitions.all(parameters.holders())
+                            .sorted(Comparator.comparing((Holder.Reference<SpellDefinition> holder) ->
+                                    holder.key().location()))
+                            .forEach(holder -> output.accept(SpellScrollItem.create(holder.key().location()))))
+                    .build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MATERIALS = TABS.register("materials", id ->
             tab(id, () -> ARItems.ROSE_COPPER.get().getDefaultInstance(), SPELLS.getId())

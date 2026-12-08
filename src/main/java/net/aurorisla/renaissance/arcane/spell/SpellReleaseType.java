@@ -1,0 +1,29 @@
+package net.aurorisla.renaissance.arcane.spell;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.util.StringRepresentable;
+
+public enum SpellReleaseType implements StringRepresentable {
+    PROJECTILE("projectile"),
+    HOMING("homing"),
+    SUMMON("summon"),
+    TARGETED("targeted"),
+    SELF("self"),
+    AREA("area");
+
+    public static final Codec<SpellReleaseType> CODEC = StringRepresentable.fromEnum(SpellReleaseType::values);
+    private final String id;
+
+    SpellReleaseType(String id) {
+        this.id = id;
+    }
+
+    @Override
+    public String getSerializedName() {
+        return this.id;
+    }
+
+    public boolean requiresTargetSelector() {
+        return this == HOMING || this == TARGETED;
+    }
+}

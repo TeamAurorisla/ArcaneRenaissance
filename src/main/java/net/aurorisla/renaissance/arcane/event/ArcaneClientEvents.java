@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.event;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.client.ClientManaState;
+import net.aurorisla.renaissance.arcane.client.ClientSpellbookState;
 import net.aurorisla.renaissance.arcane.client.MortarGrindInput;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntityRenderers;
 import net.aurorisla.renaissance.arcane.registry.ARGuiLayers;
@@ -65,6 +66,7 @@ public final class ArcaneClientEvents {
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientManaState.clear();
+        ClientSpellbookState.clear();
         MortarGrindInput.clear();
     }
 }

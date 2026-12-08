@@ -1,6 +1,6 @@
 # 奥法新生 Design
 
-状态为 `in-design`。本版覆盖独立模组的整体技术设计，供系统详细设计和后续 Plan 使用。
+状态为 `in-design`。本版覆盖独立模组的整体技术设计，供系统详细设计和后续 Plan 使用。R1 数据层已按[法术数据契约](systems/spell-data.md)实现，记录见[法术数据实现报告](../implementation/spell-data.md)。
 
 ## 范围
 
@@ -31,7 +31,7 @@
 
 ## 进入 Plan 的条件
 
-整体 Design Gate 当前为 `blocked`。各阶段可独立复审，通过后按依赖进入 Plan。R1 复审前需确认下列交付范围，以及[架构中列出的加载、存档和同步决策](architecture.md#r1-数据契约)。 [RoadMap](../ROADMAP.md) · [Todo List](../TODO.md)
+整体 Design Gate 当前为 `blocked`。各阶段可独立复审，通过后按依赖进入 Plan。R1 复审前需确认下列交付范围，以及[架构中列出的加载、存档和同步决策](architecture.md#r1-数据契约)。R1 数据契约已实现，并通过编译、DataGen 与专用服启动校验；Gate 结论仍待确认。 [RoadMap](../ROADMAP.md) · [Todo List](../TODO.md)
 
 ## R1 范围与验收
 

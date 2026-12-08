@@ -196,3 +196,7 @@ public static final MapCodec<BurnAction> CODEC = RecordCodecBuilder.mapCodec(ins
 ## 实现交接与验收
 
 法术数据范围通过设计 Gate，交给 R1 定义加载和 R2 样本施法实施。R1 校验必填字段、流派与行为 ID、Saturn 类型 ID、数值范围、精进阶段连续性和释放兼容性，报错应指出法术 ID 与出错字段。用两个条目验证世界加载、卷轴引用、缺失定义和独立服同步，覆盖只写 `type` 的范围释放配置。R2 用火球验证跟踪、无目标回退、付费失败保留候选、成功只更新一次、落空与命中分流，以及命中时的灼烧参数。Saturn 1.21.1 的源码接口已核对，依赖接线与实机结果由实现验收记录。
+
+## 实现状态
+
+R1 数据层已实现：`arcane_renaissance:spell` 数据包注册表、`spell_school` 与 `spell_behavior` 内置注册表、五个流派与五个亲和属性、`arcane_renaissance:burn` 动作、两个样本条目和加载校验。字段、阶段继承与校验规则按本页执行；行为执行随 R2 施法会话。代码位置、样本与验证记录见[法术数据实现报告](../../implementation/spell-data.md)。

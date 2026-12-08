@@ -20,3 +20,7 @@
 - 使用或匹配配方时在服务端解析法术 ID。建议对空组件和已移除法术显示具体原因，并保留原物品栈用于后续恢复。
 
 验收验证两种以上法术使用相同基础物品 ID，通过组件区分卷轴解锁、符卡匹配和效果。另需验证组件保存、发包、缺失定义和数据包新增法术后的创造栏变体。 [法术卷轴](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/tools-materials/法术卷轴.md) · [法术刻印](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/inscriptions.md)
+
+## 实现状态
+
+R1 已实现 `spell_scroll` 与 `arcane_renaissance:spell_id` 组件：组件持久化并网络同步，使用时解锁，已掌握时保留物品，创造栏按已同步定义构造变体。符卡、演示卷轴与法术图标未实现，卷轴模型暂用原版纸张贴图。见[法术数据实现报告](../../implementation/spell-data.md)。

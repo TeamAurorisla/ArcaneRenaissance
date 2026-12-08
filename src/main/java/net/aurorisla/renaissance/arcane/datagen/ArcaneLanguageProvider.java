@@ -67,6 +67,7 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         addPair("container.arcane_renaissance.alembic.materials", "Materials", "已投原料");
         addPair("container.arcane_renaissance.alembic.results", "Next batch", "预计下批产物");
         addPair("container.arcane_renaissance.alembic.more_materials", "And %s more", "另有 %s 种原料");
+        addSpellTranslations();
         addPair(ARCreativeTabs.titleKey(ARCreativeTabs.SPELLS.getId()), "Arcane Renaissance | Spells", "奥法新生 | 法术");
         addPair(ARCreativeTabs.titleKey(ARCreativeTabs.MATERIALS.getId()), "Arcane Renaissance | Materials", "奥法新生 | 材料");
         addPair(ARCreativeTabs.titleKey(ARCreativeTabs.TOOLS.getId()), "Arcane Renaissance | Tools", "奥法新生 | 工具");
@@ -75,6 +76,41 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
 
     private void addPair(String key, String english, String chinese) {
         add(key, locale == Locale.EN_US ? english : chinese);
+    }
+
+    /** Spell, school, rarity, scroll and affinity keys owned by the spell data contract. */
+    private void addSpellTranslations() {
+        addPair("spell.arcane_renaissance.fireball", "Fireball", "火球术");
+        addPair("spell.arcane_renaissance.fireball.description",
+                "Hurls a small ball of blaze that burns the target it hits.",
+                "掷出一团炽焰，灼烧命中的目标。");
+        addPair("spell.arcane_renaissance.frost_shard", "Frost Shard", "寒霜碎片");
+        addPair("spell.arcane_renaissance.frost_shard.description",
+                "R1 sample spell used to verify loading, scrolls and the synced spellbook.",
+                "用于验证定义加载、卷轴与法术书同步的 R1 样本法术。");
+        addPair("spell_school.arcane_renaissance.blaze", "Blaze School", "炽焰流派");
+        addPair("spell_school.arcane_renaissance.frost", "Frost School", "寒冰流派");
+        addPair("spell_school.arcane_renaissance.storm", "Storm School", "风暴流派");
+        addPair("spell_school.arcane_renaissance.geo", "Geo School", "磐石流派");
+        addPair("spell_school.arcane_renaissance.divine", "Divine School", "神圣流派");
+        addPair("rarity.arcane_renaissance.common", "Common", "普通");
+        addPair("rarity.arcane_renaissance.rare", "Rare", "稀有");
+        addPair("rarity.arcane_renaissance.epic", "Epic", "史诗");
+        addPair("attribute.name.arcane_renaissance.affinity.blaze", "Blaze Affinity", "炽焰亲和");
+        addPair("attribute.name.arcane_renaissance.affinity.frost", "Frost Affinity", "寒冰亲和");
+        addPair("attribute.name.arcane_renaissance.affinity.storm", "Storm Affinity", "风暴亲和");
+        addPair("attribute.name.arcane_renaissance.affinity.geo", "Geo Affinity", "磐石亲和");
+        addPair("attribute.name.arcane_renaissance.affinity.divine", "Divine Affinity", "神圣亲和");
+        addPair(ARItems.SPELL_SCROLL.get().getDescriptionId(), "Spell Scroll", "法术卷轴");
+        addPair("item.arcane_renaissance.spell_scroll.empty", "No spell is inscribed.", "未铭刻法术。");
+        addPair("item.arcane_renaissance.spell_scroll.unavailable", "Spell %s is unavailable.",
+                "法术 %s 不可用。");
+        addPair("item.arcane_renaissance.spell_scroll.known", "You already know this spell.",
+                "你已经掌握这个法术。");
+        addPair("item.arcane_renaissance.spell_scroll.learned", "Learned %s.", "已掌握 %s。");
+        addPair("item.arcane_renaissance.spell_scroll.school", "School: %s", "流派：%s");
+        addPair("item.arcane_renaissance.spell_scroll.rarity", "Rarity: %s", "稀有度：%s");
+        addPair("item.arcane_renaissance.spell_scroll.mana", "Mana Cost: %s", "魔力消耗：%s");
     }
 
     public enum Locale {

@@ -28,6 +28,7 @@ sourceSets.main.resources {
 
 repositories {
     maven { url = "https://maven.blamejared.com/" }
+    maven { url = "https://cursemaven.com" }
 }
 
 base {
@@ -119,6 +120,9 @@ dependencies {
     def jeiVersion = "19.76.1.484"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jeiVersion}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jeiVersion}"
+
+    // Saturn provides data-driven target selectors, conditions and actions used by spellcasting.
+    implementation "curse.maven:saturn-lib-1767455:10132974"
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar

@@ -1,0 +1,43 @@
+{
+  "behavior": "arcane_renaissance:fireball",
+  "category": "attack",
+  "mana_cost": 6.0,
+  "mastery": {
+    "adept": {
+      "condition": {
+        "mode": "required",
+        "predicate": {
+          "type": "saturn:experience_level",
+          "compare_to": 5.0,
+          "comparison": ">="
+        }
+      },
+      "materials": [
+        {
+          "count": 2,
+          "ingredient": {
+            "item": "minecraft:paper"
+          }
+        }
+      ]
+    }
+  },
+  "rarity": "common",
+  "release": {
+    "type": "homing",
+    "target_selector": {
+      "type": "saturn:ray",
+      "length": {
+        "type": "saturn:constant",
+        "value": 12.0
+      },
+      "limit": 1,
+      "radius": {
+        "type": "saturn:constant",
+        "value": 0.0
+      }
+    }
+  },
+  "school": "arcane_renaissance:blaze",
+  "strength_scale": 0.5
+}
