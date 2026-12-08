@@ -26,6 +26,8 @@
 
 名称和描述使用 `spell.<namespace>.<path>` 与 `spell.<namespace>.<path>.description`，翻译由 DataGen 维护。图标取 `assets/<namespace>/textures/spell/<path>.png`，缺失时使用通用图标。法杖的固定一秒选法等待由施法会话负责。 [《航迹》法术机制](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/mechanics.md#法术吟唱)
 
+法术规模按初识基础费用划分，用于内容节奏而不是结算：小型 1–8 点，中型 9–17 点，大型 18 点及以上。精进或魔导效能改变实际费用后仍使用原规模。每个流派应同时具备攻击、防御、增益、召唤四类法术，且最多 2 个史诗法术；史诗法术施放需要积势高于 4 点，规则见[施法与战斗](spellcasting.md#积势)。 [类型与流派](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/types-and-schools.md#法术规模)
+
 ### 释放 `release`
 
 `type` 由奥法解释，决定何时发射或在哪生效。`target_selector` 用于 `homing` 和 `targeted` 的初次实体锁定，直接使用 Saturn `TargetSelector.CODEC`。奥法按释放类型和法术规则确认最终目标，再决定回退。 [Saturn `TargetSelector`](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/data/ability/TargetSelector.java#L21-L29) · [《航迹》释放类型](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/mechanics.md#法术释放类型)
@@ -35,7 +37,7 @@
 | `projectile` 投射 | 沿瞄准方向发射，命中时执行业务效果。 |
 | `homing` 跟踪 | 要求 `target_selector`。有效锁定目标用于追踪，目标不可用时按 `projectile` 发射。 |
 | `summon` 召唤 | 奥法取瞄准位置并在该位置触发。 |
-| `targeted` 指定 | 要求 `target_selector`。目标不可用时按 `summon` 尝试用瞄准位置，位置也无效时拒绝施法。 |
+| `targeted` 指定 | 要求 `target_selector`。目标不可用时退化为 `summon`，改在瞄准位置触发。瞄准位置也无效时按本地实现约定拒绝施法并保留资源。 |
 | `self` 本体 | 生效对象为施法者。 |
 | `area` 范围 | 以释放时施法者的位置为相对坐标原点。范围形状、偏移和生效对象由法术行为确定。 |
 
@@ -77,6 +79,18 @@ public enum SpellMastery implements StringRepresentable {
 
 法术书按法术 ID 和阶段保存一次性达成记录。升阶时读取已有记录，也可用 Saturn 条件检查玩家的当前状态。曾击败指定敌人、曾在指定地点施法这类要求，由奥法服务端事件记录事实，再供条件查询。强制条件未达成时拒绝升阶，可选条件未达成时使用常规材料表。Java 行为按当前阶段决定伤害、效果参数和新增机制，也可读取已记录的条件达成情况。可选条件的额外分支与升阶后补领规则留在法术成长设计中确定。 [法术成长](spell-progression.md) · [Saturn `EntityCondition`](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/data/condition/EntityCondition.java#L16-L34)
 
+阶段专属的伤害与效果数值由行为按阶段索引，不进入通用 Codec：数据包负责升阶要求与 `mana_cost`、`release`、`strength_scale` 三处覆盖，行为负责「同一法术在不同阶段打多少、附带什么」。这样每条法术可以自由改变伤害、范围、状态触发方式与持续时间，而不需要给契约加通用字段。以火球术为例：
+
+| 阶段 | 基础伤害 | 灼烧概率 |
+| --- | --- | --- |
+| 初识 | 16 | 20% |
+| 熟练 | 20 | 40% |
+| 掌握 | 24 | 60% |
+| 共鸣 | 32 | 80% |
+| 谐律 | 40 | 100% |
+
+数值来自[火球术条目](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/spells/炽焰流派/火球术.md)，爆炸范围固定 2×2×2，不参与修正。行为按当前阶段序号读取这张表，与数据包中的三处覆盖互不冲突。
+
 ## 流派 `SpellSchool`
 
 注册表 ID 为 `arcane_renaissance:spell_school`。`SpellSchool` 的注册数据只有 `color`，用 24 位 RGB 整数表示。显示名使用 `spell_school.<namespace>.<path>`，由 DataGen 维护中英文译文。首版内置五个流派，均使用 `arcane_renaissance` 命名空间。 [《航迹》流派](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/types-and-schools.md#流派)
@@ -88,6 +102,18 @@ public enum SpellMastery implements StringRepresentable {
 | `storm` | 风暴流派 | Storm School |
 | `geo` | 磐石流派 | Geo School |
 | `divine` | 神圣流派 | Divine School |
+
+各流派的设计侧重：
+
+| 流派 | 输出 | 防御倾向 |
+| --- | --- | --- |
+| 炽焰 | 扩散范围伤害，由内向外递减，附带持续伤害 | 反击 |
+| 寒冰 | 单体伤害，持续减益 | 保持安全距离 |
+| 风暴 | 单体伤害，高命中率 | 隔离（击退、眩晕） |
+| 磐石 | 均匀群体伤害，伤害高、节奏慢、成本高 | 死守 |
+| 神圣 | 步骤更复杂、伤害更高 | 治疗 |
+
+通关目标为解锁 2–3 个流派的全部法术与其他流派的大部分法术。具体法术、材料、附魔与流派属性条目放在外部资料库，不写入本仓库设计页。
 
 ### 流派注册表示例
 
@@ -111,6 +137,20 @@ public final class ARSpellSchools {
 ```
 
 `ARAttributes` 根据同一份 Java 内置流派清单登记玩家亲和，例如 `arcane_renaissance:affinity.blaze`，基础值为 `0`，允许有符号修正。法杖提供实际修正值，施法按 `school` 查对应属性。战斗结算也用流派 ID 匹配流派抗性。流派归属可以用于图鉴分组，法术行为明确决定调用哪些流派机制。 [法杖与材料](staff.md) · [《航迹》战斗结算](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/combat-resolution.md)
+
+## 玩家属性
+
+参与法术与魔弹结算的玩家属性，均由法杖、状态效果与法术提供修正：
+
+| 属性 | 含义与范围 |
+| --- | --- |
+| 法术强度 | 影响法术整体效果强度（伤害、治疗等）。以百分比修正表示，作用系数由法术条目的 `strength_scale` 指定 |
+| 流派亲和 | 5 个独立属性，只加强对应流派的法术与转化后的魔弹。以百分比修正表示，可为负 |
+| 魔力修正 | 与流派亲和同级，默认 0，主要来自状态效果等临时来源，影响所有法术与魔弹伤害 |
+| 魔导效能 | 影响施法魔力消耗，见[魔力](mana.md#施法费用) |
+| 法术抗性 | 受击侧修正，范围 `[-1,1]`，`-1` 双倍伤害、`1` 免疫；通用抗性与流派抗性各一份，结算时相乘 |
+
+法杖面板提供法术强度、魔导效能与流派亲和；魔力修正主要由状态效果提供。命中的最终伤害按[施法与战斗](spellcasting.md#法术伤害)的公式结算。
 
 ## 流派属性 `SpellEffectType`
 
@@ -151,8 +191,8 @@ public static final MapCodec<BurnAction> CODEC = RecordCodecBuilder.mapCodec(ins
 
 | 机制 | 参数与执行边界 |
 | --- | --- |
-| `arcane_renaissance:burn` 灼烧 | `chance` 为 `[0, 1]`，`duration_ticks` 为正整数。火球爆炸时按精进阶段为范围内合格目标调用灼烧。灼烧实例记录其剩余时间，已有灼烧时取较长持续时间。 |
-| 爆燃 | 法术可通过动作施加爆燃。目标身上的剩余时间和层数由运行时状态保存，由奥法的后续炽焰伤害流程处理叠层和引爆。具体数值随爆燃实现确定。 |
+| `arcane_renaissance:burn` 灼烧 | `chance` 为 `[0, 1]`，`duration_ticks` 为正整数。火球爆炸时按精进阶段为范围内合格目标调用灼烧。灼烧实例记录其剩余时间，已有灼烧时取较长持续时间，不可叠加。默认释放概率 15%，持续 6 秒。 |
+| 爆燃 | 法术可施加爆燃状态，默认释放概率 10%，持续 60 秒，最多 5 层。目标受到炽焰法术伤害时按层数概率引发小范围爆炸，爆炸伤害与魔力修正相关；爆炸后清除爆燃，60 秒未触发则消失。爆燃 I 的爆炸伤害为 10 点（受流派亲和修正），触发概率 50%，每层加 4 点伤害。触发概率与伤害随稀有度与精进提高。 |
 
 `SpellBehavior` 是奥法的 Java 接口，登记在 `arcane_renaissance:spell_behavior`。行为定义法术自己的时序与精进效果，持有或构造单次调用的结构化参数，再调用 Saturn 动作、选择器或奥法战斗入口。释放方式只从 `release.type` 读取。法术伤害经奥法战斗结算，以便统一应用流派、法术强度及抗性。 [《航迹》炽焰属性](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/school-attributes/炽焰流派.md)
 
@@ -199,4 +239,4 @@ public static final MapCodec<BurnAction> CODEC = RecordCodecBuilder.mapCodec(ins
 
 ## 实现状态
 
-R1 数据层已实现：`arcane_renaissance:spell` 数据包注册表、`spell_school` 与 `spell_behavior` 内置注册表、五个流派与五个亲和属性、`arcane_renaissance:burn` 动作、两个样本条目和加载校验。字段、阶段继承与校验规则按本页执行；行为执行随 R2 施法会话。代码位置、样本与验证记录见[法术数据实现报告](../../implementation/spell-data.md)。
+R1 数据层已实现：`arcane_renaissance:spell` 数据包注册表、`spell_school` 与 `spell_behavior` 内置注册表、五个流派与五个亲和属性、`arcane_renaissance:burn` 动作、两个样本条目和加载校验。R2 已接上行为的释放与命中：两个样本走投射物实体，火球按 `target_selector` 跟踪并在无目标时直射，灼烧复用 `burn` 动作。R2 同时注册了法术强度、魔力修正、通用与流派抗性属性，以及每流派一套物理/魔法伤害类型。字段、阶段继承与校验规则按本页执行。代码位置、样本与验证记录见[法术数据实现报告](../../implementation/spell-data.md)与[施法链实现报告](../../implementation/spell-casting.md)。

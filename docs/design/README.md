@@ -33,6 +33,12 @@
 
 整体 Design Gate 当前为 `blocked`。各阶段可独立复审，通过后按依赖进入 Plan。R1 复审前需确认下列交付范围，以及[架构中列出的加载、存档和同步决策](architecture.md#r1-数据契约)。R1 数据契约已实现，并通过编译、DataGen 与专用服启动校验；Gate 结论仍待确认。 [RoadMap](../ROADMAP.md) · [Todo List](../TODO.md)
 
+### 设计稿补齐
+
+本目录的设计细节以[《航迹》文档](https://github.com/TeamAurorisla/BTW-Document)为准，同步版本 `9ea0cde`。上游与本地冲突时以上游为准；上游尚未确定的条目在本地写明「待确认」，本地自行引入的取值（例如原型恢复量、施法冷却）标注为本地实现约定。上游把具体法术、材料、附魔、状态效果与流派属性条目放在资料库，本目录只记录规则与数据格式。
+
+已写死的规则（候选补位、吟唱、伤害公式、精进材料、设备槽位与配方、符卡与演示卷轴差异、法杖权重与组合参数）可直接进入实现；各页末尾的「待确认」列出仍需原型或数值验证的条目。 [法术机制](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/mechanics.md) · [施法与伤害结算](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/combat-resolution.md)
+
 ## R1 范围与验收
 
 R1 是首批开发候选。交付法术定义加载与 ID 查询、卷轴的物品栈组件，以及法术书和双轨魔力的最小可存储、可同步状态。拟用解锁记录、已保存法术组及当前组、两轨当前储量作为样本状态。卷轴实际解锁、玩家编组操作、候选补位、魔力支付与命中随 R2 验收，精进与工坊按 RoadMap 推进。

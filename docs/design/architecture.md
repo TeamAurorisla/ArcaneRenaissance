@@ -55,6 +55,13 @@
 - 配方使用 `RecipeManager`。法术解锁名单和策略参数由服务端配置提供。物品与标签形式的材料属性有独立的数据来源，由法杖系统负责解释。 [配方](https://docs.neoforged.net/docs/1.21.1/resources/server/recipes/) · [配置与技术约定](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/technicality.md)
 - 手工维护的资产和定义放在 `src/main/resources`，生成资源放在 `src/generated/resources`。语言条目由 DataGen 维护。每个输出路径由一个来源维护。材料资料库提供材料 ID 和设计说明，运行时按明确的物品、标签与结构化配方工作。 [构建配置](../../build.gradle) · [材料维护说明](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/guidelines/document/materials.md)
 
+## 配置与统计
+
+- 初始解锁名单以法术 ID 指定，由服务端配置提供；魔力容量、恢复速率、超载与积势参数、法杖平衡数值先作为默认值或原型测试值记录在各系统页，机制稳定后再补独立参数表，记录键名、默认值、取值范围与生效时机。
+- 法术的精进材料、工坊配方、材料与符文属性继续由数据包定义，不走配置。
+- 新增法术使用数量与精进次数的统计项，在施法成立与精进成功时按法术 ID 累计，供后续数据分析。统计只记录成功结算，失败、取消与过期请求不计数。
+- 材料、模具、符文、法杖效果与工坊配方均为数据驱动：运行时按物品、标签与结构化数据工作，Java 侧只保留匹配与结算逻辑。 [配置与技术约定](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/technicality.md)
+
 ## 独立模组与《航迹》
 
 | 内容 | 独立模组职责 | 《航迹》接入方式 |

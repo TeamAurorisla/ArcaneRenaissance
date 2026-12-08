@@ -74,7 +74,7 @@ Saturn 只用于数据类型：`TargetSelector.CODEC`、`EntityCondition.CODEC`�
 | `arcane_renaissance:fireball` | 与设计稿样例一致：炽焰、攻击、普通、`homing` 加 `saturn:ray`（长度 12、上限 1）、魔力 6、强度 0.5，`adept` 阶段要求 2 张纸与等级 ≥ 5 | 校验契约与 Saturn 条件、选择器编解码 |
 | `arcane_renaissance:frost_shard` | 寒冰、攻击、普通、`projectile`、魔力 4、强度 0.3，无精进阶段 | R1 所需的第二个样本；数值为占位 |
 
-两个行为分别声明支持 `projectile`/`homing` 与 `projectile`，行为本身不执行效果，执行随 R2 施法会话。
+两个行为分别声明支持 `projectile`/`homing` 与 `projectile`。R2 已把它们接上释放与命中：火球按 `target_selector` 求目标并跟踪，无目标时直射；寒霜碎片直射。命中伤害与灼烧参数见[施法链实现报告](spell-casting.md)。
 
 ## 验证记录
 
@@ -95,7 +95,7 @@ Saturn 只用于数据类型：`TargetSelector.CODEC`、`EntityCondition.CODEC`�
 - 客户端实机同步：法术定义随数据包同步、`spellbook_state` 提示与创造栏变体都只做了静态检查，没有启动客户端验证。
 - 两名玩家隔离、重连与重启后的存档恢复、死亡保留规则均未实机验收。
 - 法术图标、卷轴模型、流派与亲和配色仍为占位。
-- 施法会话、候选补位、魔力支付、命中与返还（R2）未实现，因此 `SpellBehavior` 只有释放类型声明。
+- 施法会话、候选补位、魔力支付与命中已在 R2 实现，见[施法链实现报告](spell-casting.md)；命中返还、吟唱与正式选法界面未实现。
 - 符卡、符卡冷却、演示卷轴与创造栏按解锁范围过滤未实现。
 - 初始法术名单与发放时机、精进条件记录仍待设计确认。
 - 法术组数量上限 `64` 与阶段覆盖规则之外的编组校验（重复法术、解锁资格）尚未实现。
