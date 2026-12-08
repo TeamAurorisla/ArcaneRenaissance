@@ -2,10 +2,13 @@ package net.aurorisla.renaissance.arcane.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.aurorisla.renaissance.arcane.mana.*;
+import net.aurorisla.renaissance.arcane.momentum.MomentumData;
+import net.aurorisla.renaissance.arcane.momentum.MomentumManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -23,7 +26,16 @@ public final class ArcaneCommands {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> root() {
-        return Commands.literal("arcane").then(Commands.literal("mana")
+        LiteralArgumentBuilder<CommandSourceStack> momentumSet = Commands.literal("set")
+                .requires(source -> source.hasPermission(OP_PERMISSION))
+                .then(Commands.argument("value", IntegerArgumentType.integer(0, MomentumData.MAX))
+                        .executes(ctx -> setMomentum(ctx.getSource(), ctx.getSource().getPlayerOrException(),
+                                IntegerArgumentType.getInteger(ctx, "value"))));
+        LiteralArgumentBuilder<CommandSourceStack> momentum = Commands.literal("momentum")
+                .executes(ctx -> momentum(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                .then(momentumSet);
+
+        LiteralArgumentBuilder<CommandSourceStack> mana = Commands.literal("mana")
                 .executes(ctx -> query(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                 .then(Commands.literal("get")
                         .executes(ctx -> query(ctx.getSource(), ctx.getSource().getPlayerOrException()))
@@ -38,7 +50,9 @@ public final class ArcaneCommands {
                         .requires(source -> source.hasPermission(OP_PERMISSION))
                         .executes(ctx -> overload(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player())
-                                .executes(ctx -> overload(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"))))));
+                                .executes(ctx -> overload(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
+                .then(momentum);
+        return Commands.literal("arcane").then(mana);
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> poolCommand(String name, PoolCommand command) {
@@ -110,6 +124,19 @@ public final class ArcaneCommands {
     private static int overload(CommandSourceStack source, ServerPlayer target) throws CommandSyntaxException {
         double cost = ManaManager.snapshot(target).total() + 1.0;
         return consume(source, target, ManaPool.STABLE, cost);
+    }
+
+    private static int momentum(CommandSourceStack source, ServerPlayer target) {
+        source.sendSuccess(() -> Component.translatable("commands.arcane_renaissance.momentum.get",
+                target.getDisplayName(), MomentumManager.value(target), MomentumData.MAX), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int setMomentum(CommandSourceStack source, ServerPlayer target, int value) {
+        MomentumManager.set(target, value);
+        source.sendSuccess(() -> Component.translatable("commands.arcane_renaissance.momentum.set",
+                target.getDisplayName(), MomentumManager.value(target), MomentumData.MAX), true);
+        return Command.SINGLE_SUCCESS;
     }
 
     private static void requireAlive(ServerPlayer target) throws CommandSyntaxException {

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicBlockEntity;
+import net.aurorisla.renaissance.arcane.staff.StaffMaterial;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -26,6 +27,9 @@ public final class ARDataMaps {
     public static final DataMapType<Item, Integer> ALEMBIC_MATERIAL_COLOR = DataMapType.builder(
             ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "alembic_material_color"), Registries.ITEM,
             RGB_HEX).synced(Codec.intRange(0, 0xFFFFFF), false).build();
+    public static final DataMapType<Item, StaffMaterial> STAFF_MATERIAL = DataMapType.builder(
+            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "staff_material"), Registries.ITEM,
+            StaffMaterial.CODEC).build();
 
     private ARDataMaps() {
     }
@@ -33,5 +37,6 @@ public final class ARDataMaps {
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(ALEMBIC_MATERIAL_LIMIT);
         event.register(ALEMBIC_MATERIAL_COLOR);
+        event.register(STAFF_MATERIAL);
     }
 }

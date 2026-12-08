@@ -47,7 +47,9 @@ public final class WorkshopData {
             protected void addTags(HolderLookup.@NotNull Provider lookup) {
                 this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
                         .add(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get(),
-                                ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get());
+                                ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get(),
+                                ARBlocks.INSCRIBER.get(), ARBlocks.ARCHIVE.get(), ARBlocks.STAFF_ASSEMBLER.get(),
+                                ARBlocks.CODIFIER_FRAME.get(), ARBlocks.CODIFIER.get());
             }
 
             @Override
@@ -71,12 +73,19 @@ public final class WorkshopData {
             this.dropSelf(ARBlocks.IMBUER.get());
             this.dropSelf(ARBlocks.IMBUER_PEDESTAL.get());
             this.dropSelf(ARBlocks.INDUCTOR.get());
+            this.dropSelf(ARBlocks.INSCRIBER.get());
+            this.dropSelf(ARBlocks.ARCHIVE.get());
+            this.dropSelf(ARBlocks.STAFF_ASSEMBLER.get());
+            this.dropSelf(ARBlocks.CODIFIER_FRAME.get());
+            this.dropSelf(ARBlocks.CODIFIER.get());
         }
 
         @Override
         protected @NotNull Iterable<Block> getKnownBlocks() {
             return List.of(ARBlocks.KILN.get(), ARBlocks.KILN_CHAMBER.get(), ARBlocks.MORTAR.get(), ARBlocks.ALEMBIC.get(),
-                    ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get());
+                    ARBlocks.IMBUER.get(), ARBlocks.IMBUER_PEDESTAL.get(), ARBlocks.INDUCTOR.get(),
+                    ARBlocks.INSCRIBER.get(), ARBlocks.ARCHIVE.get(), ARBlocks.STAFF_ASSEMBLER.get(),
+                    ARBlocks.CODIFIER_FRAME.get(), ARBlocks.CODIFIER.get());
         }
     }
 

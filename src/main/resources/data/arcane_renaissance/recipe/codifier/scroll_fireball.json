@@ -1,0 +1,22 @@
+{
+  "type": "arcane_renaissance:codifier",
+  "core": {
+    "item": "arcane_renaissance:mana_salt_common"
+  },
+  "reagents": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 4
+    }
+  ],
+  "pages": 1,
+  "time": 160,
+  "result": {
+    "id": "arcane_renaissance:spell_scroll",
+    "components": {
+      "arcane_renaissance:spell_id": "arcane_renaissance:fireball"
+    }
+  }
+}

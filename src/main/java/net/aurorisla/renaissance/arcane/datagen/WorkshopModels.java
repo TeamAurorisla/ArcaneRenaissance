@@ -26,9 +26,23 @@ public final class WorkshopModels extends BlockStateProvider {
         this.kiln();
         this.alembic();
         this.imbuer();
+        this.inscriber();
+        this.archive();
+        this.staffAssembler();
+        this.codifier();
         this.itemModels().singleTexture(ARItems.SCARLET_FLOSS.getId().getPath(),
                 this.mcLoc("item/generated"), "layer0", this.mcLoc("item/redstone"));
         this.itemModels().singleTexture(ARItems.SPELL_SCROLL.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/paper"));
+        this.itemModels().singleTexture(ARItems.STAFF.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/blaze_rod"));
+        this.itemModels().singleTexture(ARItems.DAMAGED_STAFF.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/stick"));
+        this.itemModels().singleTexture(ARItems.STAFF_REMNANT.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/charcoal"));
+        this.itemModels().singleTexture(ARItems.DEMONSTRATION_SCROLL.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/paper"));
+        this.itemModels().singleTexture(ARItems.SPELL_CARD.getId().getPath(),
                 this.mcLoc("item/generated"), "layer0", this.mcLoc("item/paper"));
     }
 
@@ -85,6 +99,85 @@ public final class WorkshopModels extends BlockStateProvider {
 
     private static void part(BlockModelBuilder model, String texture, int x, int y, int z, int endX, int endY, int endZ) {
         model.element().from(x, y, z).to(endX, endY, endZ).allFaces((direction, face) -> face.texture("#" + texture)).end();
+    }
+
+    private void inscriber() {
+        BlockModelBuilder model = this.models().withExistingParent("inscriber", this.mcLoc("block/block"))
+                .texture("wood", this.mcLoc("block/dark_oak_planks"))
+                .texture("metal", this.mcLoc("block/copper_block"))
+                .texture("stone", this.mcLoc("block/polished_andesite"))
+                .texture("particle", "#wood");
+        part(model, "stone", 0, 0, 0, 16, 2, 16);
+        part(model, "wood", 0, 2, 0, 16, 15, 16);
+        part(model, "metal", 4, 15, 4, 12, 16, 12);
+        this.simpleBlock(ARBlocks.INSCRIBER.get(), model);
+        this.simpleBlockItem(ARBlocks.INSCRIBER.get(), model);
+        this.itemModels().singleTexture(ARItems.ARCANE_SLATE.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/flint"));
+        this.itemModels().singleTexture(ARItems.INSCRIBER_MOLD.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/brick"));
+        this.itemModels().singleTexture(ARItems.RUNE.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/amethyst_shard"));
+    }
+
+    private void archive() {
+        BlockModelBuilder model = this.models().withExistingParent("archive", this.mcLoc("block/block"))
+                .texture("wood", this.mcLoc("block/dark_oak_planks"))
+                .texture("metal", this.mcLoc("block/copper_block"))
+                .texture("paper", this.mcLoc("block/white_wool"))
+                .texture("particle", "#wood");
+        part(model, "wood", 0, 0, 0, 16, 1, 16);
+        part(model, "wood", 1, 1, 1, 15, 10, 15);
+        part(model, "metal", 2, 10, 2, 14, 11, 14);
+        part(model, "paper", 3, 11, 3, 13, 12, 13);
+        this.simpleBlock(ARBlocks.ARCHIVE.get(), model);
+        this.simpleBlockItem(ARBlocks.ARCHIVE.get(), model);
+    }
+
+    private void staffAssembler() {
+        BlockModelBuilder model = this.models().withExistingParent("staff_assembler", this.mcLoc("block/block"))
+                .texture("wood", this.mcLoc("block/dark_oak_planks"))
+                .texture("metal", this.mcLoc("block/copper_block"))
+                .texture("stone", this.mcLoc("block/polished_andesite"))
+                .texture("particle", "#wood");
+        part(model, "stone", 0, 0, 0, 16, 2, 16);
+        part(model, "wood", 0, 2, 0, 16, 13, 16);
+        part(model, "metal", 6, 13, 4, 10, 15, 12);
+        part(model, "metal", 2, 13, 6, 14, 14, 10);
+        this.simpleBlock(ARBlocks.STAFF_ASSEMBLER.get(), model);
+        this.simpleBlockItem(ARBlocks.STAFF_ASSEMBLER.get(), model);
+    }
+
+    private void codifier() {
+        BlockModelBuilder frame = this.models().withExistingParent("codifier_frame", this.mcLoc("block/block"))
+                .texture("wood", this.mcLoc("block/dark_oak_planks"))
+                .texture("metal", this.mcLoc("block/copper_block"))
+                .texture("particle", "#wood");
+        part(frame, "wood", 0, 0, 0, 16, 16, 16);
+        this.simpleBlock(ARBlocks.CODIFIER_FRAME.get(), frame);
+        this.simpleBlockItem(ARBlocks.CODIFIER_FRAME.get(), frame);
+
+        BlockModelBuilder core = this.models().withExistingParent("codifier", this.mcLoc("block/block"))
+                .texture("wood", this.mcLoc("block/dark_oak_planks"))
+                .texture("metal", this.mcLoc("block/copper_block"))
+                .texture("glass", this.mcLoc("block/glass"))
+                .texture("particle", "#metal")
+                .renderType("minecraft:cutout");
+        part(core, "wood", 0, 0, 0, 16, 3, 16);
+        part(core, "metal", 2, 3, 2, 14, 13, 14);
+        part(core, "glass", 4, 4, 4, 12, 12, 12);
+        part(core, "metal", 3, 13, 3, 13, 14, 13);
+        this.simpleBlock(ARBlocks.CODIFIER.get(), core);
+        this.simpleBlockItem(ARBlocks.CODIFIER.get(), core);
+
+        this.itemModels().singleTexture(ARItems.MANA_SALT_COMMON.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/sugar"));
+        this.itemModels().singleTexture(ARItems.MANA_SALT_RARE.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/glowstone_dust"));
+        this.itemModels().singleTexture(ARItems.MANA_SALT_EPIC.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/blaze_powder"));
+        this.itemModels().singleTexture(ARItems.INK_CRYSTAL_PAGE.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/paper"));
     }
 
     private void mortar() {

@@ -2,7 +2,9 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicRecipe;
+import net.aurorisla.renaissance.arcane.block.utility.codifier.CodifierRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerRecipe;
+import net.aurorisla.renaissance.arcane.block.utility.inscriber.InscriberRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarRecipe;
 import net.minecraft.core.registries.Registries;
@@ -23,6 +25,10 @@ public final class ARRecipeTypes {
             RECIPE_TYPES.register("alembic", RecipeType::simple);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ImbuerRecipe>> IMBUER =
             RECIPE_TYPES.register("imbuer", RecipeType::simple);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<InscriberRecipe>> INSCRIBER =
+            RECIPE_TYPES.register("inscriber", RecipeType::simple);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CodifierRecipe>> CODIFIER =
+            RECIPE_TYPES.register("codifier", RecipeType::simple);
 
     private ARRecipeTypes() {
     }

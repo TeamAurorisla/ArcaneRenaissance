@@ -4,6 +4,7 @@ import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.spell.SpellBehavior;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinition;
 import net.aurorisla.renaissance.arcane.spell.SpellSchool;
+import net.aurorisla.renaissance.arcane.staff.RuneDefinition;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -18,6 +19,7 @@ import net.neoforged.neoforge.registries.RegistryBuilder;
  */
 public final class ARSpellRegistries {
     public static final ResourceKey<Registry<SpellDefinition>> SPELL = key("spell");
+    public static final ResourceKey<Registry<RuneDefinition>> RUNE = key("rune");
     public static final ResourceKey<Registry<SpellBehavior>> SPELL_BEHAVIOR = key("spell_behavior");
     public static final ResourceKey<Registry<SpellSchool>> SPELL_SCHOOL = key("spell_school");
 
@@ -34,6 +36,7 @@ public final class ARSpellRegistries {
 
     public static void newDataPackRegistries(DataPackRegistryEvent.NewRegistry event) {
         event.dataPackRegistry(SPELL, SpellDefinition.CODEC, SpellDefinition.CODEC);
+        event.dataPackRegistry(RUNE, RuneDefinition.CODEC, RuneDefinition.CODEC);
     }
 
     public static void registerContent(RegisterEvent event) {

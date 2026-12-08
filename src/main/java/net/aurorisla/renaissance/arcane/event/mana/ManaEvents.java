@@ -36,10 +36,19 @@ public final class ManaEvents {
     @SubscribeEvent
     public static void onDamage(LivingDamageEvent.Post event) {
         DamageSource source = event.getSource();
+        if (event.getNewDamage() <= 0.0F) {
+            return;
+        }
         if (source.getDirectEntity() instanceof ServerPlayer player && source.is(DamageTypes.PLAYER_ATTACK)
-                && event.getEntity() != player && event.getNewDamage() > 0.0F) {
+                && event.getEntity() != player) {
             ManaGainContext context = new ManaGainContext(ManaGainContext.Source.MELEE_HIT, event.getEntity(), source);
             ManaManager.gain(player, ManaPool.DYNAMIC, BASE_DYNAMIC_GAIN_PER_HIT, context);
+        }
+        // Damage taken grants one dynamic point. The prototype counts every damaging hit that passes
+        // through the living damage pipeline; the final filter stays with the mana design.
+        if (event.getEntity() instanceof ServerPlayer victim && victim.isAlive()) {
+            ManaGainContext context = new ManaGainContext(ManaGainContext.Source.DAMAGE_TAKEN, null, source);
+            ManaManager.gain(victim, ManaPool.DYNAMIC, BASE_DYNAMIC_GAIN_PER_HIT, context);
         }
     }
 

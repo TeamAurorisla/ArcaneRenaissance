@@ -48,6 +48,93 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         this.addPair(ARBlocks.IMBUER.get().getDescriptionId(), "Imbuer", "蕴仪");
         this.addPair(ARBlocks.IMBUER_PEDESTAL.get().getDescriptionId(), "Imbuer Pedestal", "蕴仪底座");
         this.addPair(ARBlocks.INDUCTOR.get().getDescriptionId(), "Inductor", "导引柱");
+        this.addPair(ARBlocks.INSCRIBER.get().getDescriptionId(), "Inscriber", "铭刻仪");
+        this.addPair(ARBlocks.ARCHIVE.get().getDescriptionId(), "Archive Table", "档案台");
+        this.addPair(ARBlocks.STAFF_ASSEMBLER.get().getDescriptionId(), "Staff Assembler", "法杖装配台");
+        this.addPair(ARBlocks.CODIFIER_FRAME.get().getDescriptionId(), "Codifier Frame", "编纂仪框架");
+        this.addPair(ARBlocks.CODIFIER.get().getDescriptionId(), "Codifier", "编纂仪");
+        this.addPair(ARItems.MANA_SALT_COMMON.get().getDescriptionId(), "Common Mana Salt", "平凡之盐");
+        this.addPair(ARItems.MANA_SALT_RARE.get().getDescriptionId(), "Rare Mana Salt", "非凡之盐");
+        this.addPair(ARItems.MANA_SALT_EPIC.get().getDescriptionId(), "Epic Mana Salt", "哲人之盐");
+        this.addPair(ARItems.INK_CRYSTAL_PAGE.get().getDescriptionId(), "Ink Crystal Page", "墨晶书页");
+        this.addPair("container.arcane_renaissance.staff_assembler", "Staff Assembler", "法杖装配台");
+        this.addPair("container.arcane_renaissance.staff_assembler.output", "Staff", "法杖");
+        this.addPair("container.arcane_renaissance.staff_assembler.staff", "Staff", "法杖");
+        this.addPair("container.arcane_renaissance.staff_assembler.rune", "Runes", "符文");
+        this.addPair("staff_part.arcane_renaissance.shaft", "Shaft", "杖身");
+        this.addPair("staff_part.arcane_renaissance.core", "Core", "核心");
+        this.addPair("staff_part.arcane_renaissance.heart", "Heart", "杖芯");
+        this.addPair("staff_part.arcane_renaissance.binding", "Binding", "绑定结");
+        this.addPair("item.arcane_renaissance.staff.stats", "Staff Attributes", "法杖属性");
+        this.addPair("item.arcane_renaissance.staff.stat.durability", "Durability %s", "耐久 %s");
+        this.addPair("item.arcane_renaissance.staff.stat.melee", "Melee %s", "近战 %s");
+        this.addPair("item.arcane_renaissance.staff.stat.missile", "Missile %s", "魔弹 %s");
+        this.addPair("item.arcane_renaissance.staff.stat.spell_power", "Spell Power %s", "法术强度 %s");
+        this.addPair("item.arcane_renaissance.staff.stat.efficiency", "Efficiency %s", "魔导效能 %s");
+        this.addPair("item.arcane_renaissance.staff.stat.attack_speed", "Attack Speed %s", "攻击速度 %s");
+        this.addPair("item.arcane_renaissance.staff.stat.affinity", "%s %s", "%s %s");
+        this.addPair("item.arcane_renaissance.staff.parts", "Parts", "部件");
+        this.addPair("item.arcane_renaissance.staff.runes", "Runes", "符文");
+        this.addPair("item.arcane_renaissance.staff.missile_school", "Missile School: %s", "魔弹流派：%s");
+        this.addPair(ARItems.RUNE.get().getDescriptionId(), "Rune", "符文");
+        this.addPair("rune.arcane_renaissance.blaze_rune", "Rune of Blaze", "炽焰符文");
+        this.addPair("rune.arcane_renaissance.frost_rune", "Rune of Frost", "寒冰符文");
+        this.addPair("rune.arcane_renaissance.storm_rune", "Rune of Storm", "风暴符文");
+        this.addPair("rune.arcane_renaissance.geo_rune", "Rune of Earth", "磐石符文");
+        this.addPair("rune.arcane_renaissance.divine_rune", "Rune of Divine", "神圣符文");
+        this.addPair("item.arcane_renaissance.rune.school", "Missile School: %s", "魔弹流派：%s");
+        this.addPair("item.arcane_renaissance.rune.spell_power", "Spell Power %s", "法术强度 %s");
+        this.addPair("item.arcane_renaissance.rune.efficiency", "Efficiency %s", "魔导效能 %s");
+        this.addPair("item.arcane_renaissance.rune.durability", "Durability %s", "耐久 %s");
+        this.addPair("item.arcane_renaissance.rune.attack_speed", "Attack Speed %s", "攻击速度 %s");
+        this.addPair("item.arcane_renaissance.rune.affinity", "%s %s", "%s %s");
+        this.addPair("item.arcane_renaissance.rune.hint", "Socketed at the staff assembler; permanent.",
+                "在法杖装配台镶嵌，镶嵌后不可卸下。");
+        this.addPair("attribute.name.arcane_renaissance.magic.efficiency", "Magic Efficiency", "魔导效能");
+        this.addPair("screen.arcane_renaissance.archive", "Archive Table", "档案台");
+        this.addPair("screen.arcane_renaissance.archive.hint", "Select a spell to review or advance it.",
+                "选择法术查看详情或进行精进。");
+        this.addPair("screen.arcane_renaissance.archive.group", "Spell Groups", "编组");
+        this.addPair("screen.arcane_renaissance.archive.upgrade", "Advance", "精进");
+        this.addPair("screen.arcane_renaissance.archive.close", "Close", "关闭");
+        this.addPair("screen.arcane_renaissance.archive.current", "Current: %s", "当前：%s");
+        this.addPair("screen.arcane_renaissance.archive.next", "Next: %s", "下一级：%s");
+        this.addPair("screen.arcane_renaissance.archive.max", "Maximum mastery", "已达最高等级");
+        this.addPair("screen.arcane_renaissance.archive.materials", "Materials", "材料");
+        this.addPair("screen.arcane_renaissance.archive.condition_required", "Requires the stage condition",
+                "需要满足该阶段条件");
+        this.addPair("screen.arcane_renaissance.archive.condition_optional", "Optional condition",
+                "可选条件");
+        this.addPair("screen.arcane_renaissance.archive.condition_met", "Condition met", "条件已完成");
+        this.addPair("screen.arcane_renaissance.archive.condition_unmet", "Condition not met", "条件未完成");
+        this.addPair("screen.arcane_renaissance.archive.no_spell", "No spell unlocked yet", "尚未解锁任何法术");
+        this.addPair("spell_mastery.novice", "Novice", "初识");
+        this.addPair("spell_mastery.adept", "Adept", "熟练");
+        this.addPair("spell_mastery.expert", "Expert", "掌握");
+        this.addPair("spell_mastery.resonant", "Resonant", "共鸣");
+        this.addPair("spell_mastery.harmonious", "Harmonious", "谐律");
+        this.addPair("mastery.arcane_renaissance.error.no_spell", "That spell is unavailable.",
+                "该法术不可用。");
+        this.addPair("mastery.arcane_renaissance.error.locked", "That spell is not unlocked.",
+                "该法术尚未解锁。");
+        this.addPair("mastery.arcane_renaissance.error.max", "This spell is already at maximum mastery.",
+                "该法术已达最高精进等级。");
+        this.addPair("mastery.arcane_renaissance.error.condition", "The stage condition is not met.",
+                "尚未满足该阶段条件。");
+        this.addPair("mastery.arcane_renaissance.error.materials", "Missing materials for this stage.",
+                "缺少该阶段所需的材料。");
+        this.addPair(ARItems.ARCANE_SLATE.get().getDescriptionId(), "Arcane Slate", "奥秘石板");
+        this.addPair(ARItems.INSCRIBER_MOLD.get().getDescriptionId(), "Inscriber Mold", "铭刻模具");
+        this.addPair("item.arcane_renaissance.inscriber_mold.pattern", "Pattern: %s", "图纹：%s");
+        this.addPair("item.arcane_renaissance.inscriber_mold.material", "Material: %s", "材质：%s");
+        this.addPair("item.arcane_renaissance.inscriber_mold.material.wood", "Wood", "木制");
+        this.addPair("item.arcane_renaissance.inscriber_mold.material.clay", "Clay", "泥制");
+        this.addPair("item.arcane_renaissance.inscriber_mold.material.metal", "Metal", "金属");
+        this.addPair("item.arcane_renaissance.inscriber_mold.uses", "Uses left: %s", "剩余次数：%s");
+        this.addPair("container.arcane_renaissance.inscriber", "Inscriber", "铭刻仪");
+        this.addPair("container.arcane_renaissance.inscriber.lava", "Lava %s/%s mB", "岩浆 %s/%s mB");
+        this.addPair("container.arcane_renaissance.inscriber.conflict", "Recipe conflict", "配方冲突");
+        this.addPair("container.arcane_renaissance.archive", "Archive Table", "档案台");
         this.addPair("block.arcane_renaissance.mortar.full", "The mortar has no room for this material.", "研钵放不下这种材料了。");
         this.addPair(ARItems.ROSE_COPPER.get().getDescriptionId(), "Rose Copper Ingot", "紫铜锭");
         this.addPair(ARItems.IRIDESCENT_GLASS.get().getDescriptionId(), "Iridescent Glass", "琉璃");
@@ -107,7 +194,104 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         this.addPair("attribute.name.arcane_renaissance.affinity.storm", "Storm Affinity", "风暴亲和");
         this.addPair("attribute.name.arcane_renaissance.affinity.geo", "Geo Affinity", "磐石亲和");
         this.addPair("attribute.name.arcane_renaissance.affinity.divine", "Divine Affinity", "神圣亲和");
+        this.addPair("attribute.name.arcane_renaissance.magic.spell_power", "Spell Power", "法术强度");
+        this.addPair("attribute.name.arcane_renaissance.magic.modifier", "Magic Modifier", "魔力修正");
+        this.addPair("attribute.name.arcane_renaissance.magic.resistance", "Spell Resistance", "法术抗性");
+        this.addPair("attribute.name.arcane_renaissance.magic.resistance.blaze", "Blaze Resistance", "炽焰抗性");
+        this.addPair("attribute.name.arcane_renaissance.magic.resistance.frost", "Frost Resistance", "寒冰抗性");
+        this.addPair("attribute.name.arcane_renaissance.magic.resistance.storm", "Storm Resistance", "风暴抗性");
+        this.addPair("attribute.name.arcane_renaissance.magic.resistance.geo", "Geo Resistance", "磐石抗性");
+        this.addPair("attribute.name.arcane_renaissance.magic.resistance.divine", "Divine Resistance", "神圣抗性");
+        this.addPair("death.attack.arcane_renaissance.spell_magical", "%1$s was blasted by %2$s's spell",
+                "%1$s被%2$s的法术击倒");
+        this.addPair("death.attack.arcane_renaissance.spell_magical.player", "%1$s was blasted by %2$s's spell",
+                "%1$s被%2$s的法术击倒");
+        this.addPair("death.attack.arcane_renaissance.spell_physical", "%1$s was struck down by %2$s's spell",
+                "%1$s被%2$s的法术击倒");
+        this.addPair("death.attack.arcane_renaissance.spell_physical.player", "%1$s was struck down by %2$s's spell",
+                "%1$s被%2$s的法术击倒");
         this.addPair(ARItems.SPELL_SCROLL.get().getDescriptionId(), "Spell Scroll", "法术卷轴");
+        this.addPair(ARItems.STAFF.get().getDescriptionId(), "Apprentice Staff", "入门法杖");
+        this.addPair(ARItems.DEMONSTRATION_SCROLL.get().getDescriptionId(), "Demonstration Scroll", "演示卷轴");
+        this.addPair(ARItems.SPELL_CARD.get().getDescriptionId(), "Spell Card", "符卡");
+        this.addPair("item.arcane_renaissance.demonstration_scroll.empty", "No spell is inscribed.",
+                "未铭刻法术。");
+        this.addPair("item.arcane_renaissance.demonstration_scroll.unavailable", "Spell %s is unavailable.",
+                "法术 %s 不可用。");
+        this.addPair("item.arcane_renaissance.demonstration_scroll.school", "School: %s", "流派：%s");
+        this.addPair("item.arcane_renaissance.demonstration_scroll.mana", "Mana Cost: %s", "魔力消耗：%s");
+        this.addPair("item.arcane_renaissance.spell_card.empty", "No spell is inscribed.", "未铭刻法术。");
+        this.addPair("item.arcane_renaissance.spell_card.unavailable", "Spell %s is unavailable.",
+                "法术 %s 不可用。");
+        this.addPair("item.arcane_renaissance.spell_card.school", "School: %s", "流派：%s");
+        this.addPair("item.arcane_renaissance.spell_card.mana", "Mana Cost: %s", "魔力消耗：%s");
+        this.addPair("item.arcane_renaissance.spell_card.cooldown", "The card is still cooling down.",
+                "符卡仍在冷却。");
+        this.addPair("item.arcane_renaissance.spell_card.cooldown_hint",
+                "Casts without mana. Ignores mastery and shares one long cooldown.",
+                "不消耗魔力施放。不受精进影响，并共享一段长冷却。");
+        this.addPair("item.arcane_renaissance.spell_item.error.unavailable", "That spell is unavailable.",
+                "该法术不可用。");
+        this.addPair("item.arcane_renaissance.spell_item.error.no_spells", "No spell is ready.",
+                "没有可施放的法术。");
+        this.addPair("item.arcane_renaissance.spell_item.error.no_mana", "Not enough mana.", "魔力不足。");
+        this.addPair("item.arcane_renaissance.spell_item.error.overload_active",
+                "Mana overload is already active.", "魔力已处于超载状态。");
+        this.addPair("item.arcane_renaissance.spell_item.error.cooldown", "Still recovering.", "尚未恢复。");
+        this.addPair("item.arcane_renaissance.spell_item.error.no_momentum",
+                "Momentum is too low for an epic spell.", "积势不足以施放史诗法术。");
+        this.addPair("commands.arcane_renaissance.momentum.get", "%s  |  Momentum %s/%s",
+                "%s  |  积势 %s/%s");
+        this.addPair("commands.arcane_renaissance.momentum.set", "Set momentum for %s.  |  %s/%s",
+                "已设置 %s 的积势。  |  %s/%s");
+        this.addPair("item.arcane_renaissance.staff.hint", "Right-click to cast the selected spell.",
+                "右键施放当前选中的法术。");
+        this.addPair("item.arcane_renaissance.staff.select", "Scroll to change the selection.",
+                "滚轮切换选中的法术。");
+        this.addPair("item.arcane_renaissance.staff.no_spells", "No spell is ready to cast.", "没有可施放的法术。");
+        this.addPair("item.arcane_renaissance.staff.unavailable", "That spell is unavailable.", "该法术不可用。");
+        this.addPair("item.arcane_renaissance.staff.no_mana", "Not enough mana.", "魔力不足。");
+        this.addPair("item.arcane_renaissance.staff.no_momentum",
+                "Momentum is too low for an epic spell.", "积势不足以施放史诗法术。");
+        this.addPair("item.arcane_renaissance.staff.overload_active", "Mana overload is already active.",
+                "魔力已处于超载状态。");
+        this.addPair("item.arcane_renaissance.staff.cooldown", "The staff is still recovering.", "法杖尚未恢复。");
+        this.addPair("item.arcane_renaissance.staff.missile_hint",
+                "Left-click while holding ALT, or aim beyond melee reach, to fire a missile.",
+                "按住 ALT 左键，或在近战距离外瞄准目标左键，发射魔弹。");
+        this.addPair("item.arcane_renaissance.damaged_staff", "Damaged Staff", "受损法杖");
+        this.addPair("item.arcane_renaissance.damaged_staff.broken", "The staff is spent", "法杖已经损坏");
+        this.addPair("item.arcane_renaissance.damaged_staff.hint", "Cannot be repaired; dismantle it at the staff assembler.",
+                "无法修复，可在法杖装配台拆解。");
+        this.addPair("item.arcane_renaissance.damaged_staff.dismantle", "Dismantling returns part of the shaft and %s",
+                "拆解可回收部分杖身与%s");
+        this.addPair("item.arcane_renaissance.staff_remnant", "Staff Remnant", "法杖残件");
+        this.addPair("container.arcane_renaissance.staff_assembler.dismantle", "Dismantle", "拆解");
+        this.addPair("hud.arcane_renaissance.cast.slot", "%s  %s", "%s  %s");
+        this.addPair("hud.arcane_renaissance.cast.preview", "Next: %s", "下一张：%s");
+        this.addPair("hud.arcane_renaissance.cast.cost", "Mana %s", "魔力 %s");
+        this.addPair("hud.arcane_renaissance.cast.momentum", "Momentum %s/%s", "积势 %s/%s");
+        this.addPair("key.categories.arcane_renaissance", "Arcane Renaissance", "奥法新生");
+        this.addPair("key.arcane_renaissance.spellbook", "Spell Groups", "法术组");
+        this.addPair("screen.arcane_renaissance.spellbook", "Spell Groups", "法术组");
+        this.addPair("screen.arcane_renaissance.spellbook.group", "Group %s/%s", "第 %s/%s 组");
+        this.addPair("screen.arcane_renaissance.spellbook.hint",
+                "Click a spell to add it, click a slot to clear it, scroll for more spells.",
+                "点击法术加入编组，点击槽位移除，滚轮翻阅法术。");
+        this.addPair("screen.arcane_renaissance.spellbook.save", "Save", "保存");
+        this.addPair("screen.arcane_renaissance.spellbook.select", "Set Current", "设为当前");
+        this.addPair("screen.arcane_renaissance.spellbook.create", "New", "新建");
+        this.addPair("screen.arcane_renaissance.spellbook.close", "Close", "关闭");
+        this.addPair("spellbook.arcane_renaissance.error.no_group", "That spell group does not exist.",
+                "该法术组不存在。");
+        this.addPair("spellbook.arcane_renaissance.error.full", "No more spell groups can be created.",
+                "法术组数量已满。");
+        this.addPair("spellbook.arcane_renaissance.error.not_unlocked", "That spell is not unlocked.",
+                "该法术尚未解锁。");
+        this.addPair("spellbook.arcane_renaissance.error.duplicate", "A spell can only be placed once.",
+                "同一法术只能放入一次。");
+        this.addPair("spellbook.arcane_renaissance.error.incomplete", "The group needs every unlocked spell, or eight slots.",
+                "已解锁不足八个时需要编入全部法术，达到八个后需要选满八格。");
         this.addPair("item.arcane_renaissance.spell_scroll.empty", "No spell is inscribed.", "未铭刻法术。");
         this.addPair("item.arcane_renaissance.spell_scroll.unavailable", "Spell %s is unavailable.",
                 "法术 %s 不可用。");

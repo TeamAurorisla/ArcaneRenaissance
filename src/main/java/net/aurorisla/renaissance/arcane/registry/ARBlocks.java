@@ -2,9 +2,14 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicBlock;
+import net.aurorisla.renaissance.arcane.block.utility.archive.ArchiveBlock;
+import net.aurorisla.renaissance.arcane.block.utility.assembler.StaffAssemblerBlock;
+import net.aurorisla.renaissance.arcane.block.utility.codifier.CodifierCoreBlock;
+import net.aurorisla.renaissance.arcane.block.utility.codifier.CodifierFrameBlock;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerBlock;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerPedestalBlock;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.InductorBlock;
+import net.aurorisla.renaissance.arcane.block.utility.inscriber.InscriberBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnBlock;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnChamberBlock;
 import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarBlock;
@@ -31,6 +36,16 @@ public final class ARBlocks {
             () -> new ImbuerPedestalBlock(stoneProperties().noOcclusion()));
     public static final DeferredBlock<InductorBlock> INDUCTOR = BLOCKS.register("inductor",
             () -> new InductorBlock(stoneProperties().noOcclusion()));
+    public static final DeferredBlock<InscriberBlock> INSCRIBER = BLOCKS.register("inscriber",
+            () -> new InscriberBlock(stoneProperties().noOcclusion().lightLevel(state -> state.getValue(InscriberBlock.ACTIVE) ? 7 : 0)));
+    public static final DeferredBlock<ArchiveBlock> ARCHIVE = BLOCKS.register("archive",
+            () -> new ArchiveBlock(stoneProperties().noOcclusion()));
+    public static final DeferredBlock<StaffAssemblerBlock> STAFF_ASSEMBLER = BLOCKS.register("staff_assembler",
+            () -> new StaffAssemblerBlock(stoneProperties().noOcclusion()));
+    public static final DeferredBlock<CodifierFrameBlock> CODIFIER_FRAME = BLOCKS.register("codifier_frame",
+            () -> new CodifierFrameBlock(stoneProperties().noOcclusion()));
+    public static final DeferredBlock<CodifierCoreBlock> CODIFIER = BLOCKS.register("codifier",
+            () -> new CodifierCoreBlock(stoneProperties().noOcclusion().lightLevel(state -> state.getValue(CodifierCoreBlock.CRAFTING) ? 9 : 0)));
 
     private ARBlocks() {
     }

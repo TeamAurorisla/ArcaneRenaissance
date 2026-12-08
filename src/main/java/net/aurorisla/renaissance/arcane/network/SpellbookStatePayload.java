@@ -17,6 +17,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public record SpellbookStatePayload(SpellbookSnapshot snapshot) implements CustomPacketPayload {
@@ -25,14 +26,18 @@ public record SpellbookStatePayload(SpellbookSnapshot snapshot) implements Custo
 
     private static final StreamCodec<ByteBuf, SpellMastery> MASTERY =
             ByteBufCodecs.VAR_INT.map(SpellMastery::byId, SpellMastery::ordinal);
-    private static final StreamCodec<ByteBuf, SpellGroup> GROUP =
-            ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list(SpellGroup.SLOTS))
-                    .map(SpellGroup::new, SpellGroup::slots);
+    private static final StreamCodec<ByteBuf, List<SpellMastery>> MASTERY_LIST =
+            MASTERY.apply(ByteBufCodecs.list(SpellMastery.values().length));
+    private static final StreamCodec<ByteBuf, Map<ResourceLocation, List<SpellMastery>>> CONDITIONS =
+            ByteBufCodecs.<ByteBuf, ResourceLocation, List<SpellMastery>, Map<ResourceLocation, List<SpellMastery>>>map(
+                    HashMap::new, ResourceLocation.STREAM_CODEC, MASTERY_LIST);
+    private static final StreamCodec<ByteBuf, SpellGroup> GROUP = SpellGroup.STREAM_CODEC;
     private static final StreamCodec<ByteBuf, SpellbookSnapshot> SNAPSHOT = StreamCodec.composite(
             ByteBufCodecs.<ByteBuf, ResourceLocation, SpellMastery, Map<ResourceLocation, SpellMastery>>map(
                     HashMap::new, ResourceLocation.STREAM_CODEC, MASTERY), SpellbookSnapshot::unlocks,
             GROUP.apply(ByteBufCodecs.list(SpellbookData.MAX_GROUPS)), SpellbookSnapshot::groups,
             ByteBufCodecs.VAR_INT, SpellbookSnapshot::currentGroup,
+            CONDITIONS, SpellbookSnapshot::conditionsMet,
             SpellbookSnapshot::new);
 
     public static final StreamCodec<ByteBuf, SpellbookStatePayload> CODEC =

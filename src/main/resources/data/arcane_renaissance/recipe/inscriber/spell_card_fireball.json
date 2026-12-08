@@ -1,0 +1,22 @@
+{
+  "type": "arcane_renaissance:inscriber",
+  "pattern": "arcane_renaissance:fireball",
+  "engraved": {
+    "item": "arcane_renaissance:arcane_slate"
+  },
+  "consumables": [
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 4
+    }
+  ],
+  "time": 200,
+  "result": {
+    "id": "arcane_renaissance:spell_card",
+    "components": {
+      "arcane_renaissance:spell_id": "arcane_renaissance:fireball"
+    }
+  }
+}

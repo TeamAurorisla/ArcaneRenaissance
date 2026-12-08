@@ -1,0 +1,96 @@
+{
+  "values": {
+    "minecraft:oak_planks": {
+      "tier": 1,
+      "durability": 60,
+      "melee": 1,
+      "missile": 0,
+      "attack_speed": 55,
+      "activity": 40,
+      "parts": ["shaft"]
+    },
+    "minecraft:stick": {
+      "tier": 1,
+      "durability": 40,
+      "melee": 1,
+      "attack_speed": 70,
+      "activity": 55,
+      "parts": ["shaft", "binding"]
+    },
+    "minecraft:gold_ingot": {
+      "tier": 2,
+      "durability": 64,
+      "melee": 4,
+      "missile": 8,
+      "spell_power": 20,
+      "efficiency": 10,
+      "attack_speed": 60,
+      "activity": 35,
+      "affinities": {
+        "arcane_renaissance:divine": 20,
+        "arcane_renaissance:geo": 10
+      },
+      "parts": ["core", "shaft", "binding"]
+    },
+    "minecraft:amethyst_shard": {
+      "tier": 2,
+      "durability": 40,
+      "melee": 1,
+      "missile": 6,
+      "spell_power": 15,
+      "efficiency": 15,
+      "attack_speed": 50,
+      "activity": 65,
+      "affinities": {
+        "arcane_renaissance:storm": 15
+      },
+      "parts": ["core"]
+    },
+    "minecraft:blaze_rod": {
+      "tier": 2,
+      "durability": 80,
+      "melee": 3,
+      "missile": 6,
+      "spell_power": 15,
+      "efficiency": 5,
+      "attack_speed": 55,
+      "activity": 80,
+      "affinities": {
+        "arcane_renaissance:blaze": 25
+      },
+      "parts": ["heart", "shaft"]
+    },
+    "minecraft:feather": {
+      "tier": 1,
+      "durability": 20,
+      "melee": 0,
+      "missile": 3,
+      "spell_power": 5,
+      "efficiency": 5,
+      "attack_speed": 85,
+      "activity": 70,
+      "affinities": {
+        "arcane_renaissance:storm": 20
+      },
+      "parts": ["heart"]
+    },
+    "minecraft:leather": {
+      "tier": 1,
+      "durability": 70,
+      "melee": 0,
+      "missile": 0,
+      "attack_speed": 50,
+      "activity": 45,
+      "parts": ["binding"]
+    },
+    "minecraft:string": {
+      "tier": 1,
+      "durability": 30,
+      "melee": 0,
+      "missile": 0,
+      "attack_speed": 60,
+      "activity": 60,
+      "parts": ["binding"]
+    }
+  }
+}
