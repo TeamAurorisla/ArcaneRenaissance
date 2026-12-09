@@ -28,7 +28,7 @@ public final class FrostShardBehavior implements SpellBehavior {
     public void release(CastContext context) {
         double damage = BASE_DAMAGE * SpellDamage.casterMultiplier(context.caster(), context.definition())
                 * context.momentumMultiplier();
-        SpellProjectile projectile = SpellProjectile.create(context, Items.SNOWBALL, damage, damageKind());
+        SpellProjectile projectile = SpellProjectile.create(context, Items.SNOWBALL, damage, this.damageKind());
         Vec3 look = context.caster().getLookAngle();
         projectile.shoot(look.x, look.y, look.z, (float) VELOCITY, 0.5F);
         context.level().addFreshEntity(projectile);

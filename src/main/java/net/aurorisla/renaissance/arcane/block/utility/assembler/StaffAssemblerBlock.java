@@ -1,7 +1,6 @@
 package net.aurorisla.renaissance.arcane.block.utility.assembler;
 
 import com.mojang.serialization.MapCodec;
-import net.aurorisla.renaissance.arcane.registry.ARBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;

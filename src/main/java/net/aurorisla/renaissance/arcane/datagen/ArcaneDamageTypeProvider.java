@@ -7,6 +7,7 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -23,7 +24,7 @@ public final class ArcaneDamageTypeProvider extends DatapackBuiltinEntriesProvid
     }
 
     @Override
-    public String getName() {
+    public @NotNull String getName() {
         return "Arcane Damage Types";
     }
 }

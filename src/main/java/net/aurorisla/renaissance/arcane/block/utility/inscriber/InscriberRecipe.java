@@ -14,7 +14,10 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -46,7 +49,6 @@ public record InscriberRecipe(ResourceLocation pattern, Ingredient engraved, Lis
     /**
      * Per-slot consumption for the loose consumable match, or null when the slots cannot satisfy it.
      */
-    @Nullable
     public int[] consumption(List<ItemStack> stacks) {
         int[] remaining = new int[stacks.size()];
         int[] used = new int[stacks.size()];

@@ -2,14 +2,7 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
-import net.aurorisla.renaissance.arcane.item.DamagedStaffItem;
-import net.aurorisla.renaissance.arcane.item.DemonstrationScrollItem;
-import net.aurorisla.renaissance.arcane.item.InscriberMoldItem;
-import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
-import net.aurorisla.renaissance.arcane.item.RuneItem;
-import net.aurorisla.renaissance.arcane.item.SpellCardItem;
-import net.aurorisla.renaissance.arcane.item.SpellScrollItem;
-import net.aurorisla.renaissance.arcane.item.StaffItem;
+import net.aurorisla.renaissance.arcane.item.*;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;

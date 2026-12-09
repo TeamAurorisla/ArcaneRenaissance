@@ -71,7 +71,7 @@ public final class DamagedStaffItem extends Item {
         tooltip.add(Component.translatable(PREFIX + "hint").withStyle(ChatFormatting.GRAY));
         StaffItem.appendStats(stack, tooltip);
         tooltip.add(Component.translatable(PREFIX + "dismantle",
-                Component.translatable(ARItems.STAFF_REMNANT.get().getDescriptionId()))
+                        Component.translatable(ARItems.STAFF_REMNANT.get().getDescriptionId()))
                 .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

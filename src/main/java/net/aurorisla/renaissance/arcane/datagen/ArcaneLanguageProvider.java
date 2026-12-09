@@ -2,11 +2,7 @@ package net.aurorisla.renaissance.arcane.datagen;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
-import net.aurorisla.renaissance.arcane.registry.ARAttributes;
-import net.aurorisla.renaissance.arcane.registry.ARBlocks;
-import net.aurorisla.renaissance.arcane.registry.ARCreativeTabs;
-import net.aurorisla.renaissance.arcane.registry.ARItems;
-import net.aurorisla.renaissance.arcane.registry.ARResources;
+import net.aurorisla.renaissance.arcane.registry.*;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 

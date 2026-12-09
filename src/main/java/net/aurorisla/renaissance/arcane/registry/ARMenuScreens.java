@@ -1,12 +1,6 @@
 package net.aurorisla.renaissance.arcane.registry;
 
-import net.aurorisla.renaissance.arcane.client.AlembicScreen;
-import net.aurorisla.renaissance.arcane.client.ArchiveScreen;
-import net.aurorisla.renaissance.arcane.client.ConcentratorScreen;
-import net.aurorisla.renaissance.arcane.client.ImbuerScreen;
-import net.aurorisla.renaissance.arcane.client.InscriberScreen;
-import net.aurorisla.renaissance.arcane.client.KilnScreen;
-import net.aurorisla.renaissance.arcane.client.StaffAssemblerScreen;
+import net.aurorisla.renaissance.arcane.client.*;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 public final class ARMenuScreens {

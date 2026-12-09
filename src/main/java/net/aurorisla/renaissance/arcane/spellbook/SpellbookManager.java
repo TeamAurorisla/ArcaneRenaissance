@@ -6,25 +6,14 @@ import net.aurorisla.renaissance.arcane.ARConfig;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 import net.aurorisla.renaissance.arcane.network.SpellbookStatePayload;
 import net.aurorisla.renaissance.arcane.registry.ARAttachments;
-import net.aurorisla.renaissance.arcane.spell.ConditionMode;
-import net.aurorisla.renaissance.arcane.spell.MasteryStage;
-import net.aurorisla.renaissance.arcane.spell.SpellDefinition;
-import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
-import net.aurorisla.renaissance.arcane.spell.SpellMastery;
-import net.aurorisla.renaissance.arcane.spell.StageCondition;
+import net.aurorisla.renaissance.arcane.spell.*;
 import net.aurorisla.renaissance.arcane.spellstats.SpellStatsManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Server-side entry point for spellbook state.
@@ -182,7 +171,7 @@ public final class SpellbookManager {
 
         List<CountedIngredient> materials = stage.materials();
         boolean alreadyMet = data.conditionMet(spell, next);
-        boolean satisfied = false;
+        boolean satisfied;
         if (stage.condition().isPresent()) {
             StageCondition condition = stage.condition().get();
             satisfied = alreadyMet || condition.predicate().test(player, FormulaContext.of(player));

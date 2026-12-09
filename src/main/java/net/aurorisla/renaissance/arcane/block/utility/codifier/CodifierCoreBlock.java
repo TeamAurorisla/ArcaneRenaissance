@@ -60,7 +60,7 @@ public final class CodifierCoreBlock extends BaseEntityBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state,
-                                                                 @NotNull BlockEntityType<T> type) {
+                                                                  @NotNull BlockEntityType<T> type) {
         return level instanceof ServerLevel server ? createTickerHelper(type, ARBlockEntities.CODIFIER.get(),
                 (ignored, pos, current, codifier) -> codifier.serverTick(server)) : null;
     }
@@ -98,13 +98,13 @@ public final class CodifierCoreBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         level.setBlock(pos, state.setValue(OPEN, !state.getValue(OPEN)).setValue(CRAFTING, false),
-                Block.UPDATE_CLIENTS);
+                UPDATE_CLIENTS);
         return InteractionResult.SUCCESS;
     }
 
     @Override
-    public BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,
-                                        @NotNull Player player) {
+    public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state,
+                                                 @NotNull Player player) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof CodifierBlockEntity core) {
             core.eject((ServerLevel) level);
         }

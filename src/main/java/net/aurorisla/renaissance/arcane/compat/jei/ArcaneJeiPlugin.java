@@ -22,8 +22,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
 
@@ -68,7 +70,7 @@ public final class ArcaneJeiPlugin implements IModPlugin {
     }
 
     private ArcaneMachineCategory category(RecipeType<ArcaneRecipeView> type, String path,
-                                           net.minecraft.world.level.ItemLike icon, IGuiHelper helper) {
+                                           ItemLike icon, IGuiHelper helper) {
         return new ArcaneMachineCategory(type, Component.translatable("jei.arcane_renaissance." + path), icon, helper);
     }
 
@@ -115,7 +117,7 @@ public final class ArcaneJeiPlugin implements IModPlugin {
         inputs.add(new CountedIngredient(recipe.core(), 1));
         inputs.addAll(recipe.reagents());
         inputs.add(new CountedIngredient(
-                net.minecraft.world.item.crafting.Ingredient.of(ARItems.INK_CRYSTAL_PAGE.get()), recipe.pages()));
+                Ingredient.of(ARItems.INK_CRYSTAL_PAGE.get()), recipe.pages()));
         return new ArcaneRecipeView(holder.id(), inputs, List.of(recipe.result()), recipe.time());
     }
 

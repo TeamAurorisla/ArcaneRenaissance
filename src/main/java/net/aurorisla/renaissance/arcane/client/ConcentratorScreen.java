@@ -86,7 +86,7 @@ public final class ConcentratorScreen extends AbstractContainerScreen<Concentrat
                     0x404040, false);
         }
         graphics.drawString(this.font, Component.translatable("container.arcane_renaissance.concentrator.fuel",
-                        this.menu.lavaMb(), this.menu.fuelCapacity()), 104, 62, 0x404040, false);
+                this.menu.lavaMb(), this.menu.fuelCapacity()), 104, 62, 0x404040, false);
         graphics.drawString(this.font, Component.translatable("container.arcane_renaissance.concentrator.output"),
                 143, 17, 0x404040, false);
     }

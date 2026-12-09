@@ -1,19 +1,17 @@
 package net.aurorisla.renaissance.arcane.registry;
 
-import net.aurorisla.renaissance.arcane.datagen.ArcaneDamageTypeProvider;
-import net.aurorisla.renaissance.arcane.datagen.ArcaneDamageTypeTagsProvider;
-import net.aurorisla.renaissance.arcane.datagen.ArcaneLanguageProvider;
-import net.aurorisla.renaissance.arcane.datagen.ArcaneResourceProvider;
-import net.aurorisla.renaissance.arcane.datagen.ArcaneSpellProvider;
-import net.aurorisla.renaissance.arcane.datagen.WorkshopData;
+import net.aurorisla.renaissance.arcane.datagen.*;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class ARDataProviders {
-    private ARDataProviders() {}
+    private ARDataProviders() {
+    }
 
     public static void register(GatherDataEvent event) {
-        var generator = event.getGenerator();
-        var output = generator.getPackOutput();
+        DataGenerator generator = event.getGenerator();
+        PackOutput output = generator.getPackOutput();
         for (ArcaneLanguageProvider.Locale locale : ArcaneLanguageProvider.Locale.values()) {
             generator.addProvider(event.includeClient(), new ArcaneLanguageProvider(output, locale));
         }

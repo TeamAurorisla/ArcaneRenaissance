@@ -9,7 +9,9 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.DamageTypeTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageType;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -23,15 +25,15 @@ public final class ArcaneDamageTypeTagsProvider extends DamageTypeTagsProvider {
     }
 
     @Override
-    protected void addTags(HolderLookup.Provider provider) {
-        var bypassesArmor = this.tag(DamageTypeTags.BYPASSES_ARMOR);
+    protected void addTags(HolderLookup.@NotNull Provider provider) {
+        TagAppender<DamageType> bypassesArmor = this.tag(DamageTypeTags.BYPASSES_ARMOR);
         for (ResourceLocation school : ARSpellSchools.BUILT_IN) {
             bypassesArmor.add(SpellDamageTypes.key(school, SpellDamageKind.MAGICAL));
         }
     }
 
     @Override
-    public String getName() {
+    public @NotNull String getName() {
         return "Arcane Damage Type Tags";
     }
 }

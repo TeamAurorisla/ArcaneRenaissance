@@ -29,7 +29,7 @@ public record SpellbookStatePayload(SpellbookSnapshot snapshot) implements Custo
     private static final StreamCodec<ByteBuf, List<SpellMastery>> MASTERY_LIST =
             MASTERY.apply(ByteBufCodecs.list(SpellMastery.values().length));
     private static final StreamCodec<ByteBuf, Map<ResourceLocation, List<SpellMastery>>> CONDITIONS =
-            ByteBufCodecs.<ByteBuf, ResourceLocation, List<SpellMastery>, Map<ResourceLocation, List<SpellMastery>>>map(
+            ByteBufCodecs.map(
                     HashMap::new, ResourceLocation.STREAM_CODEC, MASTERY_LIST);
     private static final StreamCodec<ByteBuf, SpellGroup> GROUP = SpellGroup.STREAM_CODEC;
     private static final StreamCodec<ByteBuf, SpellbookSnapshot> SNAPSHOT = StreamCodec.composite(

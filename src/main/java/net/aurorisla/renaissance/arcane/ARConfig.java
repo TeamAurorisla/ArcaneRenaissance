@@ -1,5 +1,6 @@
 package net.aurorisla.renaissance.arcane;
 
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
@@ -30,6 +31,6 @@ public final class ARConfig {
         if (!(value instanceof String text) || text.isBlank() || text.indexOf(':') <= 0) {
             return false;
         }
-        return net.minecraft.resources.ResourceLocation.tryParse(text) != null;
+        return ResourceLocation.tryParse(text) != null;
     }
 }

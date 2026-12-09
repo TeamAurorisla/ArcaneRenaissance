@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.block.utility.codifier;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -10,7 +11,7 @@ import java.util.List;
  */
 public record CodifierInput(ItemStack core, ItemStack page, List<ItemStack> reagents) implements RecipeInput {
     @Override
-    public ItemStack getItem(int index) {
+    public @NotNull ItemStack getItem(int index) {
         if (index == 0) {
             return this.core;
         }

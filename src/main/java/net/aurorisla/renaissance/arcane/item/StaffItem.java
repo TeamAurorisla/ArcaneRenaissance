@@ -4,24 +4,21 @@ import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.registry.ARAttributes;
 import net.aurorisla.renaissance.arcane.registry.ARDataComponents;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
+import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.aurorisla.renaissance.arcane.spell.cast.CastResult;
 import net.aurorisla.renaissance.arcane.spell.cast.SpellCasting;
-import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
-import net.aurorisla.renaissance.arcane.staff.RuneDefinition;
-import net.aurorisla.renaissance.arcane.staff.RuneDefinitions;
-import net.aurorisla.renaissance.arcane.staff.StaffAttributes;
-import net.aurorisla.renaissance.arcane.staff.StaffMaterials;
-import net.aurorisla.renaissance.arcane.staff.StaffPart;
+import net.aurorisla.renaissance.arcane.staff.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -31,6 +28,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
@@ -151,7 +149,7 @@ public final class StaffItem extends Item {
     }
 
     @Override
-    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull net.minecraft.world.level.Level level,
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level,
                                                            Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(player instanceof ServerPlayer serverPlayer)) {
@@ -170,14 +168,14 @@ public final class StaffItem extends Item {
      * Melee hits cost two durability. The damage itself comes from the attack damage modifier.
      */
     @Override
-    public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull net.minecraft.world.entity.LivingEntity target,
-                             @NotNull net.minecraft.world.entity.LivingEntity attacker) {
+    public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target,
+                             @NotNull LivingEntity attacker) {
         return true;
     }
 
     @Override
-    public void postHurtEnemy(@NotNull ItemStack stack, @NotNull net.minecraft.world.entity.LivingEntity target,
-                              @NotNull net.minecraft.world.entity.LivingEntity attacker) {
+    public void postHurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target,
+                              @NotNull LivingEntity attacker) {
         if (attacker instanceof ServerPlayer player) {
             damageStaff(player, stack, InteractionHand.MAIN_HAND, MELEE_COST);
         }
@@ -197,7 +195,7 @@ public final class StaffItem extends Item {
             return;
         }
         player.setItemInHand(hand, brokenStaff(stack));
-        player.awardStat(net.minecraft.stats.Stats.ITEM_BROKEN.get(stack.getItem()));
+        player.awardStat(Stats.ITEM_BROKEN.get(stack.getItem()));
     }
 
     /**

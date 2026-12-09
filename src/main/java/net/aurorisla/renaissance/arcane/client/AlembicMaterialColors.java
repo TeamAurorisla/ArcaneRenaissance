@@ -198,7 +198,9 @@ final class AlembicMaterialColors {
     private record Material(ItemStack stack) {
         @Override
         public boolean equals(Object other) {
-            return other instanceof Material(ItemStack stack1) && ItemStack.isSameItemSameComponents(this.stack, stack1);
+            return other instanceof Material(
+                    ItemStack stack1
+            ) && ItemStack.isSameItemSameComponents(this.stack, stack1);
         }
 
         @Override

@@ -22,6 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Map;
@@ -45,7 +46,7 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
     }
 
     @Override
-    public String getName() {
+    public @NotNull String getName() {
         return "Arcane Spell Definitions";
     }
 

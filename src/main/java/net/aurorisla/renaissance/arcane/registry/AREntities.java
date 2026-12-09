@@ -16,7 +16,7 @@ public final class AREntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<SpellProjectile>> SPELL_PROJECTILE =
             ENTITY_TYPES.register("spell_projectile", () -> EntityType.Builder
-                    .<SpellProjectile>of(SpellProjectile::new, MobCategory.MISC)
+                    .of(SpellProjectile::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
@@ -24,7 +24,7 @@ public final class AREntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<StaffMissile>> STAFF_MISSILE =
             ENTITY_TYPES.register("staff_missile", () -> EntityType.Builder
-                    .<StaffMissile>of(StaffMissile::new, MobCategory.MISC)
+                    .of(StaffMissile::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F)
                     .clientTrackingRange(4)
                     .updateInterval(10)

@@ -57,7 +57,7 @@ public final class ConcentratorBlock extends BaseEntityBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state,
-                                                                 @NotNull BlockEntityType<T> type) {
+                                                                  @NotNull BlockEntityType<T> type) {
         return level instanceof ServerLevel server ? createTickerHelper(type, ARBlockEntities.CONCENTRATOR.get(),
                 (ignored, pos, current, concentrator) -> concentrator.serverTick(server)) : null;
     }

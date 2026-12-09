@@ -10,7 +10,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -134,13 +137,13 @@ public final class InscriberBlockEntity extends BlockEntity implements MenuProvi
         if (matching.isEmpty()) {
             return null;
         }
-        ResourceLocation id = matching.get(0).id();
+        ResourceLocation id = matching.getFirst().id();
         if (!id.equals(this.workingRecipe)) {
             this.workingRecipe = id;
             this.progress = 0;
         }
-        this.requiredTime = matching.get(0).value().time();
-        return matching.get(0).value();
+        this.requiredTime = matching.getFirst().value().time();
+        return matching.getFirst().value();
     }
 
     private void craft(InscriberRecipe recipe) {

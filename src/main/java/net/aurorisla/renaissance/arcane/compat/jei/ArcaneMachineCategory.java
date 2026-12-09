@@ -71,7 +71,7 @@ public final class ArcaneMachineCategory implements IRecipeCategory<ArcaneRecipe
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, ArcaneRecipeView recipe, @NotNull IFocusGroup focuses) {
+    public void setRecipe(@NotNull IRecipeLayoutBuilder builder, ArcaneRecipeView recipe, @NotNull IFocusGroup focuses) {
         int index = 0;
         for (CountedIngredient input : recipe.inputs()) {
             if (index >= COLUMNS * ROWS) {
@@ -107,7 +107,7 @@ public final class ArcaneMachineCategory implements IRecipeCategory<ArcaneRecipe
     }
 
     @Override
-    public void draw(ArcaneRecipeView recipe, IRecipeSlotsView slotsView, @NotNull GuiGraphics graphics,
+    public void draw(ArcaneRecipeView recipe, @NotNull IRecipeSlotsView slotsView, @NotNull GuiGraphics graphics,
                      double mouseX, double mouseY) {
         this.arrow.draw(graphics, ARROW_X, ARROW_Y);
         if (recipe.ticks() > 0) {

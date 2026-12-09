@@ -23,8 +23,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.UUID;
@@ -86,7 +87,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    protected void onHitEntity(EntityHitResult result) {
+    protected void onHitEntity(@NotNull EntityHitResult result) {
         super.onHitEntity(result);
         Entity target = result.getEntity();
         Entity owner = this.getOwner();
@@ -107,7 +108,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    protected void onHitBlock(net.minecraft.world.phys.BlockHitResult result) {
+    protected void onHitBlock(@NotNull BlockHitResult result) {
         super.onHitBlock(result);
         this.discard();
     }
@@ -150,7 +151,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_SPELL, "");
         builder.define(DATA_DAMAGE, 0.0F);
@@ -159,7 +160,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Spell", this.entityData.get(DATA_SPELL));
         compound.putFloat("SpellDamage", this.spellDamage());
@@ -171,7 +172,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.setSpell(ResourceLocation.tryParse(compound.getString("Spell")));
         this.setSpellDamage(compound.getFloat("SpellDamage"));
@@ -181,7 +182,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    protected Item getDefaultItem() {
+    protected @NotNull Item getDefaultItem() {
         return Items.FIRE_CHARGE;
     }
 

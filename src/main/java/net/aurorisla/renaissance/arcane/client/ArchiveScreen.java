@@ -3,12 +3,7 @@ package net.aurorisla.renaissance.arcane.client;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 import net.aurorisla.renaissance.arcane.block.utility.archive.ArchiveMenu;
 import net.aurorisla.renaissance.arcane.network.MasteryUpgradePayload;
-import net.aurorisla.renaissance.arcane.spell.ConditionMode;
-import net.aurorisla.renaissance.arcane.spell.MasteryStage;
-import net.aurorisla.renaissance.arcane.spell.SpellDefinition;
-import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
-import net.aurorisla.renaissance.arcane.spell.SpellMastery;
-import net.aurorisla.renaissance.arcane.spell.StageCondition;
+import net.aurorisla.renaissance.arcane.spell.*;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookSnapshot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -47,13 +42,13 @@ public final class ArchiveScreen extends AbstractContainerScreen<ArchiveMenu> {
     protected void init() {
         super.init();
         this.addRenderableWidget(Button.builder(Component.translatable("screen.arcane_renaissance.archive.group"),
-                button -> Minecraft.getInstance().setScreen(new SpellbookScreen()))
+                        button -> Minecraft.getInstance().setScreen(new SpellbookScreen()))
                 .bounds(this.leftPos + 8, this.topPos + this.imageHeight - 24, 56, 18).build());
         this.addRenderableWidget(Button.builder(Component.translatable("screen.arcane_renaissance.archive.upgrade"),
-                button -> this.upgrade())
+                        button -> this.upgrade())
                 .bounds(this.leftPos + 68, this.topPos + this.imageHeight - 24, 56, 18).build());
         this.addRenderableWidget(Button.builder(Component.translatable("screen.arcane_renaissance.archive.close"),
-                button -> this.onClose())
+                        button -> this.onClose())
                 .bounds(this.leftPos + this.imageWidth - 56, this.topPos + this.imageHeight - 24, 48, 18).build());
     }
 
@@ -72,7 +67,7 @@ public final class ArchiveScreen extends AbstractContainerScreen<ArchiveMenu> {
         SpellbookSnapshot snapshot = ClientSpellbookState.current();
         List<ResourceLocation> spells = this.sortedSpells(snapshot);
         if (this.selected == null && !spells.isEmpty()) {
-            this.selected = spells.get(0);
+            this.selected = spells.getFirst();
         }
         this.renderList(graphics, spells, mouseX - this.leftPos, mouseY - this.topPos);
         this.renderDetails(graphics, snapshot);
@@ -159,8 +154,8 @@ public final class ArchiveScreen extends AbstractContainerScreen<ArchiveMenu> {
             ItemStack[] items = required.ingredient().getItems();
             Component name = items.length == 0 ? Component.literal("?") : items[0].getHoverName();
             graphics.drawString(this.font, Component.literal("")
-                    .append(name)
-                    .append(" " + have + "/" + required.count()), x, line,
+                            .append(name)
+                            .append(" " + have + "/" + required.count()), x, line,
                     have >= required.count() ? 0xA8D48A : 0xD48A8A, false);
             line += 12;
         }
@@ -170,8 +165,8 @@ public final class ArchiveScreen extends AbstractContainerScreen<ArchiveMenu> {
                     : "screen.arcane_renaissance.archive.condition_optional";
             graphics.drawString(this.font, Component.translatable(key), x, line + 4, 0xD4B98A, false);
             graphics.drawString(this.font, Component.translatable(conditionMet
-                    ? "screen.arcane_renaissance.archive.condition_met"
-                    : "screen.arcane_renaissance.archive.condition_unmet"), x, line + 16,
+                            ? "screen.arcane_renaissance.archive.condition_met"
+                            : "screen.arcane_renaissance.archive.condition_unmet"), x, line + 16,
                     conditionMet ? 0xA8D48A : 0xD48A8A, false);
         }
     }

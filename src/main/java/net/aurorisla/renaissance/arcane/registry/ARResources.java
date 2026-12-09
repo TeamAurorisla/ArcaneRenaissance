@@ -1,9 +1,8 @@
 package net.aurorisla.renaissance.arcane.registry;
 
-import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import com.iafenvoy.saturn.data.resource.Resource;
 import com.iafenvoy.saturn.registry.SaturnResourceKeys;
-import net.minecraft.core.Registry;
+import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 
@@ -30,7 +29,9 @@ public final class ARResources {
         return ResourceKey.create(SaturnResourceKeys.RESOURCE, id);
     }
 
-    /** Saturn resolves a resource name from the registry id plus the entry id. */
+    /**
+     * Saturn resolves a resource name from the registry id plus the entry id.
+     */
     public static String nameKey(ResourceLocation resource) {
         return SaturnResourceKeys.RESOURCE.location().toLanguageKey() + "." + resource.toLanguageKey();
     }

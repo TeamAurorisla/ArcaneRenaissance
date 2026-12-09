@@ -45,7 +45,7 @@ public final class FireballBehavior implements SpellBehavior {
         double damage = baseDamage(context.stage())
                 * SpellDamage.casterMultiplier(context.caster(), context.definition())
                 * context.momentumMultiplier();
-        SpellProjectile projectile = SpellProjectile.create(context, Items.FIRE_CHARGE, damage, damageKind());
+        SpellProjectile projectile = SpellProjectile.create(context, Items.FIRE_CHARGE, damage, this.damageKind());
         target.ifPresent(projectile::setHomingTarget);
         Vec3 direction = target.map(entity -> entity.getEyePosition().subtract(context.caster().getEyePosition()))
                 .orElseGet(() -> context.caster().getLookAngle());

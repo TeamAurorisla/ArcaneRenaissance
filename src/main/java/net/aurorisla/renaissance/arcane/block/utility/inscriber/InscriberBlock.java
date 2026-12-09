@@ -54,7 +54,7 @@ public final class InscriberBlock extends BaseEntityBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state,
-                                                                 @NotNull BlockEntityType<T> type) {
+                                                                  @NotNull BlockEntityType<T> type) {
         return level instanceof ServerLevel server ? createTickerHelper(type, ARBlockEntities.INSCRIBER.get(),
                 (ignored, pos, current, inscriber) -> inscriber.serverTick(server)) : null;
     }

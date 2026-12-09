@@ -14,6 +14,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,7 @@ public final class CastHud implements LayeredDraw.Layer {
     private static final int HIGHLIGHT = 0x40FFD47A;
 
     @Override
-    public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
+    public void render(@NotNull GuiGraphics graphics, @NotNull DeltaTracker deltaTracker) {
         Minecraft game = Minecraft.getInstance();
         if (game.player == null || game.level == null || game.options.hideGui || game.screen != null
                 || !(game.player.getMainHandItem().getItem() instanceof StaffItem)) {

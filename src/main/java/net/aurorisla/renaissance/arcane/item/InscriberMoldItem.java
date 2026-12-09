@@ -72,7 +72,7 @@ public final class InscriberMoldItem extends Item {
             tooltip.add(Component.translatable(PREFIX + "pattern", name).withStyle(ChatFormatting.GRAY));
         }
         tooltip.add(Component.translatable(PREFIX + "material",
-                Component.translatable(PREFIX + "material." + materialOf(stack).getSerializedName()))
+                        Component.translatable(PREFIX + "material." + materialOf(stack).getSerializedName()))
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable(PREFIX + "uses", usesLeft(stack)).withStyle(ChatFormatting.DARK_GRAY));
     }

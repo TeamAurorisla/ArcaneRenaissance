@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Comparator;
 import java.util.List;
@@ -24,7 +25,7 @@ public final class SpellbookScreen extends Screen {
     private static final int ROW = 12;
     private static final int VISIBLE_ROWS = 10;
 
-    private SpellGroup editing = SpellGroup.empty();
+    private SpellGroup editing;
     private int groupIndex;
     private int scroll;
 
@@ -40,25 +41,25 @@ public final class SpellbookScreen extends Screen {
         int left = (this.width - WIDTH) / 2;
         int bottom = (this.height - HEIGHT) / 2 + HEIGHT - 24;
         this.addRenderableWidget(Button.builder(Component.translatable("screen.arcane_renaissance.spellbook.save"),
-                button -> this.send(SpellbookEditPayload.Action.SAVE, this.editing))
+                        button -> this.send(SpellbookEditPayload.Action.SAVE, this.editing))
                 .bounds(left + 8, bottom, 56, 18).build());
         this.addRenderableWidget(Button.builder(Component.translatable("screen.arcane_renaissance.spellbook.select"),
-                button -> this.send(SpellbookEditPayload.Action.SELECT, SpellGroup.empty()))
+                        button -> this.send(SpellbookEditPayload.Action.SELECT, SpellGroup.empty()))
                 .bounds(left + 68, bottom, 56, 18).build());
         this.addRenderableWidget(Button.builder(Component.translatable("screen.arcane_renaissance.spellbook.create"),
-                button -> this.createGroup())
+                        button -> this.createGroup())
                 .bounds(left + 128, bottom, 44, 18).build());
         this.addRenderableWidget(Button.builder(Component.literal("<"), button -> this.stepGroup(-1))
                 .bounds(left + 176, bottom, 20, 18).build());
         this.addRenderableWidget(Button.builder(Component.literal(">"), button -> this.stepGroup(1))
                 .bounds(left + 198, bottom, 20, 18).build());
         this.addRenderableWidget(Button.builder(Component.translatable("screen.arcane_renaissance.spellbook.close"),
-                button -> this.onClose())
+                        button -> this.onClose())
                 .bounds(left + WIDTH - 56, bottom, 48, 18).build());
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics, mouseX, mouseY, partialTick);
         int left = (this.width - WIDTH) / 2;
         int top = (this.height - HEIGHT) / 2;

@@ -1,28 +1,12 @@
 package net.aurorisla.renaissance.arcane.event;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
-import net.aurorisla.renaissance.arcane.client.CastInput;
-import net.aurorisla.renaissance.arcane.client.ClientCastState;
-import net.aurorisla.renaissance.arcane.client.ClientManaState;
-import net.aurorisla.renaissance.arcane.client.ClientSpellbookState;
-import net.aurorisla.renaissance.arcane.client.MortarGrindInput;
-import net.aurorisla.renaissance.arcane.client.SpellbookKeys;
-import net.aurorisla.renaissance.arcane.registry.ARBlockEntityRenderers;
-import net.aurorisla.renaissance.arcane.registry.AREntityRenderers;
-import net.aurorisla.renaissance.arcane.registry.ARGuiLayers;
-import net.aurorisla.renaissance.arcane.registry.ARMenuScreens;
-import net.aurorisla.renaissance.arcane.registry.ARTooltipComponents;
+import net.aurorisla.renaissance.arcane.client.*;
+import net.aurorisla.renaissance.arcane.registry.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.*;
 
 @EventBusSubscriber(modid = ArcaneRenaissance.MOD_ID, value = Dist.CLIENT)
 public final class ArcaneClientEvents {

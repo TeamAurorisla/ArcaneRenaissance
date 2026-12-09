@@ -16,7 +16,8 @@ public final class ManaResourceBridge {
     private static final String SOURCE = "arcane_renaissance:mana";
     private static final double OVERLOAD_MAX_SECONDS = ManaOverload.DURATION_TICKS / 20.0;
 
-    private ManaResourceBridge() {}
+    private ManaResourceBridge() {
+    }
 
     public static void mirror(ServerPlayer player, ManaSnapshot snapshot) {
         ResourceHolderAttachment resources = player.getData(SaturnAttachments.RESOURCE_HOLDER.get());

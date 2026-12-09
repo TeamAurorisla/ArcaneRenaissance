@@ -1,5 +1,8 @@
 package net.aurorisla.renaissance.arcane.block.utility.codifier;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeSerializers;
 import net.aurorisla.renaissance.arcane.registry.ARRecipeTypes;
@@ -9,14 +12,13 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import java.util.List;
 
@@ -45,7 +47,6 @@ public record CodifierRecipe(Ingredient core, List<CountedIngredient> reagents, 
     /**
      * Per-slot reagent consumption, or null when the pool cannot satisfy the recipe.
      */
-    @Nullable
     public int[] consumption(List<ItemStack> stacks) {
         int[] remaining = new int[stacks.size()];
         int[] used = new int[stacks.size()];

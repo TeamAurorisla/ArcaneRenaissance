@@ -1,14 +1,7 @@
 package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.client.ClientManaState;
-import net.aurorisla.renaissance.arcane.network.AlembicViewPayload;
-import net.aurorisla.renaissance.arcane.network.CastSelectPayload;
-import net.aurorisla.renaissance.arcane.network.CastStatePayload;
-import net.aurorisla.renaissance.arcane.network.ManaStatePayload;
-import net.aurorisla.renaissance.arcane.network.MasteryUpgradePayload;
-import net.aurorisla.renaissance.arcane.network.SpellbookEditPayload;
-import net.aurorisla.renaissance.arcane.network.SpellbookStatePayload;
-import net.aurorisla.renaissance.arcane.network.StaffMissilePayload;
+import net.aurorisla.renaissance.arcane.network.*;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 

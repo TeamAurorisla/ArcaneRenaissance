@@ -1,18 +1,18 @@
 package net.aurorisla.renaissance.arcane.registry;
 
+import com.mojang.serialization.Codec;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.inscriber.InscriberMoldMaterial;
 import net.aurorisla.renaissance.arcane.staff.StaffAttributes;
-import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-
-import java.util.List;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.List;
 
 public final class ARDataComponents {
     private static final DeferredRegister.DataComponents DATA_COMPONENTS =
