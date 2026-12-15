@@ -46,10 +46,6 @@ public final class SpellDefinitions {
         return "spell_school." + id.getNamespace() + "." + id.getPath();
     }
 
-    public static String masteryKey(SpellMastery stage) {
-        return "spell_mastery." + stage.getSerializedName();
-    }
-
     /**
      * Logs every cross-registry problem once per loaded spell registry.
      */

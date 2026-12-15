@@ -19,7 +19,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Optional;
@@ -52,7 +51,7 @@ public final class ArcaneResourceProvider extends DatapackBuiltinEntriesProvider
     }
 
     @Override
-    public @NotNull String getName() {
+    public String getName() {
         return "Arcane Saturn Resources";
     }
 

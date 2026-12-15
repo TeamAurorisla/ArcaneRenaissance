@@ -2,26 +2,15 @@ package net.aurorisla.renaissance.arcane.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.aurorisla.renaissance.arcane.mana.*;
-import net.aurorisla.renaissance.arcane.momentum.MomentumData;
-import net.aurorisla.renaissance.arcane.momentum.MomentumManager;
-import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
-import net.aurorisla.renaissance.arcane.spellstats.SpellStatsManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-
-import java.util.Comparator;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
 
 public final class ArcaneCommands {
     private static final int OP_PERMISSION = 2;
@@ -34,16 +23,7 @@ public final class ArcaneCommands {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> root() {
-        LiteralArgumentBuilder<CommandSourceStack> momentumSet = Commands.literal("set")
-                .requires(source -> source.hasPermission(OP_PERMISSION))
-                .then(Commands.argument("value", IntegerArgumentType.integer(0, MomentumData.MAX))
-                        .executes(ctx -> setMomentum(ctx.getSource(), ctx.getSource().getPlayerOrException(),
-                                IntegerArgumentType.getInteger(ctx, "value"))));
-        LiteralArgumentBuilder<CommandSourceStack> momentum = Commands.literal("momentum")
-                .executes(ctx -> momentum(ctx.getSource(), ctx.getSource().getPlayerOrException()))
-                .then(momentumSet);
-
-        LiteralArgumentBuilder<CommandSourceStack> mana = Commands.literal("mana")
+        return Commands.literal("arcane").then(Commands.literal("mana")
                 .executes(ctx -> query(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                 .then(Commands.literal("get")
                         .executes(ctx -> query(ctx.getSource(), ctx.getSource().getPlayerOrException()))
@@ -58,13 +38,7 @@ public final class ArcaneCommands {
                         .requires(source -> source.hasPermission(OP_PERMISSION))
                         .executes(ctx -> overload(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player())
-                                .executes(ctx -> overload(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
-                .then(momentum);
-        LiteralArgumentBuilder<CommandSourceStack> stats = Commands.literal("stats")
-                .executes(ctx -> stats(ctx.getSource(), ctx.getSource().getPlayerOrException()))
-                .then(Commands.argument("player", EntityArgument.player())
-                        .executes(ctx -> stats(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"))));
-        return Commands.literal("arcane").then(mana).then(stats);
+                                .executes(ctx -> overload(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"))))));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> poolCommand(String name, PoolCommand command) {
@@ -136,43 +110,6 @@ public final class ArcaneCommands {
     private static int overload(CommandSourceStack source, ServerPlayer target) throws CommandSyntaxException {
         double cost = ManaManager.snapshot(target).total() + 1.0;
         return consume(source, target, ManaPool.STABLE, cost);
-    }
-
-    private static int momentum(CommandSourceStack source, ServerPlayer target) {
-        source.sendSuccess(() -> Component.translatable("commands.arcane_renaissance.momentum.get",
-                target.getDisplayName(), MomentumManager.value(target), MomentumData.MAX), false);
-        return Command.SINGLE_SUCCESS;
-    }
-
-    private static int setMomentum(CommandSourceStack source, ServerPlayer target, int value) {
-        MomentumManager.set(target, value);
-        source.sendSuccess(() -> Component.translatable("commands.arcane_renaissance.momentum.set",
-                target.getDisplayName(), MomentumManager.value(target), MomentumData.MAX), true);
-        return Command.SINGLE_SUCCESS;
-    }
-
-    /**
-     * Prints the per-spell cast and mastery counters of one player.
-     */
-    private static int stats(CommandSourceStack source, ServerPlayer target) {
-        Map<ResourceLocation, Integer> casts = SpellStatsManager.casts(target);
-        Map<ResourceLocation, Integer> mastery = SpellStatsManager.mastery(target);
-        if (casts.isEmpty() && mastery.isEmpty()) {
-            source.sendSuccess(() -> Component.translatable("commands.arcane_renaissance.stats.empty",
-                    target.getDisplayName()), false);
-            return Command.SINGLE_SUCCESS;
-        }
-        source.sendSuccess(() -> Component.translatable("commands.arcane_renaissance.stats.header",
-                target.getDisplayName()), false);
-        Set<ResourceLocation> spells = new TreeSet<>(Comparator.comparing(ResourceLocation::toString));
-        spells.addAll(casts.keySet());
-        spells.addAll(mastery.keySet());
-        for (ResourceLocation spell : spells) {
-            source.sendSuccess(() -> Component.translatable("commands.arcane_renaissance.stats.line",
-                    Component.translatable(SpellDefinitions.nameKey(spell)),
-                    casts.getOrDefault(spell, 0), mastery.getOrDefault(spell, 0)), false);
-        }
-        return Command.SINGLE_SUCCESS;
     }
 
     private static void requireAlive(ServerPlayer target) throws CommandSyntaxException {

@@ -9,7 +9,6 @@ public record ManaGainContext(Source source, @Nullable LivingEntity target, @Nul
     public enum Source {
         NATURAL_REGEN,
         MELEE_HIT,
-        DAMAGE_TAKEN,
         EXTERNAL
     }
 }

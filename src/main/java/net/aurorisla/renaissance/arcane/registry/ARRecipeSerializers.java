@@ -2,10 +2,7 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.alembic.AlembicRecipe;
-import net.aurorisla.renaissance.arcane.block.utility.codifier.CodifierRecipe;
-import net.aurorisla.renaissance.arcane.block.utility.concentrator.ConcentratorRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.imbuer.ImbuerRecipe;
-import net.aurorisla.renaissance.arcane.block.utility.inscriber.InscriberRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnRecipe;
 import net.aurorisla.renaissance.arcane.block.utility.mortar.MortarRecipe;
 import net.minecraft.core.registries.Registries;
@@ -26,12 +23,6 @@ public final class ARRecipeSerializers {
             RECIPE_SERIALIZERS.register("alembic", AlembicRecipe.Serializer::new);
     public static final DeferredHolder<RecipeSerializer<?>, ImbuerRecipe.Serializer> IMBUER =
             RECIPE_SERIALIZERS.register("imbuer", ImbuerRecipe.Serializer::new);
-    public static final DeferredHolder<RecipeSerializer<?>, InscriberRecipe.Serializer> INSCRIBER =
-            RECIPE_SERIALIZERS.register("inscriber", InscriberRecipe.Serializer::new);
-    public static final DeferredHolder<RecipeSerializer<?>, CodifierRecipe.Serializer> CODIFIER =
-            RECIPE_SERIALIZERS.register("codifier", CodifierRecipe.Serializer::new);
-    public static final DeferredHolder<RecipeSerializer<?>, ConcentratorRecipe.Serializer> CONCENTRATOR =
-            RECIPE_SERIALIZERS.register("concentrator", ConcentratorRecipe.Serializer::new);
 
     private ARRecipeSerializers() {
     }
