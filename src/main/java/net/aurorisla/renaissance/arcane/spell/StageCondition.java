@@ -14,6 +14,10 @@ import java.util.Optional;
  */
 public record StageCondition(ConditionMode mode, EntityCondition predicate,
                              Optional<List<CountedIngredient>> materialsIfMet) {
+    public StageCondition {
+        materialsIfMet = materialsIfMet.map(List::copyOf);
+    }
+
     private static final Codec<StageCondition> CODEC = RecordCodecBuilder.<StageCondition>create(instance -> instance.group(
             ConditionMode.CODEC.fieldOf("mode").forGetter(StageCondition::mode),
             EntityCondition.CODEC.fieldOf("predicate").forGetter(StageCondition::predicate),

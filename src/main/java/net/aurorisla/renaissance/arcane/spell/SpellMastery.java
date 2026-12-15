@@ -30,6 +30,15 @@ public enum SpellMastery implements StringRepresentable {
         return this == NOVICE;
     }
 
+    public static SpellMastery fromName(String name) {
+        for (SpellMastery stage : values()) {
+            if (stage.id.equals(name)) {
+                return stage;
+            }
+        }
+        throw new IllegalArgumentException("Unknown mastery " + name);
+    }
+
     public static SpellMastery byId(int id) {
         SpellMastery[] values = values();
         return values[Math.clamp(id, 0, values.length - 1)];

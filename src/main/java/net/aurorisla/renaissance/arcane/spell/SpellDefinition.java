@@ -15,6 +15,10 @@ public record SpellDefinition(ResourceLocation school, SpellCategory category, S
                               SpellVisibility visibility, SpellRelease release, double manaCost,
                               double strengthScale, ResourceLocation behavior,
                               Map<SpellMastery, MasteryStage> mastery) {
+    public SpellDefinition {
+        mastery = Map.copyOf(mastery);
+    }
+
     private static final Codec<Double> MANA_COST = Codec.doubleRange(0.0, Double.MAX_VALUE);
 
     public static final Codec<SpellDefinition> CODEC = RecordCodecBuilder.<SpellDefinition>create(instance -> instance.group(
@@ -47,42 +51,42 @@ public record SpellDefinition(ResourceLocation school, SpellCategory category, S
     }
 
     /**
-     * Effective mana cost at a stage: the newest override at or below it, else the base value.
+     * Apply each configured override in order without modifying the saved mastery.
      */
+    public SpellParameters resolve(SpellMastery savedStage) {
+        SpellMastery effective = SpellMastery.NOVICE;
+        double cost = this.manaCost;
+        double scale = this.strengthScale;
+        SpellRelease delivery = this.release;
+        for (SpellMastery stage : SpellMastery.values()) {
+            if (stage.isBaseStage()) {
+                continue;
+            }
+            if (stage.ordinal() > savedStage.ordinal()) {
+                break;
+            }
+            MasteryStage step = this.mastery.get(stage);
+            if (step == null) {
+                break;
+            }
+            effective = stage;
+            cost = step.manaCost().orElse(cost);
+            scale = step.strengthScale().orElse(scale);
+            delivery = step.release().orElse(delivery);
+        }
+        return new SpellParameters(effective, cost, scale, delivery);
+    }
+
     public double manaCostFor(SpellMastery stage) {
-        for (int index = stage.ordinal(); index > 0; --index) {
-            MasteryStage candidate = this.mastery.get(SpellMastery.values()[index]);
-            if (candidate != null && candidate.manaCost().isPresent()) {
-                return candidate.manaCost().get();
-            }
-        }
-        return this.manaCost;
+        return resolve(stage).manaCost();
     }
 
-    /**
-     * Effective strength scale at a stage: the newest override at or below it, else the base value.
-     */
     public double strengthScaleFor(SpellMastery stage) {
-        for (int index = stage.ordinal(); index > 0; --index) {
-            MasteryStage candidate = this.mastery.get(SpellMastery.values()[index]);
-            if (candidate != null && candidate.strengthScale().isPresent()) {
-                return candidate.strengthScale().get();
-            }
-        }
-        return this.strengthScale;
+        return resolve(stage).strengthScale();
     }
 
-    /**
-     * Effective release at a stage: the newest override at or below it, else the base value.
-     */
     public SpellRelease releaseFor(SpellMastery stage) {
-        for (int index = stage.ordinal(); index > 0; --index) {
-            MasteryStage candidate = this.mastery.get(SpellMastery.values()[index]);
-            if (candidate != null && candidate.release().isPresent()) {
-                return candidate.release().get();
-            }
-        }
-        return this.release;
+        return resolve(stage).release();
     }
 
     private static DataResult<SpellDefinition> validate(SpellDefinition definition) {

@@ -2,12 +2,14 @@ package net.aurorisla.renaissance.arcane.spellbook;
 
 import net.aurorisla.renaissance.arcane.network.SpellbookStatePayload;
 import net.aurorisla.renaissance.arcane.registry.ARAttachments;
+import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.aurorisla.renaissance.arcane.spell.SpellMastery;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Optional;
 
 /**
  * Server-side entry point for spellbook state.
@@ -19,34 +21,66 @@ public final class SpellbookManager {
     public static SpellbookSnapshot snapshot(ServerPlayer player) {
         SpellbookData data = player.getExistingDataOrNull(ARAttachments.SPELLBOOK);
         return data == null ? SpellbookSnapshot.EMPTY
-                : new SpellbookSnapshot(data.unlocks, data.groups, data.currentGroup);
+                : data.snapshot();
     }
 
     /**
-     * Grants a spell at novice. Returns false when the player already knows it.
+     * Grants a spell at novice. Returns false for unavailable or already known spells.
      */
     public static boolean unlock(ServerPlayer player, ResourceLocation spell) {
-        SpellbookData data = player.getData(ARAttachments.SPELLBOOK);
-        if (data.unlocks.containsKey(spell)) {
+        if (SpellDefinitions.get(player.registryAccess(), spell).isEmpty()) {
             return false;
         }
-        data.unlocks.put(spell, SpellMastery.NOVICE);
+        SpellbookData data = player.getData(ARAttachments.SPELLBOOK);
+        SpellbookSnapshot book = data.snapshot();
+        if (book.unlocked(spell)) {
+            return false;
+        }
+        var unlocks = new HashMap<>(book.unlocks());
+        unlocks.put(spell, SpellMastery.NOVICE);
+        data.replace(new SpellbookSnapshot(unlocks, book.groups(), book.currentGroup()));
+        return true;
+    }
+
+    /** Replace an existing group or append one. Callers own combat and UI access checks. */
+    public static boolean saveGroup(ServerPlayer player, int index, SpellGroup group) {
+        SpellbookSnapshot book = snapshot(player);
+        if (index < 0 || index > book.groups().size() || index >= SpellbookData.MAX_GROUPS) {
+            return false;
+        }
+        var registries = player.registryAccess();
+        var spells = group.slots().stream().flatMap(Optional::stream).toList();
+        long required = book.unlocks().keySet().stream()
+                .filter(id -> SpellDefinitions.get(registries, id).isPresent()).limit(SpellGroup.SLOTS).count();
+        if (spells.size() != required || spells.stream().anyMatch(id -> book.resolve(registries, id).isEmpty())) {
+            return false;
+        }
+        if (index < book.groups().size() && group.equals(book.groups().get(index))) {
+            return true;
+        }
+        var groups = new ArrayList<>(book.groups());
+        if (index == groups.size()) {
+            groups.add(group);
+        } else {
+            groups.set(index, group);
+        }
+        player.getData(ARAttachments.SPELLBOOK).replace(new SpellbookSnapshot(book.unlocks(), groups, book.currentGroup()));
         return true;
     }
 
     public static void tick(ServerPlayer player) {
         SpellbookData data = player.getData(ARAttachments.SPELLBOOK);
-        SpellbookSnapshot current = snapshot(player);
-        if (!current.equals(data.lastSent)) {
+        if (data.needsSync()) {
+            SpellbookSnapshot current = data.snapshot();
             SpellbookStatePayload.sendTo(player, current);
-            data.lastSent = current;
+            data.markSent(current);
         }
     }
 
     public static void requestSnapshot(ServerPlayer player) {
         SpellbookData data = player.getExistingDataOrNull(ARAttachments.SPELLBOOK);
         if (data != null) {
-            data.lastSent = null;
+            data.requestSync();
         }
     }
 
@@ -59,9 +93,6 @@ public final class SpellbookManager {
             return;
         }
         SpellbookData data = player.getData(ARAttachments.SPELLBOOK);
-        data.unlocks = new HashMap<>(previous.unlocks);
-        data.groups = new ArrayList<>(previous.groups);
-        data.currentGroup = previous.currentGroup;
-        data.lastSent = null;
+        data.replace(previous.snapshot());
     }
 }

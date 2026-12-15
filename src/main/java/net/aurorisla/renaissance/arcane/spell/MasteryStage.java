@@ -14,6 +14,10 @@ import java.util.Optional;
 public record MasteryStage(List<CountedIngredient> materials, Optional<StageCondition> condition,
                            Optional<Double> manaCost, Optional<SpellRelease> release,
                            Optional<Double> strengthScale) {
+    public MasteryStage {
+        materials = List.copyOf(materials);
+    }
+
     public static final Codec<MasteryStage> CODEC = RecordCodecBuilder.<MasteryStage>create(instance -> instance.group(
             CountedIngredient.CODEC.listOf(0, 64).fieldOf("materials").forGetter(MasteryStage::materials),
             StageCondition.codec().optionalFieldOf("condition").forGetter(MasteryStage::condition),

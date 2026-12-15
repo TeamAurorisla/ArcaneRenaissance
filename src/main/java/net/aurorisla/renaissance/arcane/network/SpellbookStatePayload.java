@@ -24,9 +24,9 @@ public record SpellbookStatePayload(SpellbookSnapshot snapshot) implements Custo
             ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "spellbook_state"));
 
     private static final StreamCodec<ByteBuf, SpellMastery> MASTERY =
-            ByteBufCodecs.VAR_INT.map(SpellMastery::byId, SpellMastery::ordinal);
+            ByteBufCodecs.STRING_UTF8.map(SpellMastery::fromName, SpellMastery::getSerializedName);
     private static final StreamCodec<ByteBuf, SpellGroup> GROUP =
-            ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list(SpellGroup.SLOTS))
+            ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC).apply(ByteBufCodecs.list(SpellGroup.SLOTS))
                     .map(SpellGroup::new, SpellGroup::slots);
     private static final StreamCodec<ByteBuf, SpellbookSnapshot> SNAPSHOT = StreamCodec.composite(
             ByteBufCodecs.<ByteBuf, ResourceLocation, SpellMastery, Map<ResourceLocation, SpellMastery>>map(

@@ -12,7 +12,7 @@ public final class ARPayloads {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("3");
+        PayloadRegistrar registrar = event.registrar("r1-4");
         registrar.playToClient(ManaStatePayload.TYPE, ManaStatePayload.CODEC,
                 (payload, context) -> ClientManaState.update(payload.snapshot()));
         registrar.playToClient(AlembicViewPayload.TYPE, AlembicViewPayload.CODEC, AlembicViewPayload::handle);

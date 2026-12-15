@@ -5,9 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.aurorisla.renaissance.arcane.spell.SpellMastery;
 import net.minecraft.resources.ResourceLocation;
 
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -17,28 +14,46 @@ import java.util.Map;
 public final class SpellbookData {
     public static final int MAX_GROUPS = 64;
 
-    public static final Codec<SpellbookData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    public static final Codec<SpellbookData> CODEC = RecordCodecBuilder.<SpellbookSnapshot>create(instance -> instance.group(
             Codec.unboundedMap(ResourceLocation.CODEC, SpellMastery.CODEC).optionalFieldOf("unlocks", Map.of())
-                    .forGetter(data -> data.unlocks),
+                    .forGetter(SpellbookSnapshot::unlocks),
             SpellGroup.CODEC.listOf(0, MAX_GROUPS).optionalFieldOf("groups", List.of())
-                    .forGetter(data -> data.groups),
+                    .forGetter(SpellbookSnapshot::groups),
             Codec.intRange(0, MAX_GROUPS - 1).optionalFieldOf("current_group", 0)
-                    .forGetter(data -> data.currentGroup)
-    ).apply(instance, SpellbookData::new));
+                    .forGetter(SpellbookSnapshot::currentGroup)
+    ).apply(instance, SpellbookSnapshot::new)).xmap(SpellbookData::new, SpellbookData::snapshot);
 
-    Map<ResourceLocation, SpellMastery> unlocks;
-    List<SpellGroup> groups;
-    int currentGroup;
-    @Nullable
-    SpellbookSnapshot lastSent;
+    private SpellbookSnapshot snapshot;
+    private boolean pending = true;
 
     public SpellbookData() {
-        this(Map.of(), List.of(), 0);
+        this(SpellbookSnapshot.EMPTY);
     }
 
-    private SpellbookData(Map<ResourceLocation, SpellMastery> unlocks, List<SpellGroup> groups, int currentGroup) {
-        this.unlocks = new HashMap<>(unlocks);
-        this.groups = new ArrayList<>(groups);
-        this.currentGroup = groups.isEmpty() ? 0 : Math.clamp(currentGroup, 0, groups.size() - 1);
+    private SpellbookData(SpellbookSnapshot snapshot) {
+        this.snapshot = snapshot;
+    }
+
+    SpellbookSnapshot snapshot() {
+        return snapshot;
+    }
+
+    void replace(SpellbookSnapshot next) {
+        snapshot = next;
+        pending = true;
+    }
+
+    void requestSync() {
+        pending = true;
+    }
+
+    boolean needsSync() {
+        return pending;
+    }
+
+    void markSent(SpellbookSnapshot sent) {
+        if (snapshot == sent) {
+            pending = false;
+        }
     }
 }

@@ -16,7 +16,7 @@
 | 声明 | [build.gradle](../../build.gradle) 的 `repositories` 与 `implementation` |
 | 模组依赖 | [neoforge.mods.toml](../../src/main/templates/META-INF/neoforge.mods.toml) 中 `saturn` 必需、`AFTER` |
 
-Saturn 只用于数据类型：`TargetSelector.CODEC`、`EntityCondition.CODEC`、`BiEntityAction` 与 `SaturnRegistries.BI_ENTITY_ACTION_TYPE`。没有使用 Saturn 的 Ability、Resource 或 HUD 子系统。
+Saturn 提供目标选择器、实体条件和双实体动作。魔力显示另用 Saturn Resource 和 HUD，见[魔力实现](mana-tools.md)。
 
 ## 注册表与数据契约
 
@@ -30,10 +30,10 @@ Saturn 只用于数据类型：`TargetSelector.CODEC`、`EntityCondition.CODEC`�
 
 - `release` 为 `type` 加可选 `target_selector`。`homing` 与 `targeted` 强制要求选择器，其余类型出现选择器会被拒绝。
 - `mastery` 只接受 `adept` 起的阶段，阶段必须从 `adept` 连续；最后配置的阶段即该法术当前上限。`materials` 必填但允许空列表，`condition` 的 `materials_if_met` 仅允许与 `optional` 组合。
-- 阶段覆盖按「取不高于当前阶段的最近一次声明，否则用顶层值」解析，对应 `manaCostFor`、`strengthScaleFor`、`releaseFor`。
+- 阶段覆盖按「取不高于当前阶段的最近一次声明，否则用顶层值」解析，由 `SpellDefinition.resolve` 一次返回有效等级与三个通用参数。法术书保留历史等级，`SpellbookSnapshot.resolve` 在定义降阶时只按当前上限生效，未解锁或不可用时返回空。
 - 加载报错来自编解码器的 `validate`，指向具体字段，例如 `mastery stages must be contiguous starting at adept; missing expert`。注册表加载失败时会由数据包加载器补上法术 ID 与文件路径。
 
-跨注册表校验在 `SpellDefinitions.validate` 完成：流派 ID、行为 ID、以及顶层与每阶 `release` 是否被行为支持。该校验在专用服启动与数据包同步时各执行一次，按注册表实例去重，并输出 `Validated N spell definition(s)`。
+跨注册表校验检查流派、行为 ID 和各阶段释放兼容性。服务端按注册表实例汇报可用与不可用数量。查询、创造栏列表与解锁入口排除无效定义，使用无效卷轴不消耗物品。已有存档中的法术 ID 保留。
 
 ## 流派与亲和
 
@@ -53,9 +53,15 @@ Saturn 只用于数据类型：`TargetSelector.CODEC`、`EntityCondition.CODEC`�
 | 结构 | `unlocks` 为法术 ID 到 `SpellMastery` 的映射；每个法术组固定 8 槽；最多 64 组 |
 | 读取 | `SpellbookManager.snapshot` 返回不可变快照，供同步与后续界面使用 |
 | 写入 | `unlock` 为统一解锁入口，已掌握时返回 `false` 且不重复写入 |
-| 同步 | `arcane_renaissance:spellbook_state` S2C，只发给本人；Payload 通道版本升为 `3` |
-| 时机 | 玩家刻结束时比较快照，变化才发送；登录、复活、换维度清空已发送记录后重发 |
+| 同步 | `arcane_renaissance:spellbook_state` S2C，只发给本人；通道版本为 `r1-4`，两端需同时更新 |
+| 时机 | 写入时替换不可变快照，玩家刻结束时仅发送待同步的快照。登录、复活、换维度请求重发 |
 | 死亡 | 死亡克隆时复制解锁、法术组与当前组。R1 契约把死亡规则列为待确认项，这里先按保留处理 |
+
+### 编组与兼容
+
+`SpellGroup` 固定八个可空槽，存档只写有法术的位置，键为字符串 `0` 至 `7`。例如 `{"0":"arcane_renaissance:fireball","7":"arcane_renaissance:frost_shard"}`。旧 R1 列表按原位置读入，重复项只保留首次出现的 ID，空路径与后续重复项留空。即使定义暂时缺失也保留合法 ID。新格式写回后，旧 R1 无法读取含编组的存档。
+
+`SpellbookManager.saveGroup` 允许覆盖已有组或在末尾追加。提交时按已解锁且当前可用的法术计数，不足八种需全部选入，否则选满八种。原有编组不会因解锁或定义变化而自动改写。网络按顺序传八个可空槽，精进等级使用稳定的序列名。
 
 ## 卷轴
 
@@ -98,4 +104,10 @@ Saturn 只用于数据类型：`TargetSelector.CODEC`、`EntityCondition.CODEC`�
 - 施法会话、候选补位、魔力支付、命中与返还（R2）未实现，因此 `SpellBehavior` 只有释放类型声明。
 - 符卡、符卡冷却、演示卷轴与创造栏按解锁范围过滤未实现。
 - 初始法术名单与发放时机、精进条件记录仍待设计确认。
-- 法术组数量上限 `64` 与阶段覆盖规则之外的编组校验（重复法术、解锁资格）尚未实现。
+- 服务端编组写入已校验槽位、重复、解锁和数量。玩家编辑入口、战斗限制与切换操作留待 R2。
+
+## 精进效果与调试
+
+通用精进覆盖保留 `mana_cost`、`strength_scale` 和 `release`。具体法术的伤害、范围、持续时间和特殊机制由对应的 Java 行为按阶段处理。
+
+游戏 HUD 左上角常驻显示本地玩家收到的快照，F1 隐藏界面时一并隐藏。内容包括双轨魔力、过载剩余秒数、解锁数、当前组与总组数，以及按 ID 排序的前五条法术和精进等级。历史等级高于上限时用箭头标示有效等级。当前组从 1 开始显示，无组时显示 `-/0`。

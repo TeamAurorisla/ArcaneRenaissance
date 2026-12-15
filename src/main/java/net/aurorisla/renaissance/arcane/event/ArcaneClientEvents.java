@@ -1,17 +1,20 @@
 package net.aurorisla.renaissance.arcane.event;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.client.AttachmentDebugHud;
 import net.aurorisla.renaissance.arcane.client.ClientManaState;
 import net.aurorisla.renaissance.arcane.client.ClientSpellbookState;
 import net.aurorisla.renaissance.arcane.client.MortarGrindInput;
 import net.aurorisla.renaissance.arcane.registry.ARBlockEntityRenderers;
 import net.aurorisla.renaissance.arcane.registry.ARMenuScreens;
 import net.aurorisla.renaissance.arcane.registry.ARTooltipComponents;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -58,7 +61,14 @@ public final class ArcaneClientEvents {
     }
 
     @SubscribeEvent
+    public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MOD_ID, "attachment_debug"),
+                AttachmentDebugHud::render);
+    }
+
+    @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        AttachmentDebugHud.clear();
         ClientManaState.clear();
         ClientSpellbookState.clear();
         MortarGrindInput.clear();

@@ -11,6 +11,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -25,14 +26,15 @@ public final class ARAttributes {
     /**
      * One signed affinity per built-in school, keyed by the school id.
      */
-    private static final Map<ResourceLocation, DeferredHolder<Attribute, RangedAttribute>> AFFINITIES =
-            new LinkedHashMap<>();
+    private static final Map<ResourceLocation, DeferredHolder<Attribute, RangedAttribute>> AFFINITIES;
 
     static {
+        Map<ResourceLocation, DeferredHolder<Attribute, RangedAttribute>> attributes = new LinkedHashMap<>();
         for (ResourceLocation school : ARSpellSchools.BUILT_IN) {
             ResourceLocation id = ARSpellSchools.affinityAttribute(school);
-            AFFINITIES.put(id, registerSigned(id.getPath()));
+            attributes.put(school, registerSigned(id.getPath()));
         }
+        AFFINITIES = Collections.unmodifiableMap(attributes);
     }
 
     private ARAttributes() {
