@@ -8,7 +8,7 @@
 
 ## 定义与会话
 
-- **法术定义**、流派与流派属性遵循[法术数据契约](spell-data.md)。奥法负责释放与施法成立，Saturn 提供目标选择、条件和动作接口。
+- **法术定义**、法系与法系属性遵循[法术数据契约](spell-data.md)。奥法负责释放与施法成立，Saturn 提供目标选择、条件和动作接口。
 - **当前法术组**由[法术书系统](spell-progression.md)保存。**候选和预览**由施法会话生成。首抽最多放入四个不同法术，有剩余法术时生成一张预览。施法成立后按现行规则补位。取消选择或校验失败时保留原组。
 - **施法来源**决定费用、冷却、属性修正与是否使用候选组。法杖、符卡和演示卷轴可共享效果执行层，分别调用各自的使用规则。 [法术物品](../content/spell-items.md)
 
@@ -21,6 +21,6 @@
 
 R2 在上述流程上补服务端时序。需明确进出战斗的判定、战斗状态由谁提供给 `spellbook` 校验编组、当前组变更如何通知 `spell` 重抽，以及施法成立时如何协调魔力支付、法杖耐久、积势和候选补位。时序应标明重复或过期请求在哪一步结束，以及延迟命中何时读取哪些属性。
 
-建议使用游戏伤害流程和数据包 `DamageType` 表达伤害类别。法术物理伤害和法术魔法伤害的护甲行为、流派抗性与积势修正由战斗系统统一维护。 [伤害类型设计](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/damage-types.md) · [NeoForge Damage Types](https://docs.neoforged.net/docs/1.21.1/resources/server/damagetypes/)
+建议使用游戏伤害流程和数据包 `DamageType` 表达伤害类别。法术物理伤害和法术魔法伤害的护甲行为、法系抗性与积势修正由战斗系统统一维护。 [伤害类型设计](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/damage-types.md) · [NeoForge Damage Types](https://docs.neoforged.net/docs/1.21.1/resources/server/damagetypes/)
 
 减伤顺序仍待原型确认。测试覆盖空组、四法术无预览、五法术有预览、重复或过期请求、切杖取消和落空。

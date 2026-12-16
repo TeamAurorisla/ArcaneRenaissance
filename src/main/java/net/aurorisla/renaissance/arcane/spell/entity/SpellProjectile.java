@@ -34,7 +34,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
         super(type, level);
     }
 
-    public static void launch(ServerPlayer caster, SpellTargeting target, Kind kind, SpellDamage damage) {
+    public static boolean launch(ServerPlayer caster, SpellTargeting target, Kind kind, SpellDamage damage) {
         var shot = new SpellProjectile(ARSpellEntities.PROJECTILE.get(), caster.level());
         shot.kind = kind;
         shot.damage = damage;
@@ -47,7 +47,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
             case ROCK -> Items.COBBLESTONE;
         }));
         shot.setDeltaMovement(caster.getLookAngle().scale(1.15));
-        caster.level().addFreshEntity(shot);
+        return caster.level().addFreshEntity(shot);
     }
 
     @Override

@@ -41,10 +41,11 @@ public final class AfterglowBehavior implements SpellBehavior {
     }
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
+    public boolean release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
         HEAL.execute(player, FormulaContext.of(player));
         player.serverLevel().sendParticles(ParticleTypes.HEART, player.getX(), player.getEyeY(), player.getZ(),
                 5, 0.3, 0.3, 0.3, 0);
         CastingSession.of(player).effects().start(new TimelineRunner(ECHO));
+        return true;
     }
 }

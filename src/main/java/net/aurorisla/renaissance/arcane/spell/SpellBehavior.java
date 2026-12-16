@@ -17,7 +17,8 @@ public interface SpellBehavior {
         return true;
     }
 
-    void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast);
+    /** True when the effect started, including a projectile that may later miss. */
+    boolean release(ServerPlayer player, SpellTargeting target, SpellCastContext cast);
 
     default boolean supports(SpellReleaseType type) {
         Set<SpellReleaseType> types = supportedReleaseTypes();

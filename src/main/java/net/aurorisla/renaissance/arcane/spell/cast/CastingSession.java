@@ -19,7 +19,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
-/** One deal per player. A short-lived turn authorizes at most one payment. */
+/** One hand per player. A short-lived turn authorizes at most one payment. */
 public final class CastingSession {
     public static final int CHANT_TICKS = 20;
     private static final AtomicLong NEXT = new AtomicLong();
@@ -28,7 +28,7 @@ public final class CastingSession {
     private int groupIndex = -1;
     private SpellGroup group;
     private List<ResourceLocation> pool = List.of();
-    private SpellCandidates deal = SpellCandidates.EMPTY;
+    private SpellHand hand = SpellHand.EMPTY;
     private ItemStack focus = ItemStack.EMPTY;
     private long turn;
     private long startedAt = -1;
@@ -51,7 +51,7 @@ public final class CastingSession {
     }
 
     public CastView view(ServerPlayer player) {
-        return new CastView(turn, deal, startedAt, confirmed, player.getData(ARAttachments.MOMENTUM));
+        return new CastView(turn, hand, startedAt, confirmed, player.getData(ARAttachments.MOMENTUM));
     }
 
     public void resetTurn() {
@@ -75,7 +75,7 @@ public final class CastingSession {
             groupIndex = book.currentGroup();
             group = current;
             pool = available;
-            deal = SpellCandidates.draw(pool, player.getRandom());
+            hand = SpellHand.draw(pool, player.getRandom());
             resetTurn();
         }
     }
@@ -102,7 +102,7 @@ public final class CastingSession {
             return;
         }
         if (action == CastIntent.START && startedAt < 0) {
-            if (deal.cards().isEmpty()) {
+            if (hand.cards().isEmpty()) {
                 message(player, "empty");
                 resetTurn();
             } else {
@@ -112,7 +112,7 @@ public final class CastingSession {
         } else if (startedAt >= 0 && action == CastIntent.CANCEL) {
             resetTurn();
             message(player, "cancel");
-        } else if (startedAt >= 0 && confirmed < 0 && action >= 0 && action < deal.cards().size()) {
+        } else if (startedAt >= 0 && confirmed < 0 && action >= 0 && action < hand.cards().size()) {
             confirmed = action;
             dirty = true;
         }
@@ -128,12 +128,14 @@ public final class CastingSession {
         long now = player.level().getGameTime();
         if (startedAt >= 0 && confirmed >= 0 && now - startedAt >= CHANT_TICKS) {
             int slot = confirmed;
-            ResourceLocation spell = deal.cards().get(slot);
+            ResourceLocation spell = hand.cards().get(slot);
             resetTurn();
             SpellCasting.Result result = SpellCasting.commit(player, spell,
-                    () -> deal = deal.advance(slot, pool, player.getRandom()));
+                    () -> hand = hand.advance(slot, pool, player.getRandom()));
             if (result == SpellCasting.Result.SUCCESS) {
                 message(player, "success", Component.translatable(SpellDefinitions.nameKey(spell)));
+            } else if (result == SpellCasting.Result.FAILED) {
+                message(player, "failed");
             } else if (result == SpellCasting.Result.MOMENTUM) {
                 message(player, "momentum");
             } else {

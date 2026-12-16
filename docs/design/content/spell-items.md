@@ -16,7 +16,7 @@
 
 - `item` 按物品类型和法术 ID 构造物品栈。配方、战利品、创造栏和奖励都引用这一物品表示。
 - 物品类型决定学习、刻印或施法入口。组件决定目标法术。精进等级和玩家解锁由法术书系统查询。
-- 名称、流派和稀有度从法术定义读取。创造栏从可用定义构造卷轴与演示卷轴变体，符卡按可刻印范围构造。具体展示范围和渲染方案随内容设计确定。
+- 名称、法系和稀有度从法术定义读取。创造栏从可用定义构造卷轴与演示卷轴变体，符卡按可刻印范围构造。具体展示范围和渲染方案随内容设计确定。
 - 使用或匹配配方时在服务端解析法术 ID。建议对空组件和已移除法术显示具体原因，并保留原物品栈用于后续恢复。
 
 验收验证两种以上法术使用相同基础物品 ID，通过组件区分卷轴解锁、符卡匹配和效果。另需验证组件保存、发包、缺失定义和数据包新增法术后的创造栏变体。 [法术卷轴](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/tools-materials/法术卷轴.md) · [法术刻印](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/inscriptions.md)

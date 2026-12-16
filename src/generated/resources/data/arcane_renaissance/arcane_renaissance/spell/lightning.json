@@ -1,6 +1,7 @@
 {
+  "type": "attack",
+  "aspect": "arcane_renaissance:tempest",
   "behavior": "arcane_renaissance:lightning",
-  "category": "attack",
   "mana_cost": 7.0,
   "rarity": "rare",
   "release": {
@@ -17,6 +18,5 @@
         "value": 0.0
       }
     }
-  },
-  "school": "arcane_renaissance:storm"
+  }
 }

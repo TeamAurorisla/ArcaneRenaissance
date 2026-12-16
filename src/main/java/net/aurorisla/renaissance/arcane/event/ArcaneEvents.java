@@ -40,7 +40,7 @@ public final class ArcaneEvents {
 
     @SubscribeEvent
     public static void onEntityAttributes(EntityAttributeModificationEvent event) {
-        ARAttributes.addPlayerAttributes(event);
+        ARAttributes.addAttributes(event);
     }
 
     @SubscribeEvent

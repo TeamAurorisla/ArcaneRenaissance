@@ -1,10 +1,10 @@
 {
+  "type": "summon",
+  "aspect": "arcane_renaissance:earth",
   "behavior": "arcane_renaissance:stone_guardian",
-  "category": "summon",
   "mana_cost": 8.0,
   "rarity": "rare",
   "release": {
     "type": "summon"
-  },
-  "school": "arcane_renaissance:geo"
+  }
 }

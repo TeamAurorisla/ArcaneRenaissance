@@ -1,10 +1,10 @@
 {
+  "type": "defense",
+  "aspect": "arcane_renaissance:frost",
   "behavior": "arcane_renaissance:frost_armor",
-  "category": "defense",
   "mana_cost": 4.0,
   "rarity": "common",
   "release": {
     "type": "self"
-  },
-  "school": "arcane_renaissance:frost"
+  }
 }

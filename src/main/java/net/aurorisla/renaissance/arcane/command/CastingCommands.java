@@ -173,8 +173,8 @@ final class CastingCommands {
         var book = SpellbookManager.snapshot(player);
         player.sendSystemMessage(Component.literal((success ? "OK" : "Rejected") + " | Spells " + book.unlocks().size()
                 + " | Group " + (book.groups().isEmpty() ? 0 : book.currentGroup() + 1) + "/" + book.groups().size()
-                + " | " + session.view(player).deal().cards().stream().map(ResourceLocation::getPath).toList()
-                + " -> " + session.view(player).deal().preview().map(ResourceLocation::getPath).orElse("-")));
+                + " | " + session.view(player).hand().cards().stream().map(ResourceLocation::getPath).toList()
+                + " -> " + session.view(player).hand().previewSlot().map(ResourceLocation::getPath).orElse("-")));
         return success ? 1 : 0;
     }
 }

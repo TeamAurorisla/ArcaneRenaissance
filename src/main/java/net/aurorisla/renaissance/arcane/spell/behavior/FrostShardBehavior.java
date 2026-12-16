@@ -16,8 +16,8 @@ public final class FrostShardBehavior implements SpellBehavior {
     private static final Set<SpellReleaseType> RELEASES = Set.of(SpellReleaseType.PROJECTILE);
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
-        SpellProjectile.launch(player, target, SpellProjectile.Kind.FROST, cast.magical(4));
+    public boolean release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
+        return SpellProjectile.launch(player, target, SpellProjectile.Kind.FROST, cast.magical(4));
     }
 
     @Override

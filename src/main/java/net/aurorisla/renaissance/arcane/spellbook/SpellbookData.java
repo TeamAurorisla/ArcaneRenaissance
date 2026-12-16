@@ -14,23 +14,35 @@ import java.util.Map;
 public final class SpellbookData {
     public static final int MAX_GROUPS = 64;
 
-    public static final Codec<SpellbookData> CODEC = RecordCodecBuilder.<SpellbookSnapshot>create(instance -> instance.group(
+    public static final Codec<SpellbookData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.unboundedMap(ResourceLocation.CODEC, SpellMastery.CODEC).optionalFieldOf("unlocks", Map.of())
-                    .forGetter(SpellbookSnapshot::unlocks),
+                    .forGetter(data -> data.snapshot.unlocks()),
             SpellGroup.CODEC.listOf(0, MAX_GROUPS).optionalFieldOf("groups", List.of())
-                    .forGetter(SpellbookSnapshot::groups),
+                    .forGetter(data -> data.snapshot.groups()),
             Codec.intRange(0, MAX_GROUPS - 1).optionalFieldOf("current_group", 0)
-                    .forGetter(SpellbookSnapshot::currentGroup)
-    ).apply(instance, SpellbookSnapshot::new)).xmap(SpellbookData::new, SpellbookData::snapshot);
+                    .forGetter(data -> data.snapshot.currentGroup()),
+            Codec.BOOL.optionalFieldOf("initial_granted", false).forGetter(data -> data.initialGranted)
+    ).apply(instance, (unlocks, groups, current, granted) ->
+            new SpellbookData(new SpellbookSnapshot(unlocks, groups, current), granted)));
 
     private SpellbookSnapshot snapshot;
+    private boolean initialGranted;
     private boolean pending = true;
 
     public SpellbookData() {
-        this(SpellbookSnapshot.EMPTY);
+        this(SpellbookSnapshot.EMPTY, false);
     }
 
-    private SpellbookData(SpellbookSnapshot snapshot) {
+    boolean initialGranted() {
+        return initialGranted;
+    }
+
+    void markInitialGranted() {
+        initialGranted = true;
+    }
+
+    private SpellbookData(SpellbookSnapshot snapshot, boolean initialGranted) {
+        this.initialGranted = initialGranted;
         this.snapshot = snapshot;
     }
 

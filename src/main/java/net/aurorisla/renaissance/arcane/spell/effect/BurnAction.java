@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Applies the blaze school's burn attribute. Existing burn keeps the longer remaining duration.
+ * Applies the flame aspect's burn attribute. Existing burn keeps the longer remaining duration.
  */
 public record BurnAction(double chance, int durationTicks) implements BiEntityAction {
     public static final MapCodec<BurnAction> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(

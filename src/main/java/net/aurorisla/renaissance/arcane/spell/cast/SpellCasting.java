@@ -1,5 +1,6 @@
 package net.aurorisla.renaissance.arcane.spell.cast;
 
+import com.mojang.logging.LogUtils;
 import net.aurorisla.renaissance.arcane.combat.Momentum;
 import net.aurorisla.renaissance.arcane.mana.ManaManager;
 import net.aurorisla.renaissance.arcane.mana.ManaPaymentResult;
@@ -13,23 +14,37 @@ import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.aurorisla.renaissance.arcane.spell.SpellMastery;
 import net.aurorisla.renaissance.arcane.spell.SpellParameters;
 import net.aurorisla.renaissance.arcane.spell.SpellRarity;
+import net.aurorisla.renaissance.arcane.spell.SpellStats;
 import net.aurorisla.renaissance.arcane.spell.cast.SpellCastContext.Origin;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import org.slf4j.Logger;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public final class SpellCasting {
-    enum Result { SUCCESS, INVALID, MANA, MOMENTUM }
+    private static final Logger LOGGER = LogUtils.getLogger();
+    enum Result { SUCCESS, INVALID, MANA, MOMENTUM, FAILED }
 
     private SpellCasting() {
     }
 
     private record Release(SpellBehavior behavior, SpellTargeting target, SpellCastContext cast) {
-        void execute(ServerPlayer player) {
-            behavior.release(player, target, cast);
+        boolean execute(ServerPlayer player) {
+            try {
+                if (!behavior.release(player, target, cast)) {
+                    return false;
+                }
+            } catch (RuntimeException error) {
+                LOGGER.error("Failed to release {} for {}", cast.id(), player.getUUID(), error);
+                return false;
+            }
+            if (cast.origin() != Origin.DEMONSTRATION) {
+                SpellStats.recordCast(player, cast.id());
+            }
+            return true;
         }
     }
 
@@ -53,11 +68,10 @@ public final class SpellCasting {
         if (release == null) {
             return false;
         }
-        release.execute(player);
-        return true;
+        return release.execute(player);
     }
 
-    /** Returns remaining ticks on rejection, -1 for invalid input, or zero on success. */
+    /** Returns remaining ticks on rejection, -1 for invalid input, -2 for execution failure, or zero on success. */
     public static long useCard(ServerPlayer player, ResourceLocation id, SpellDefinition definition) {
         if (!player.isAlive() || player.isSpectator() || definition.cardCooldownTicks() <= 0) {
             return -1;
@@ -76,7 +90,10 @@ public final class SpellCasting {
         updated.values().removeIf(end -> end <= now);
         updated.put(id, now + definition.cardCooldownTicks());
         player.setData(ARAttachments.CARD_COOLDOWNS, Map.copyOf(updated));
-        release.execute(player);
+        if (!release.execute(player)) {
+            player.setData(ARAttachments.CARD_COOLDOWNS, cooldowns);
+            return -2;
+        }
         return 0;
     }
 
@@ -94,14 +111,14 @@ public final class SpellCasting {
         if (release == null) {
             return Result.INVALID;
         }
-        ManaPaymentResult payment = ManaManager.consume(player, release.cast().parameters().manaCost(),
+        double cost = SpellCastContext.manaCost(player, release.cast().parameters().manaCost());
+        ManaPaymentResult payment = ManaManager.consume(player, cost,
                 ManaPool.DYNAMIC, OverloadPolicy.ALLOW_OVERLOAD);
         if (payment != ManaPaymentResult.NORMAL && payment != ManaPaymentResult.OVERLOADED) {
             return Result.MANA;
         }
         player.setData(ARAttachments.MOMENTUM, Momentum.afterCast(momentum, definition.rarity()));
         advance.run();
-        release.execute(player);
-        return Result.SUCCESS;
+        return release.execute(player) ? Result.SUCCESS : Result.FAILED;
     }
 }

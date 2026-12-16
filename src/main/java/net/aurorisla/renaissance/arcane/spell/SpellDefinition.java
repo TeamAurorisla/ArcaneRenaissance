@@ -11,14 +11,14 @@ import java.util.Map;
  * Datapack spell definition. The registry id is the spell id used by scrolls, the spellbook and the
  * casting session.
  */
-public record SpellDefinition(ResourceLocation school, SpellCategory category, SpellRarity rarity,
+public record SpellDefinition(ResourceLocation aspect, SpellType type, SpellRarity rarity,
                               SpellVisibility visibility, SpellRelease release, double manaCost,
                               double strengthScale, ResourceLocation behavior,
                               Map<SpellMastery, MasteryStage> mastery, int cardCooldownTicks) {
-    public SpellDefinition(ResourceLocation school, SpellCategory category, SpellRarity rarity,
+    public SpellDefinition(ResourceLocation aspect, SpellType type, SpellRarity rarity,
                            SpellVisibility visibility, SpellRelease release, double manaCost,
                            double strengthScale, ResourceLocation behavior, Map<SpellMastery, MasteryStage> mastery) {
-        this(school, category, rarity, visibility, release, manaCost, strengthScale, behavior, mastery, 0);
+        this(aspect, type, rarity, visibility, release, manaCost, strengthScale, behavior, mastery, 0);
     }
 
     public SpellDefinition {
@@ -28,8 +28,8 @@ public record SpellDefinition(ResourceLocation school, SpellCategory category, S
     private static final Codec<Double> MANA_COST = Codec.doubleRange(0.0, Double.MAX_VALUE);
 
     public static final Codec<SpellDefinition> CODEC = RecordCodecBuilder.<SpellDefinition>create(instance -> instance.group(
-            ResourceLocation.CODEC.fieldOf("school").forGetter(SpellDefinition::school),
-            SpellCategory.CODEC.fieldOf("category").forGetter(SpellDefinition::category),
+            ResourceLocation.CODEC.fieldOf("aspect").forGetter(SpellDefinition::aspect),
+            SpellType.CODEC.fieldOf("type").forGetter(SpellDefinition::type),
             SpellRarity.CODEC.fieldOf("rarity").forGetter(SpellDefinition::rarity),
             SpellVisibility.CODEC.optionalFieldOf("visibility", SpellVisibility.VISIBLE)
                     .forGetter(SpellDefinition::visibility),

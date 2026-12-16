@@ -27,7 +27,7 @@ public record EmberSealBehavior(int pulses) implements SpellBehavior {
     }
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
+    public boolean release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
         Vec3 center = target.position();
         var world = player.serverLevel();
         for (int i = 0; i < 40; i++) {
@@ -51,5 +51,6 @@ public record EmberSealBehavior(int pulses) implements SpellBehavior {
                 }
             });
         }
+        return true;
     }
 }

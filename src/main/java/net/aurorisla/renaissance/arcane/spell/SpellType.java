@@ -4,16 +4,16 @@ import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
-public enum SpellCategory implements StringRepresentable {
+public enum SpellType implements StringRepresentable {
     ATTACK("attack"),
     DEFENSE("defense"),
     BUFF("buff"),
     SUMMON("summon");
 
-    public static final Codec<SpellCategory> CODEC = StringRepresentable.fromEnum(SpellCategory::values);
+    public static final Codec<SpellType> CODEC = StringRepresentable.fromEnum(SpellType::values);
     private final String id;
 
-    SpellCategory(String id) {
+    SpellType(String id) {
         this.id = id;
     }
 

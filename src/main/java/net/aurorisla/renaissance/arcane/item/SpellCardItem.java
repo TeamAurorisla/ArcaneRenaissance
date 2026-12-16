@@ -70,6 +70,8 @@ public final class SpellCardItem extends Item {
         long remaining = SpellCasting.useCard(caster, id, definition);
         if (remaining > 0) {
             caster.displayClientMessage(Component.translatable(PREFIX + ".cooldown", (remaining + 19) / 20), true);
+        } else if (remaining == -2) {
+            caster.displayClientMessage(Component.translatable("casting.arcane_renaissance.failed"), true);
         } else if (remaining < 0) {
             caster.displayClientMessage(Component.translatable("casting.arcane_renaissance.aim"), true);
         } else {

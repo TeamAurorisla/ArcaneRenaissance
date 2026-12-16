@@ -6,6 +6,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.aurorisla.renaissance.arcane.mana.*;
+import net.aurorisla.renaissance.arcane.spell.SpellStats;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -23,7 +24,9 @@ public final class ArcaneCommands {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> root() {
-        return Commands.literal("arcane").then(CastingCommands.root()).then(Commands.literal("mana")
+        return Commands.literal("arcane").then(CastingCommands.root())
+                .then(Commands.literal("stats").executes(ctx -> SpellStats.show(ctx.getSource().getPlayerOrException())))
+                .then(Commands.literal("mana")
                 .executes(ctx -> query(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                 .then(Commands.literal("get")
                         .executes(ctx -> query(ctx.getSource(), ctx.getSource().getPlayerOrException()))

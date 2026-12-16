@@ -58,18 +58,20 @@ public enum SampleBehavior implements SpellBehavior {
     }
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
+    public boolean release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
         var world = player.serverLevel();
         Vec3 pos = target.position();
         switch (this) {
-            case ROCK_SHOT -> SpellProjectile.launch(player, target, SpellProjectile.Kind.ROCK, cast.physical(4));
+            case ROCK_SHOT -> {
+                return SpellProjectile.launch(player, target, SpellProjectile.Kind.ROCK, cast.physical(4));
+            }
             case FROST_ARMOR -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 0));
             case GALE -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1));
             case HEAL -> player.heal(6);
             case STONE_GUARDIAN -> {
                 StoneGuardian guardian = new StoneGuardian(ARSpellEntities.GUARDIAN.get(), world);
                 guardian.setPos(pos);
-                world.addFreshEntity(guardian);
+                return world.addFreshEntity(guardian);
             }
             case LIGHTNING -> {
                 LightningBolt bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, world);
@@ -103,5 +105,6 @@ public enum SampleBehavior implements SpellBehavior {
                 }
             }
         }
+        return true;
     }
 }

@@ -89,8 +89,8 @@ public final class SpellScrollItem extends Item {
             return;
         }
         tooltip.add(Component.translatable(SpellDefinitions.nameKey(spell)).withStyle(definition.rarity().color()));
-        tooltip.add(Component.translatable(PREFIX + "school",
-                        Component.translatable(SpellDefinitions.schoolNameKey(definition.school())))
+        tooltip.add(Component.translatable(PREFIX + "aspect",
+                        Component.translatable(SpellDefinitions.aspectNameKey(definition.aspect())))
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable(PREFIX + "rarity",
                         Component.translatable("rarity.arcane_renaissance." + definition.rarity().getSerializedName()))

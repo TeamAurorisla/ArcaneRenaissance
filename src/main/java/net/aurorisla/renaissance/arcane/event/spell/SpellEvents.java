@@ -1,9 +1,10 @@
 package net.aurorisla.renaissance.arcane.event.spell;
 
+import net.aurorisla.renaissance.arcane.ARConfig;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
-import net.aurorisla.renaissance.arcane.spellbook.SpellbookManager;
 import net.aurorisla.renaissance.arcane.spell.cast.CastingSession;
+import net.aurorisla.renaissance.arcane.spellbook.SpellbookManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -28,6 +29,7 @@ public final class SpellEvents {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            SpellbookManager.grantInitial(player, ARConfig.INITIAL_SPELLS.get());
             SpellbookManager.requestSnapshot(player);
             CastingSession.of(player).clearEffects();
             CastingSession.of(player).resetTurn();

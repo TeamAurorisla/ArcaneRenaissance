@@ -46,8 +46,8 @@ public final class SpellDefinitions {
         return nameKey(id) + ".description";
     }
 
-    public static String schoolNameKey(ResourceLocation id) {
-        return "spell_school." + id.getNamespace() + "." + id.getPath();
+    public static String aspectNameKey(ResourceLocation id) {
+        return "spell_aspect." + id.getNamespace() + "." + id.getPath();
     }
 
     /**
@@ -64,7 +64,7 @@ public final class SpellDefinitions {
     }
 
     /**
-     * Checks school ids, behaviour ids and release compatibility.
+     * Checks aspect ids, behaviour ids and release compatibility.
      */
     public static void validate(HolderLookup.Provider registries) {
         List<Holder.Reference<SpellDefinition>> definitions = registries.lookupOrThrow(ARSpellRegistries.SPELL)
@@ -88,9 +88,9 @@ public final class SpellDefinitions {
 
     private static List<String> problems(SpellDefinition definition) {
         List<String> errors = new ArrayList<>();
-        Registry<SpellSchool> schools = ARSpellRegistries.schools();
-        if (schools == null || !schools.containsKey(definition.school())) {
-            errors.add("school: unknown school id " + definition.school());
+        Registry<SpellAspect> aspects = ARSpellRegistries.aspects();
+        if (aspects == null || !aspects.containsKey(definition.aspect())) {
+            errors.add("aspect: unknown aspect id " + definition.aspect());
         }
         Registry<SpellBehavior> behaviors = ARSpellRegistries.behaviors();
         SpellBehavior behavior = behaviors == null ? null : behaviors.get(definition.behavior());

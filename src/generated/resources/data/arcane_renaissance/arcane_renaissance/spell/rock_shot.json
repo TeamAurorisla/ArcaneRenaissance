@@ -1,10 +1,10 @@
 {
+  "type": "attack",
+  "aspect": "arcane_renaissance:earth",
   "behavior": "arcane_renaissance:rock_shot",
-  "category": "attack",
   "mana_cost": 4.0,
   "rarity": "common",
   "release": {
     "type": "projectile"
-  },
-  "school": "arcane_renaissance:geo"
+  }
 }

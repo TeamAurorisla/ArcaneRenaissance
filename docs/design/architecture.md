@@ -51,7 +51,7 @@
 
 ## 内容定义与资源
 
-- 方块、物品与流派通过游戏注册流程登记。法术定义由数据包注册表在世界加载时读取并同步。Saturn 提供施法使用的目标选择、条件与动作类型，奥法 Java 行为负责法术机制与结算。 [法术数据契约](systems/spell-data.md) · [注册表](https://docs.neoforged.net/docs/1.21.1/concepts/registries/)
+- 方块、物品与法系通过游戏注册流程登记。法术定义由数据包注册表在世界加载时读取并同步。Saturn 提供施法使用的目标选择、条件与动作类型，奥法 Java 行为负责法术机制与结算。 [法术数据契约](systems/spell-data.md) · [注册表](https://docs.neoforged.net/docs/1.21.1/concepts/registries/)
 - 配方使用 `RecipeManager`。法术解锁名单和策略参数由服务端配置提供。物品与标签形式的材料属性有独立的数据来源，由法杖系统负责解释。 [配方](https://docs.neoforged.net/docs/1.21.1/resources/server/recipes/) · [配置与技术约定](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/technicality.md)
 - 手工维护的资产和定义放在 `src/main/resources`，生成资源放在 `src/generated/resources`。语言条目由 DataGen 维护。每个输出路径由一个来源维护。材料资料库提供材料 ID 和设计说明，运行时按明确的物品、标签与结构化配方工作。 [构建配置](../../build.gradle) · [材料维护说明](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/guidelines/document/materials.md)
 

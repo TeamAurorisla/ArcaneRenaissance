@@ -1,11 +1,11 @@
 {
+  "type": "attack",
+  "aspect": "arcane_renaissance:flame",
   "behavior": "arcane_renaissance:ember_eruption",
-  "category": "attack",
   "mana_cost": 8.0,
   "rarity": "epic",
   "release": {
     "type": "summon"
   },
-  "school": "arcane_renaissance:blaze",
   "strength_scale": 0.5
 }

@@ -1,21 +1,21 @@
-# 法术、流派与流派属性
+# 法术、法系与法系属性
 
 本页是奥法新生的法术数据契约，供 R1 定义加载、卷轴引用和 R2 施法接入使用。基线为 Minecraft 1.21.1、NeoForge 21.1.268 和 Saturn 1.21.1 分支的 1.5 API。Saturn 是这一版施法实现的库依赖。 [Saturn 1.21.1 工程配置](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/gradle.properties#L5-L19) · [施法与战斗](spellcasting.md)
 
 | 定义 | 数据来源 | 使用方 |
 | --- | --- | --- |
 | `SpellDefinition` | 奥法数据包注册表，条目 ID 即法术 ID | 卷轴、法术书、施法会话、法术图鉴 |
-| `SpellSchool` | 奥法内置 Java 注册表，条目 ID 即流派 ID | 法术归属、流派亲和、伤害结算、界面 |
-| `SpellEffectType` | 流派机制的设计名称。动作、目标选择等分别登记到 Saturn 对应的类型表 | 法术行为、命中处理和后续战斗事件 |
+| `SpellAspect` | 奥法内置 Java 注册表，条目 ID 即法系 ID | 法术归属、法系亲和、伤害结算、界面 |
+| `SpellEffectType` | 法系机制的设计名称。动作、目标选择等分别登记到 Saturn 对应的类型表 | 法术行为、命中处理和后续战斗事件 |
 
 ## 法术定义 `SpellDefinition`
 
-注册表 ID 为 `arcane_renaissance:spell`。`arcane_renaissance:fireball` 的内置文件路径为 `data/arcane_renaissance/arcane_renaissance/spell/fireball.json`。注册表在世界加载时读取，以同一个定义 `Codec` 同步给客户端。客户端用定义展示名称、图标、流派和稀有度，服务端用自己的定义和玩家状态做校验与结算。卷轴和玩家存档引用法术 ID，精进等级由法术书保存。定义被移除时保留已有 ID，界面显示不可用，恢复定义后可再次解析。 [NeoForge 数据包注册表](https://docs.neoforged.net/docs/1.21.1/concepts/registries/#datapack-registries) · [法术物品](../content/spell-items.md)
+注册表 ID 为 `arcane_renaissance:spell`。`arcane_renaissance:fireball` 的内置文件路径为 `data/arcane_renaissance/arcane_renaissance/spell/fireball.json`。注册表在世界加载时读取，以同一个定义 `Codec` 同步给客户端。客户端用定义展示名称、图标、法系和稀有度，服务端用自己的定义和玩家状态做校验与结算。卷轴和玩家存档引用法术 ID，精进等级由法术书保存。定义被移除时保留已有 ID，界面显示不可用，恢复定义后可再次解析。 [NeoForge 数据包注册表](https://docs.neoforged.net/docs/1.21.1/concepts/registries/#datapack-registries) · [法术物品](../content/spell-items.md)
 
 | JSON 字段 | 类型与约束 |
 | --- | --- |
-| `school` | 必填。`SpellSchool` 注册 ID。 |
-| `category` | 必填。`attack` 攻击、`defense` 防御、`buff` 增益、`summon` 召唤。用于内容分类。 |
+| `aspect` | 必填。`SpellAspect` 注册 ID。 |
+| `type` | 必填。`attack` 攻击、`defense` 防御、`buff` 增益、`summon` 召唤。表示法术用途，释放方式单独由 `release.type` 指定。 |
 | `rarity` | 必填。`common` 普通、`rare` 稀有、`epic` 史诗。 |
 | `visibility` | 默认 `visible`。`obscured` 在解锁前显示未知法术，`hidden` 在解锁前从图鉴隐藏。 |
 | `release` | 必填。初识的释放配置，字段见下表。 |
@@ -29,7 +29,7 @@
 
 ### 释放 `release`
 
-`type` 由奥法解释，决定何时发射或在哪生效。`target_selector` 用于 `homing` 和 `targeted` 的初次实体锁定，直接使用 Saturn `TargetSelector.CODEC`。奥法按释放类型和法术规则确认最终目标，再决定回退。 [Saturn `TargetSelector`](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/data/ability/TargetSelector.java#L21-L29) · [《航迹》释放类型](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/mechanics.md#法术释放类型)
+`release.type` 由奥法解释，决定何时发射或在哪生效。`target_selector` 用于 `homing` 和 `targeted` 的初次实体锁定，直接使用 Saturn `TargetSelector.CODEC`。奥法按释放类型和法术规则确认最终目标，再决定回退。 [Saturn `TargetSelector`](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/data/ability/TargetSelector.java#L21-L29) · [《航迹》释放类型](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/mechanics.md#法术释放类型)
 
 | `type` | 目标与回退 |
 | --- | --- |
@@ -78,46 +78,29 @@ public enum SpellMastery implements StringRepresentable {
 
 法术书按法术 ID 和阶段保存一次性达成记录。升阶时读取已有记录，也可用 Saturn 条件检查玩家的当前状态。曾击败指定敌人、曾在指定地点施法这类要求，由奥法服务端事件记录事实，再供条件查询。强制条件未达成时拒绝升阶，可选条件未达成时使用常规材料表。Java 行为按当前阶段决定伤害、效果参数和新增机制，也可读取已记录的条件达成情况。可选条件的额外分支与升阶后补领规则留在法术成长设计中确定。 [法术成长](spell-progression.md) · [Saturn `EntityCondition`](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/data/condition/EntityCondition.java#L16-L34)
 
-## 流派 `SpellSchool`
+## 法系 `SpellAspect`
 
-注册表 ID 为 `arcane_renaissance:spell_school`。`SpellSchool` 的注册数据只有 `color`，用 24 位 RGB 整数表示。显示名使用 `spell_school.<namespace>.<path>`，由 DataGen 维护中英文译文。首版内置五个流派，均使用 `arcane_renaissance` 命名空间。 [《航迹》流派](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/types-and-schools.md#流派)
+注册表 ID 为 `arcane_renaissance:spell_aspect`。`SpellAspect` 的注册数据只有 `color`，用 24 位 RGB 整数表示。显示名使用 `spell_aspect.<namespace>.<path>`，由 DataGen 维护中英文译文。首版内置五个法系，均使用 `arcane_renaissance` 命名空间。 [《航迹》法系](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/types-and-schools.md#法系)
 
 | 路径 | 中文名 | 英文名 |
 | --- | --- | --- |
-| `blaze` | 炽焰流派 | Blaze School |
-| `frost` | 寒冰流派 | Frost School |
-| `storm` | 风暴流派 | Storm School |
-| `geo` | 磐石流派 | Geo School |
-| `divine` | 神圣流派 | Divine School |
+| `flame` | 炽焰 | Flame |
+| `frost` | 霜寒 | Frost |
+| `tempest` | 风暴 | Tempest |
+| `earth` | 磐石 | Earth |
+| `radiance` | 辉光 | Radiance |
 
-### 流派注册表示例
+### 法系注册
 
-`ARSpellSchools` 建立流派表，再添加炽焰条目。颜色为示例值，模组入口调用 `ARSpellSchools.register(modBus)`。
+`ARSpellRegistries` 在 `NewRegistryEvent` 创建法系表，在 `RegisterEvent` 调用 `ARSpellAspects.register` 写入五个法系。名称遵循[《航迹》标准译名](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/standard-terms.md)。
 
-```java
-public final class ARSpellSchools {
-    private static final DeferredRegister<SpellSchool> SCHOOLS = DeferredRegister.create(
-            ResourceLocation.fromNamespaceAndPath(ArcaneRenaissance.MODID, "spell_school"),
-            ArcaneRenaissance.MODID);
+`ARAttributes` 根据同一份 Java 内置法系清单登记玩家亲和，例如 `arcane_renaissance:affinity.flame`，基础值为 `0`，允许有符号修正。法杖提供实际修正值，施法按 `aspect` 查对应属性。战斗结算也用法系 ID 匹配法系抗性。法系归属可以用于图鉴分组，法术行为明确决定调用哪些法系机制。 [法杖与材料](staff.md) · [《航迹》战斗结算](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/combat-resolution.md)
 
-    public static final Registry<SpellSchool> REGISTRY = SCHOOLS.makeRegistry(builder -> {});
+## 法系属性 `SpellEffectType`
 
-    public static final DeferredHolder<SpellSchool, SpellSchool> BLAZE =
-            SCHOOLS.register("blaze", () -> new SpellSchool(0xFF6A32));
+每个机制由 Java 实现，并通过有明确字段和取值校验的类型来传参。首版沿用 Saturn 的类型登记和 `MapCodec` 分发。每个法系属性按用途实现相应接口，在 `registry` 以奥法命名空间登记其 `MapCodec`。例如灼烧实现 `BiEntityAction`，制导这种选目标机制实现 `TargetSelector`。这样同一种机制可由多个法术调用，也可被 Saturn 动作数据按 ID 引用。法系属性本身采用这些类型条目。 [Saturn `BiEntityAction`](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/data/action/BiEntityAction.java#L16-L33) · [Saturn 目标选择器登记示例](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/registry/content/SaturnTargetSelectors.java#L14-L23)
 
-    public static void register(IEventBus modBus) {
-        SCHOOLS.register(modBus);
-    }
-}
-```
-
-`ARAttributes` 根据同一份 Java 内置流派清单登记玩家亲和，例如 `arcane_renaissance:affinity.blaze`，基础值为 `0`，允许有符号修正。法杖提供实际修正值，施法按 `school` 查对应属性。战斗结算也用流派 ID 匹配流派抗性。流派归属可以用于图鉴分组，法术行为明确决定调用哪些流派机制。 [法杖与材料](staff.md) · [《航迹》战斗结算](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/combat-resolution.md)
-
-## 流派属性 `SpellEffectType`
-
-每个机制由 Java 实现，并通过有明确字段和取值校验的类型来传参。首版沿用 Saturn 的类型登记和 `MapCodec` 分发。每个流派属性按用途实现相应接口，在 `registry` 以奥法命名空间登记其 `MapCodec`。例如灼烧实现 `BiEntityAction`，制导这种选目标机制实现 `TargetSelector`。这样同一种机制可由多个法术调用，也可被 Saturn 动作数据按 ID 引用。流派属性本身采用这些类型条目。 [Saturn `BiEntityAction`](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/data/action/BiEntityAction.java#L16-L33) · [Saturn 目标选择器登记示例](https://github.com/IAFEnvoy/Saturn/blob/07631f0d4b5743a54c13ff5340c0731426560ba8/src/main/java/com/iafenvoy/saturn/registry/content/SaturnTargetSelectors.java#L14-L23)
-
-### 流派属性注册表示例
+### 法系属性注册表示例
 
 `ARSpellEffects` 向 Saturn 的双实体动作表添加 `arcane_renaissance:burn`。模组入口调用 `ARSpellEffects.register(modBus)`。
 
@@ -155,7 +138,7 @@ public static final MapCodec<BurnAction> CODEC = RecordCodecBuilder.mapCodec(ins
 | `arcane_renaissance:burn` 灼烧 | `chance` 为 `[0, 1]`，`duration_ticks` 为正整数。火球爆炸时按精进阶段为范围内合格目标调用灼烧。灼烧实例记录其剩余时间，已有灼烧时取较长持续时间。 |
 | 爆燃 | 法术可通过动作施加爆燃。目标身上的剩余时间和层数由运行时状态保存，由奥法的后续炽焰伤害流程处理叠层和引爆。具体数值随爆燃实现确定。 |
 
-`SpellBehavior` 是奥法的 Java 接口，登记在 `arcane_renaissance:spell_behavior`。行为定义法术自己的时序与精进效果，持有或构造单次调用的结构化参数，再调用 Saturn 动作、选择器或奥法战斗入口。释放方式只从 `release.type` 读取。法术伤害经奥法战斗结算，以便统一应用流派、法术强度及抗性。 [《航迹》炽焰属性](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/school-attributes/炽焰流派.md)
+`SpellBehavior` 是奥法的 Java 接口，登记在 `arcane_renaissance:spell_behavior`。行为定义法术自己的时序与精进效果，持有或构造单次调用的结构化参数，再调用 Saturn 动作、选择器或奥法战斗入口。释放方式只从 `release.type` 读取。法术伤害经奥法战斗结算，以便统一应用法系、法术强度及抗性。 [《航迹》炽焰属性](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/school-attributes/炽焰系.md)
 
 ## 法术行为的实现建议
 
@@ -165,12 +148,12 @@ public static final MapCodec<BurnAction> CODEC = RecordCodecBuilder.mapCodec(ins
 
 ## 火球术样本
 
-这个 JSON 用于验收初识阶段。射线距离 `12` 是样本参数。火球的伤害和灼烧概率由 `arcane_renaissance:fireball` 行为按阶段提供。完整精进数据随材料条目补齐。 [火球术设计](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/spells/炽焰流派/火球术.md)
+这个 JSON 用于验收初识阶段。射线距离 `12` 是样本参数。火球的伤害和灼烧概率由 `arcane_renaissance:fireball` 行为按阶段提供。完整精进数据随材料条目补齐。 [火球术设计](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/spells/炽焰/火球术.md)
 
 ```json
 {
-  "school": "arcane_renaissance:blaze",
-  "category": "attack",
+  "aspect": "arcane_renaissance:flame",
+  "type": "attack",
   "rarity": "common",
   "release": {
     "type": "homing",
@@ -202,8 +185,8 @@ public static final MapCodec<BurnAction> CODEC = RecordCodecBuilder.mapCodec(ins
 
 ## 实现交接与验收
 
-法术数据范围通过设计 Gate，交给 R1 定义加载和 R2 样本施法实施。R1 校验必填字段、流派与行为 ID、Saturn 类型 ID、数值范围、精进阶段连续性和释放兼容性，报错应指出法术 ID 与出错字段。用两个条目验证世界加载、卷轴引用、缺失定义和独立服同步，覆盖只写 `type` 的范围释放配置。R2 用火球验证跟踪、无目标回退、付费失败保留候选、成功只更新一次、落空与命中分流，以及命中时的灼烧参数。Saturn 1.21.1 的源码接口已核对，依赖接线与实机结果由实现验收记录。
+法术数据范围通过设计 Gate，交给 R1 定义加载和 R2 样本施法实施。R1 校验必填字段、法系与行为 ID、Saturn 类型 ID、数值范围、精进阶段连续性和释放兼容性，报错应指出法术 ID 与出错字段。用两个条目验证世界加载、卷轴引用、缺失定义和独立服同步，覆盖只写 `type` 的范围释放配置。R2 用火球验证跟踪、无目标回退、付费失败保留候选、成功只更新一次、落空与命中分流，以及命中时的灼烧参数。Saturn 1.21.1 的源码接口已核对，依赖接线与实机结果由实现验收记录。
 
 ## 实现状态
 
-R1 数据层已实现：`arcane_renaissance:spell` 数据包注册表、`spell_school` 与 `spell_behavior` 内置注册表、五个流派与五个亲和属性、`arcane_renaissance:burn` 动作、两个样本条目和加载校验。字段、阶段继承与校验规则按本页执行；行为执行随 R2 施法会话。代码位置、样本与验证记录见[法术数据实现报告](../../implementation/spell-data.md)。
+R1 数据层已实现：`arcane_renaissance:spell` 数据包注册表、`spell_aspect` 与 `spell_behavior` 内置注册表、五个法系与五个亲和属性、`arcane_renaissance:burn` 动作、两个样本条目和加载校验。字段、阶段继承与校验规则按本页执行；行为执行随 R2 施法会话。代码位置、样本与验证记录见[法术数据实现报告](../../implementation/spell-data.md)。

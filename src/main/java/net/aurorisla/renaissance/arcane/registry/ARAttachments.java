@@ -38,6 +38,11 @@ public final class ARAttachments {
             ATTACHMENTS.register("card_cooldowns", () -> AttachmentType.builder(() -> Map.<ResourceLocation, Long>of())
                     .serialize(Codec.unboundedMap(ResourceLocation.CODEC, Codec.LONG)).copyOnDeath().build());
 
+    public static final Supplier<AttachmentType<Map<ResourceLocation, Integer>>> SPELL_CASTS =
+            ATTACHMENTS.register("spell_casts", () -> AttachmentType.builder(() -> Map.<ResourceLocation, Integer>of())
+                    .serialize(Codec.unboundedMap(ResourceLocation.CODEC, Codec.intRange(0, Integer.MAX_VALUE)))
+                    .copyOnDeath().build());
+
     // Per-player runtime state, deliberately excluded from saves.
     public static final Supplier<AttachmentType<CastingSession>> CASTING = ATTACHMENTS.register("casting",
             () -> AttachmentType.builder(CastingSession::new).build());

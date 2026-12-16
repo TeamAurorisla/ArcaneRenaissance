@@ -83,9 +83,21 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
     }
 
     /**
-     * Spell, school, rarity, scroll and affinity keys owned by the spell data contract.
+     * Spell, aspect, rarity, scroll and affinity keys owned by the spell data contract.
      */
     private void addSpellTranslations() {
+        this.addPair("stat.arcane_renaissance.spells_cast", "Spells Cast", "法术释放次数");
+        this.addPair("stat.arcane_renaissance.spells_mastered", "Spell Mastery Upgrades", "法术精进次数");
+        this.addPair("commands.arcane_renaissance.stats.total", "Spells cast: %s", "法术累计释放 %s 次");
+        this.addPair("casting.arcane_renaissance.failed", "Spell execution failed", "法术执行失败");
+        this.addPair("attribute.name.arcane_renaissance.magic_modifier", "Magic Modifier", "魔力修正");
+        this.addPair("attribute.name.arcane_renaissance.magic_efficiency", "Magic Efficiency", "魔导效能");
+        this.addPair("attribute.name.arcane_renaissance.spell_resistance", "Spell Resistance", "通用法术抗性");
+        this.addPair("attribute.name.arcane_renaissance.resistance.flame", "Flame Resistance", "炽焰抗性");
+        this.addPair("attribute.name.arcane_renaissance.resistance.frost", "Frost Resistance", "霜寒抗性");
+        this.addPair("attribute.name.arcane_renaissance.resistance.tempest", "Tempest Resistance", "风暴抗性");
+        this.addPair("attribute.name.arcane_renaissance.resistance.earth", "Earth Resistance", "磐石抗性");
+        this.addPair("attribute.name.arcane_renaissance.resistance.radiance", "Radiance Resistance", "辉光抗性");
         this.addPair("attribute.name.arcane_renaissance.spell_strength", "Spell Strength", "法术强度");
         this.addPair("death.attack.arcane_renaissance.spell", "%1$s was slain by %2$s's spell", "%1$s 被 %2$s 的法术击杀了");
         this.addPair("death.attack.arcane_renaissance.spell.item", "%1$s was slain by %2$s using %3$s", "%1$s 被 %2$s 使用 %3$s 击杀了");
@@ -143,25 +155,25 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         this.addPair("casting.arcane_renaissance.success", "Cast %s", "已释放 %s");
         this.addPair("spell.arcane_renaissance.fireball", "Fireball", "火球术");
         this.addPair("spell.arcane_renaissance.fireball.description",
-                "Hurls a small ball of blaze that burns the target it hits.",
+                "Hurls a fireball that sets the target ablaze.",
                 "掷出一团炽焰，灼烧命中的目标。");
         this.addPair("spell.arcane_renaissance.frost_shard", "Frost Shard", "冰刺");
         this.addPair("spell.arcane_renaissance.frost_shard.description",
                 "Launch a shard that slows its target.",
                 "发射冰刺，减缓命中目标的移动。");
-        this.addPair("spell_school.arcane_renaissance.blaze", "Blaze School", "炽焰流派");
-        this.addPair("spell_school.arcane_renaissance.frost", "Frost School", "寒冰流派");
-        this.addPair("spell_school.arcane_renaissance.storm", "Storm School", "风暴流派");
-        this.addPair("spell_school.arcane_renaissance.geo", "Geo School", "磐石流派");
-        this.addPair("spell_school.arcane_renaissance.divine", "Divine School", "神圣流派");
+        this.addPair("spell_aspect.arcane_renaissance.flame", "Flame", "炽焰");
+        this.addPair("spell_aspect.arcane_renaissance.frost", "Frost", "霜寒");
+        this.addPair("spell_aspect.arcane_renaissance.tempest", "Tempest", "风暴");
+        this.addPair("spell_aspect.arcane_renaissance.earth", "Earth", "磐石");
+        this.addPair("spell_aspect.arcane_renaissance.radiance", "Radiance", "辉光");
         this.addPair("rarity.arcane_renaissance.common", "Common", "普通");
         this.addPair("rarity.arcane_renaissance.rare", "Rare", "稀有");
         this.addPair("rarity.arcane_renaissance.epic", "Epic", "史诗");
-        this.addPair("attribute.name.arcane_renaissance.affinity.blaze", "Blaze Affinity", "炽焰亲和");
-        this.addPair("attribute.name.arcane_renaissance.affinity.frost", "Frost Affinity", "寒冰亲和");
-        this.addPair("attribute.name.arcane_renaissance.affinity.storm", "Storm Affinity", "风暴亲和");
-        this.addPair("attribute.name.arcane_renaissance.affinity.geo", "Geo Affinity", "磐石亲和");
-        this.addPair("attribute.name.arcane_renaissance.affinity.divine", "Divine Affinity", "神圣亲和");
+        this.addPair("attribute.name.arcane_renaissance.affinity.flame", "Flame Affinity", "炽焰亲和");
+        this.addPair("attribute.name.arcane_renaissance.affinity.frost", "Frost Affinity", "霜寒亲和");
+        this.addPair("attribute.name.arcane_renaissance.affinity.tempest", "Tempest Affinity", "风暴亲和");
+        this.addPair("attribute.name.arcane_renaissance.affinity.earth", "Earth Affinity", "磐石亲和");
+        this.addPair("attribute.name.arcane_renaissance.affinity.radiance", "Radiance Affinity", "辉光亲和");
         this.addPair(ARItems.DEMONSTRATION_SCROLL.get().getDescriptionId(), "Demonstration Scroll", "演示卷轴");
         this.addPair("item.arcane_renaissance.demonstration_scroll.named", "Demonstration Scroll · %s", "演示卷轴 · %s");
         this.addPair("item.arcane_renaissance.demonstration_scroll.hint",
@@ -175,7 +187,7 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         this.addPair("item.arcane_renaissance.spell_scroll.known", "You already know this spell.",
                 "你已经掌握这个法术。");
         this.addPair("item.arcane_renaissance.spell_scroll.learned", "Learned %s.", "已掌握 %s。");
-        this.addPair("item.arcane_renaissance.spell_scroll.school", "School: %s", "流派：%s");
+        this.addPair("item.arcane_renaissance.spell_scroll.aspect", "Aspect: %s", "法系：%s");
         this.addPair("item.arcane_renaissance.spell_scroll.rarity", "Rarity: %s", "稀有度：%s");
         this.addPair("item.arcane_renaissance.spell_scroll.mana", "Mana Cost: %s", "魔力消耗：%s");
     }

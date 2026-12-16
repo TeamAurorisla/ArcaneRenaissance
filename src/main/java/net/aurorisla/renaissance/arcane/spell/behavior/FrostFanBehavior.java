@@ -30,7 +30,7 @@ public final class FrostFanBehavior implements SpellBehavior {
     }
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
+    public boolean release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
         var world = player.serverLevel();
         var formula = FormulaContext.of(player);
         for (int degrees = -35; degrees <= 35; degrees += 5) {
@@ -47,5 +47,6 @@ public final class FrostFanBehavior implements SpellBehavior {
                     world.sendParticles(ParticleTypes.SNOWFLAKE, entity.getX(), entity.getY(0.5), entity.getZ(),
                             24, 0.4, 0.5, 0.4, 0.04);
                 });
+        return true;
     }
 }

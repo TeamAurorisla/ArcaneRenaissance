@@ -1,6 +1,7 @@
 {
+  "type": "attack",
+  "aspect": "arcane_renaissance:flame",
   "behavior": "arcane_renaissance:fireball",
-  "category": "attack",
   "mana_cost": 6.0,
   "mastery": {
     "adept": {
@@ -38,6 +39,5 @@
       }
     }
   },
-  "school": "arcane_renaissance:blaze",
   "strength_scale": 0.5
 }

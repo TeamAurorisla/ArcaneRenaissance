@@ -16,8 +16,8 @@ public final class FireballBehavior implements SpellBehavior {
     private static final Set<SpellReleaseType> RELEASES = Set.of(SpellReleaseType.PROJECTILE, SpellReleaseType.HOMING);
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
-        SpellProjectile.launch(player, target, SpellProjectile.Kind.FIRE, cast.magical(cast.parameters().stage().isBaseStage() ? 5 : 6));
+    public boolean release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
+        return SpellProjectile.launch(player, target, SpellProjectile.Kind.FIRE, cast.magical(cast.parameters().stage().isBaseStage() ? 5 : 6));
     }
 
     @Override

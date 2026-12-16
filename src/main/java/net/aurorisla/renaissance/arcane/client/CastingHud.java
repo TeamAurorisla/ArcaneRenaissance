@@ -8,6 +8,7 @@ import net.aurorisla.renaissance.arcane.registry.ARItems;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.aurorisla.renaissance.arcane.spell.SpellRarity;
 import net.aurorisla.renaissance.arcane.spell.cast.CastingSession;
+import net.aurorisla.renaissance.arcane.spell.cast.SpellCastContext;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -61,7 +62,7 @@ public final class CastingHud {
         } else if (event.isUseItem()) {
             if (!held && !submitted && view != null && event.getHand() == InteractionHand.MAIN_HAND) {
                 held = true;
-                choosing = !view.deal().cards().isEmpty();
+                choosing = !view.hand().cards().isEmpty();
                 send(CastIntent.START);
             }
         } else {
@@ -75,7 +76,7 @@ public final class CastingHud {
     public static void scroll(InputEvent.MouseScrollingEvent event) {
         if (choosing && view != null && event.getScrollDeltaY() != 0) {
             int direction = event.getScrollDeltaY() > 0 ? -1 : 1;
-            selected = Math.floorMod(selected + direction, view.deal().cards().size());
+            selected = Math.floorMod(selected + direction, view.hand().cards().size());
             event.setCanceled(true);
         }
     }
@@ -122,14 +123,14 @@ public final class CastingHud {
         int top = graphics.guiHeight() - (open ? 112 : 98);
         graphics.drawCenteredString(mc.font, Component.translatable("casting.arcane_renaissance.points",
                 view.momentum(), Momentum.MAX), center, top - 29, 0xFFDB89);
-        var cards = view.deal().cards();
+        var cards = view.hand().cards();
         if (cards.isEmpty()) {
             graphics.drawCenteredString(mc.font, Component.translatable("casting.arcane_renaissance.empty"),
                     center, top, 0xFAD9AD);
             return;
         }
         int left = center - width * 2;
-        if (view.deal().preview().isPresent()) {
+        if (view.hand().previewSlot().isPresent()) {
             left = Math.min(left, graphics.guiWidth() - 5 * width - 10);
         }
         for (int i = 0; i < 4; i++) {
@@ -148,16 +149,16 @@ public final class CastingHud {
                 }
                 label(graphics, id, x, top + 5, width);
                 String cost = ClientSpellbookState.current().resolve(mc.player.registryAccess(), id)
-                        .map(params -> ManaText.formatAmount(params.manaCost())).orElse("?");
+                        .map(params -> ManaText.formatAmount(SpellCastContext.manaCost(mc.player, params.manaCost()))).orElse("?");
                 graphics.drawCenteredString(mc.font, cost, x + width / 2, top + 15, 0x8CE6FF);
             }
         }
-        if (view.deal().preview().isPresent()) {
+        if (view.hand().previewSlot().isPresent()) {
             int x = left + width * 4 + 6;
             graphics.fill(x, top + 2, x + width - 2, top + 25, 0xAB182129);
             graphics.drawCenteredString(mc.font, Component.translatable("casting.arcane_renaissance.next"),
                     x + width / 2, top + 5, 0xABB9CC);
-            label(graphics, view.deal().preview().get(), x, top + 15, width);
+            label(graphics, view.hand().previewSlot().get(), x, top + 15, width);
         }
         int ticks = view.startedAt() < 0 ? 0 : (int) Math.clamp(mc.level.getGameTime() - view.startedAt(),
                 0L, (long) CastingSession.CHANT_TICKS);
