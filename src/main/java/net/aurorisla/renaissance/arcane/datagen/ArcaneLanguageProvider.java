@@ -86,14 +86,42 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
      * Spell, school, rarity, scroll and affinity keys owned by the spell data contract.
      */
     private void addSpellTranslations() {
+        this.addPair("entity.arcane_renaissance.stone_guardian", "Stone Guardian", "岩石守卫");
+        this.addPair("entity.arcane_renaissance.spell_projectile", "Spell Projectile", "法术投射物");
+        this.addPair(ARItems.CASTING_FOCUS.get().getDescriptionId(), "Casting Focus (Debug)", "施法测试器");
+        this.addPair("spell.arcane_renaissance.flame_wave", "Flame Wave", "烈焰冲击");
+        this.addPair("spell.arcane_renaissance.flame_wave.description", "Scorch nearby foes.", "灼烧附近的敌人。");
+        this.addPair("spell.arcane_renaissance.frost_armor", "Frost Armor", "冰霜护甲");
+        this.addPair("spell.arcane_renaissance.frost_armor.description", "Gain temporary resistance.", "短暂获得抗性提升。");
+        this.addPair("spell.arcane_renaissance.lightning", "Lightning", "落雷术");
+        this.addPair("spell.arcane_renaissance.lightning.description", "Strike a target or the ground beneath your aim.", "雷击目标或瞄准的位置。");
+        this.addPair("spell.arcane_renaissance.gale", "Gale", "疾风术");
+        this.addPair("spell.arcane_renaissance.gale.description", "Move faster for a short time.", "短暂提高移动速度。");
+        this.addPair("spell.arcane_renaissance.rock_shot", "Rock Shot", "岩弹");
+        this.addPair("spell.arcane_renaissance.rock_shot.description", "Knock back the first target hit.", "击退命中的目标。");
+        this.addPair("spell.arcane_renaissance.stone_guardian", "Stone Guardian", "岩石守卫");
+        this.addPair("spell.arcane_renaissance.stone_guardian.description", "Summon a temporary guardian on open ground.", "在空旷的地面召唤临时守卫。");
+        this.addPair("spell.arcane_renaissance.heal", "Heal", "治愈术");
+        this.addPair("spell.arcane_renaissance.heal.description", "Restore health.", "恢复自身生命。");
+        this.addPair("spell.arcane_renaissance.sanctuary", "Sanctuary", "圣光领域");
+        this.addPair("spell.arcane_renaissance.sanctuary.description", "Shield yourself and nearby allies.", "保护自身与附近友方。");
+        this.addPair("casting.arcane_renaissance.empty", "No usable spells in the current group", "当前法术组没有可用法术");
+        this.addPair("casting.arcane_renaissance.aim", "No valid target or location", "没有有效目标或位置");
+        this.addPair("casting.arcane_renaissance.mana", "Cannot pay mana", "魔力不足或处于超载中");
+        this.addPair("casting.arcane_renaissance.cancel", "Cast cancelled", "已取消施法");
+        this.addPair("casting.arcane_renaissance.ready", "Release to cast", "松开确认");
+        this.addPair("casting.arcane_renaissance.waiting", "Confirmed", "已确认");
+        this.addPair("casting.arcane_renaissance.next", "Next", "下一张");
+        this.addPair("casting.arcane_renaissance.idle", "Hold use to cast", "按住右键吟唱");
+        this.addPair("casting.arcane_renaissance.success", "Cast %s", "已释放 %s");
         this.addPair("spell.arcane_renaissance.fireball", "Fireball", "火球术");
         this.addPair("spell.arcane_renaissance.fireball.description",
                 "Hurls a small ball of blaze that burns the target it hits.",
                 "掷出一团炽焰，灼烧命中的目标。");
-        this.addPair("spell.arcane_renaissance.frost_shard", "Frost Shard", "寒霜碎片");
+        this.addPair("spell.arcane_renaissance.frost_shard", "Frost Shard", "冰刺");
         this.addPair("spell.arcane_renaissance.frost_shard.description",
-                "R1 sample spell used to verify loading, scrolls and the synced spellbook.",
-                "用于验证定义加载、卷轴与法术书同步的 R1 样本法术。");
+                "Launch a shard that slows its target.",
+                "发射冰刺，减缓命中目标的移动。");
         this.addPair("spell_school.arcane_renaissance.blaze", "Blaze School", "炽焰流派");
         this.addPair("spell_school.arcane_renaissance.frost", "Frost School", "寒冰流派");
         this.addPair("spell_school.arcane_renaissance.storm", "Storm School", "风暴流派");

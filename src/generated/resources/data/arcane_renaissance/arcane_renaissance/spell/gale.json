@@ -1,0 +1,10 @@
+{
+  "behavior": "arcane_renaissance:gale",
+  "category": "buff",
+  "mana_cost": 3.0,
+  "rarity": "common",
+  "release": {
+    "type": "self"
+  },
+  "school": "arcane_renaissance:storm"
+}

@@ -23,7 +23,7 @@ public final class ArcaneCommands {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> root() {
-        return Commands.literal("arcane").then(Commands.literal("mana")
+        return Commands.literal("arcane").then(CastingCommands.root()).then(Commands.literal("mana")
                 .executes(ctx -> query(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                 .then(Commands.literal("get")
                         .executes(ctx -> query(ctx.getSource(), ctx.getSource().getPlayerOrException()))

@@ -1,0 +1,10 @@
+{
+  "behavior": "arcane_renaissance:sanctuary",
+  "category": "defense",
+  "mana_cost": 6.0,
+  "rarity": "rare",
+  "release": {
+    "type": "area"
+  },
+  "school": "arcane_renaissance:divine"
+}

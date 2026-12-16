@@ -3,6 +3,7 @@ package net.aurorisla.renaissance.arcane.event.spell;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookManager;
+import net.aurorisla.renaissance.arcane.spell.cast.CastingSession;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,6 +21,7 @@ public final class SpellEvents {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (event.getEntity() instanceof ServerPlayer player && player.isAlive()) {
             SpellbookManager.tick(player);
+            CastingSession.of(player).tick(player);
         }
     }
 
@@ -27,6 +29,7 @@ public final class SpellEvents {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SpellbookManager.requestSnapshot(player);
+            CastingSession.of(player).resetTurn();
         }
     }
 
@@ -42,6 +45,7 @@ public final class SpellEvents {
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SpellbookManager.requestSnapshot(player);
+            CastingSession.of(player).resetTurn();
         }
     }
 
@@ -49,6 +53,7 @@ public final class SpellEvents {
     public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SpellbookManager.requestSnapshot(player);
+            CastingSession.of(player).resetTurn();
         }
     }
 

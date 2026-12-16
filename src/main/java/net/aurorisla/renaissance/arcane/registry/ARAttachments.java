@@ -1,6 +1,7 @@
 package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
+import net.aurorisla.renaissance.arcane.spell.cast.CastingSession;
 import net.aurorisla.renaissance.arcane.mana.ManaData;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookData;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +26,10 @@ public final class ARAttachments {
             () -> AttachmentType.builder(holder -> new SpellbookData())
                     .serialize(SpellbookData.CODEC)
                     .build());
+
+    // Per-player runtime state, deliberately excluded from saves.
+    public static final Supplier<AttachmentType<CastingSession>> CASTING = ATTACHMENTS.register("casting",
+            () -> AttachmentType.builder(CastingSession::new).build());
 
     private ARAttachments() {
     }

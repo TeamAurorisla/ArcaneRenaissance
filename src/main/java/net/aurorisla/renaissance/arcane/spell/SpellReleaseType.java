@@ -24,6 +24,14 @@ public enum SpellReleaseType implements StringRepresentable {
         return this.id;
     }
 
+    public SpellReleaseType fallback() {
+        return switch (this) {
+            case HOMING -> PROJECTILE;
+            case TARGETED -> SUMMON;
+            default -> this;
+        };
+    }
+
     public boolean requiresTargetSelector() {
         return this == HOMING || this == TARGETED;
     }

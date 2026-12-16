@@ -13,6 +13,7 @@ public class ArcaneRenaissance {
         ARAttachments.register(modBus);
         ARBlocks.register(modBus);
         ARItems.register(modBus);
+        ARSpellEntities.register(modBus);
         ARDataComponents.register(modBus);
         ARCreativeTabs.register(modBus);
         ARBlockEntities.register(modBus);

@@ -99,12 +99,12 @@ public final class SpellDefinitions {
             return errors;
         }
         if (!behavior.supports(definition.release().type())) {
-            errors.add("release: unsupported type " + definition.release().type());
+            errors.add("release: unsupported type or fallback for " + definition.release().type());
         }
         definition.mastery().forEach((stage, entry) -> entry.release()
                 .filter(release -> !behavior.supports(release.type()))
                 .ifPresent(release -> errors.add("mastery." + stage.getSerializedName()
-                        + ".release: unsupported type " + release.type())));
+                        + ".release: unsupported type or fallback for " + release.type())));
         return errors;
     }
 }

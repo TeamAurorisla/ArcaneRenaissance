@@ -1,15 +1,24 @@
 package net.aurorisla.renaissance.arcane.spell.behavior;
 
 import net.aurorisla.renaissance.arcane.spell.SpellBehavior;
+import net.aurorisla.renaissance.arcane.spell.SpellParameters;
 import net.aurorisla.renaissance.arcane.spell.SpellReleaseType;
+import net.aurorisla.renaissance.arcane.spell.cast.SpellTargeting;
+import net.aurorisla.renaissance.arcane.spell.entity.SpellProjectile;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Set;
 
 /**
- * Blaze fireball. Execution lands with the casting session; R1 only declares its release contract.
+ * Fireball projectile behaviour.
  */
 public final class FireballBehavior implements SpellBehavior {
     private static final Set<SpellReleaseType> RELEASES = Set.of(SpellReleaseType.PROJECTILE, SpellReleaseType.HOMING);
+
+    @Override
+    public void release(ServerPlayer player, SpellTargeting target, SpellParameters parameters) {
+        SpellProjectile.launch(player, target, SpellProjectile.Kind.FIRE, parameters.stage().isBaseStage() ? 5 : 6);
+    }
 
     @Override
     public Set<SpellReleaseType> supportedReleaseTypes() {

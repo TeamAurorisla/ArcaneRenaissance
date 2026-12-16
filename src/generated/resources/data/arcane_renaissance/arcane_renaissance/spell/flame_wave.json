@@ -1,0 +1,10 @@
+{
+  "behavior": "arcane_renaissance:flame_wave",
+  "category": "attack",
+  "mana_cost": 5.0,
+  "rarity": "common",
+  "release": {
+    "type": "area"
+  },
+  "school": "arcane_renaissance:blaze"
+}

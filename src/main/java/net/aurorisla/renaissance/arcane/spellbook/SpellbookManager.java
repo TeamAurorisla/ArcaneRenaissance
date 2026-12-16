@@ -68,6 +68,32 @@ public final class SpellbookManager {
         return true;
     }
 
+    public static boolean selectGroup(ServerPlayer player, int index) {
+        var book = snapshot(player);
+        if (index < 0 || index >= book.groups().size()) {
+            return false;
+        }
+        if (index != book.currentGroup()) {
+            player.getData(ARAttachments.SPELLBOOK).replace(new SpellbookSnapshot(book.unlocks(), book.groups(), index));
+        }
+        return true;
+    }
+
+    public static void clearForDebug(ServerPlayer player) {
+        player.getData(ARAttachments.SPELLBOOK).replace(SpellbookSnapshot.EMPTY);
+    }
+
+    public static boolean setDebugStage(ServerPlayer player, ResourceLocation id, SpellMastery stage) {
+        var book = snapshot(player);
+        if (!book.unlocked(id) || SpellDefinitions.get(player.registryAccess(), id).isEmpty()) {
+            return false;
+        }
+        var unlocks = new HashMap<>(book.unlocks());
+        unlocks.put(id, stage);
+        player.getData(ARAttachments.SPELLBOOK).replace(new SpellbookSnapshot(unlocks, book.groups(), book.currentGroup()));
+        return true;
+    }
+
     public static void tick(ServerPlayer player) {
         SpellbookData data = player.getData(ARAttachments.SPELLBOOK);
         if (data.needsSync()) {

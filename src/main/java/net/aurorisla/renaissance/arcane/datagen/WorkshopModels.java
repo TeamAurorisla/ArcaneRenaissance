@@ -28,6 +28,8 @@ public final class WorkshopModels extends BlockStateProvider {
         this.imbuer();
         this.itemModels().singleTexture(ARItems.SCARLET_FLOSS.getId().getPath(),
                 this.mcLoc("item/generated"), "layer0", this.mcLoc("item/redstone"));
+        this.itemModels().singleTexture(ARItems.CASTING_FOCUS.getId().getPath(),
+                this.mcLoc("item/generated"), "layer0", this.mcLoc("item/echo_shard"));
         this.itemModels().singleTexture(ARItems.SPELL_SCROLL.getId().getPath(),
                 this.mcLoc("item/generated"), "layer0", this.mcLoc("item/paper"));
     }

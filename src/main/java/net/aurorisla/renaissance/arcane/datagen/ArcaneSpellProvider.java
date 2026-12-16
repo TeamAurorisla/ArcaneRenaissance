@@ -17,6 +17,7 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
@@ -49,6 +50,22 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
     private static void bootstrap(BootstrapContext<SpellDefinition> context) {
         context.register(FIREBALL, fireball());
         context.register(FROST_SHARD, frostShard());
+        sample(context, "flame_wave", ARSpellSchools.BLAZE, SpellCategory.ATTACK,
+                SpellReleaseType.AREA, 5);
+        sample(context, "frost_armor", ARSpellSchools.FROST, SpellCategory.DEFENSE,
+                SpellReleaseType.SELF, 4);
+        sample(context, "lightning", ARSpellSchools.STORM, SpellCategory.ATTACK,
+                SpellReleaseType.TARGETED, 7);
+        sample(context, "gale", ARSpellSchools.STORM, SpellCategory.BUFF,
+                SpellReleaseType.SELF, 3);
+        sample(context, "rock_shot", ARSpellSchools.GEO, SpellCategory.ATTACK,
+                SpellReleaseType.PROJECTILE, 4);
+        sample(context, "stone_guardian", ARSpellSchools.GEO, SpellCategory.SUMMON,
+                SpellReleaseType.SUMMON, 8);
+        sample(context, "heal", ARSpellSchools.DIVINE, SpellCategory.BUFF,
+                SpellReleaseType.SELF, 5);
+        sample(context, "sanctuary", ARSpellSchools.DIVINE, SpellCategory.DEFENSE,
+                SpellReleaseType.AREA, 6);
     }
 
     /**
@@ -75,6 +92,18 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
         return new SpellDefinition(ARSpellSchools.FROST, SpellCategory.ATTACK, SpellRarity.COMMON,
                 SpellVisibility.VISIBLE, SpellRelease.of(SpellReleaseType.PROJECTILE), 4.0, 0.3,
                 ARSpellBehaviors.FROST_SHARD, Map.of());
+    }
+
+    private static void sample(BootstrapContext<SpellDefinition> context, String name,
+                               ResourceLocation school, SpellCategory category,
+                               SpellReleaseType type, double cost) {
+        SpellRelease release = type.requiresTargetSelector()
+                ? SpellRelease.targeted(type, new RayTargetSelector(new Constant(12), new Constant(0), false, 1,
+                        TargetOrder.NEAREST))
+                : SpellRelease.of(type);
+        context.register(key(name), new SpellDefinition(school, category,
+                cost >= 6 ? SpellRarity.RARE : SpellRarity.COMMON, SpellVisibility.VISIBLE,
+                release, cost, 0, ARSpellRegistries.id(name), Map.of()));
     }
 
     private static ResourceKey<SpellDefinition> key(String path) {

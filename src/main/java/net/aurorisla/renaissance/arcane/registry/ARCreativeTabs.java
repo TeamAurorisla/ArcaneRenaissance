@@ -24,9 +24,12 @@ public final class ARCreativeTabs {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SPELLS = TABS.register("spells", id ->
             tab(id, Items.ENCHANTED_BOOK::getDefaultInstance, CreativeModeTabs.SPAWN_EGGS.location())
-                    .displayItems((parameters, output) -> SpellDefinitions.all(parameters.holders())
-                            .sorted(Comparator.comparing(holder -> holder.key().location()))
-                            .forEach(holder -> output.accept(SpellScrollItem.create(holder.key().location()))))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ARItems.CASTING_FOCUS.get());
+                        SpellDefinitions.all(parameters.holders())
+                                .sorted(Comparator.comparing(holder -> holder.key().location()))
+                                .forEach(holder -> output.accept(SpellScrollItem.create(holder.key().location())));
+                    })
                     .build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MATERIALS = TABS.register("materials", id ->

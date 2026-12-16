@@ -53,7 +53,7 @@ Saturn 提供目标选择器、实体条件和双实体动作。魔力显示另�
 | 结构 | `unlocks` 为法术 ID 到 `SpellMastery` 的映射；每个法术组固定 8 槽；最多 64 组 |
 | 读取 | `SpellbookManager.snapshot` 返回不可变快照，供同步与后续界面使用 |
 | 写入 | `unlock` 为统一解锁入口，已掌握时返回 `false` 且不重复写入 |
-| 同步 | `arcane_renaissance:spellbook_state` S2C，只发给本人；通道版本为 `r1-4`，两端需同时更新 |
+| 同步 | `arcane_renaissance:spellbook_state` S2C，只发给本人；R1 通道为 `r1-4`，施法原型升至 `r2-1`，两端需同时更新 |
 | 时机 | 写入时替换不可变快照，玩家刻结束时仅发送待同步的快照。登录、复活、换维度请求重发 |
 | 死亡 | 死亡克隆时复制解锁、法术组与当前组。R1 契约把死亡规则列为待确认项，这里先按保留处理 |
 

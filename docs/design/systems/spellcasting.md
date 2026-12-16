@@ -2,6 +2,10 @@
 
 本页沿用《航迹》的法术组、候选和施法成立规则，记录服务端执行边界。 [法术机制](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/mechanics.md) · [施法与伤害结算](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/design/magic/mechanics/combat-resolution.md)
 
+## R2.1 基础施法原型
+
+当前使用[施法测试器](../../implementation/casting.md)验证吟唱、目标、魔力支付、候选补位与效果。法杖、魔弹、积势、正式战斗状态与命中返还留待后续。测试器不附带属性修正，涌态优先，稳态其次，最后尝试超载。输入方式及数值均为原型。
+
 ## 定义与会话
 
 - **法术定义**、流派与流派属性遵循[法术数据契约](spell-data.md)。奥法负责释放与施法成立，Saturn 提供目标选择、条件和动作接口。

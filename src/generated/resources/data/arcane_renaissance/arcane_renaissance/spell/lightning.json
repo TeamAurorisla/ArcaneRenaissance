@@ -1,0 +1,22 @@
+{
+  "behavior": "arcane_renaissance:lightning",
+  "category": "attack",
+  "mana_cost": 7.0,
+  "rarity": "rare",
+  "release": {
+    "type": "targeted",
+    "target_selector": {
+      "type": "saturn:ray",
+      "length": {
+        "type": "saturn:constant",
+        "value": 12.0
+      },
+      "limit": 1,
+      "radius": {
+        "type": "saturn:constant",
+        "value": 0.0
+      }
+    }
+  },
+  "school": "arcane_renaissance:storm"
+}
