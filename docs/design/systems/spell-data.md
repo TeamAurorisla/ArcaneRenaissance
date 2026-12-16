@@ -156,6 +156,12 @@ public static final MapCodec<BurnAction> CODEC = RecordCodecBuilder.mapCodec(ins
 
 `SpellBehavior` 是奥法的 Java 接口，登记在 `arcane_renaissance:spell_behavior`。行为定义法术自己的时序与精进效果，持有或构造单次调用的结构化参数，再调用 Saturn 动作、选择器或奥法战斗入口。释放方式只从 `release.type` 读取。法术伤害经奥法战斗结算，以便统一应用流派、法术强度及抗性。 [《航迹》炽焰属性](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/school-attributes/炽焰流派.md)
 
+## 法术行为的实现建议
+
+编写 `SpellBehavior` 时，**推荐优先复用土星库（Saturn）**。先检查现有选择器、条件、动作和调度工具能否表达法术规则。遇到特殊要求，可以组合内置能力或扩展对应接口。比如灼烧需要保留更长的燃烧时间，就用奥法的 `BurnAction` 实现 Saturn 的 `BiEntityAction`。
+
+通用精进覆盖保留 `mana_cost`、`strength_scale` 和 `release`。法术特有的精进效果由行为处理。具体选型见[实现建议与三个可玩案例](../../implementation/saturn-spells.md#新增法术时优先复用-saturn)。
+
 ## 火球术样本
 
 这个 JSON 用于验收初识阶段。射线距离 `12` 是样本参数。火球的伤害和灼烧概率由 `arcane_renaissance:fireball` 行为按阶段提供。完整精进数据随材料条目补齐。 [火球术设计](https://github.com/TeamAurorisla/BTW-Document/blob/main/docs/library/magic-vanilla/spells/炽焰流派/火球术.md)

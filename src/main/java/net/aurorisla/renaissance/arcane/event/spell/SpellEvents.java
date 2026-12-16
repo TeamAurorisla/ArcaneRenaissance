@@ -29,6 +29,7 @@ public final class SpellEvents {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SpellbookManager.requestSnapshot(player);
+            CastingSession.of(player).clearEffects();
             CastingSession.of(player).resetTurn();
         }
     }
@@ -45,6 +46,7 @@ public final class SpellEvents {
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SpellbookManager.requestSnapshot(player);
+            CastingSession.of(player).clearEffects();
             CastingSession.of(player).resetTurn();
         }
     }
@@ -53,6 +55,7 @@ public final class SpellEvents {
     public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SpellbookManager.requestSnapshot(player);
+            CastingSession.of(player).clearEffects();
             CastingSession.of(player).resetTurn();
         }
     }

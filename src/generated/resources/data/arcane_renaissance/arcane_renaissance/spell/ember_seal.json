@@ -1,0 +1,10 @@
+{
+  "behavior": "arcane_renaissance:ember_seal",
+  "category": "attack",
+  "mana_cost": 6.0,
+  "rarity": "rare",
+  "release": {
+    "type": "summon"
+  },
+  "school": "arcane_renaissance:blaze"
+}

@@ -1,0 +1,10 @@
+{
+  "behavior": "arcane_renaissance:frost_fan",
+  "category": "attack",
+  "mana_cost": 4.0,
+  "rarity": "common",
+  "release": {
+    "type": "area"
+  },
+  "school": "arcane_renaissance:frost"
+}

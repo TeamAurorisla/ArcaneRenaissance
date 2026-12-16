@@ -52,7 +52,7 @@
 - [x] 共用法术物品组件与物品栈变体（`arcane_renaissance:spell_id`）
 - [x] 法术卷轴（R1：组件、解锁入口、提示）
 - [ ] 符卡与符卡冷却
-- [ ] 演示卷轴
+- [x] [演示卷轴](implementation/casting.md#演示卷轴)（创造栏按法术提供，右键单独测试）
 - [x] 创造栏变体、物品提示和模型（模型与法术图标仍为占位）
 
 [法术物品 Design](design/content/spell-items.md)

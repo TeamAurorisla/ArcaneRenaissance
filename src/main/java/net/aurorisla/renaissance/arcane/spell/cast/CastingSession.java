@@ -24,6 +24,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class CastingSession {
     public static final int CHANT_TICKS = 20;
     private static final AtomicLong NEXT = new AtomicLong();
+    private SpellEffects effects;
     private SpellbookSnapshot observed;
     private int groupIndex = -1;
     private SpellGroup group;
@@ -34,6 +35,17 @@ public final class CastingSession {
     private long startedAt = -1;
     private int confirmed = -1;
     private boolean dirty;
+
+    public SpellEffects effects() {
+        if (effects == null) {
+            effects = new SpellEffects();
+        }
+        return effects;
+    }
+
+    public void clearEffects() {
+        effects = null;
+    }
 
     public static CastingSession of(ServerPlayer player) {
         return player.getData(ARAttachments.CASTING);
@@ -109,6 +121,9 @@ public final class CastingSession {
     }
 
     public void tick(ServerPlayer player) {
+        if (effects != null) {
+            effects.tick(player);
+        }
         if (!ready(player)) {
             return;
         }

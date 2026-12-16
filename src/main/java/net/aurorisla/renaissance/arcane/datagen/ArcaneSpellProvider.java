@@ -49,6 +49,9 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
 
     private static void bootstrap(BootstrapContext<SpellDefinition> context) {
         context.register(FIREBALL, fireball());
+        sample(context, "afterglow", ARSpellSchools.DIVINE, SpellCategory.BUFF, SpellReleaseType.SELF, 5);
+        sample(context, "ember_seal", ARSpellSchools.BLAZE, SpellCategory.ATTACK, SpellReleaseType.SUMMON, 6);
+        sample(context, "frost_fan", ARSpellSchools.FROST, SpellCategory.ATTACK, SpellReleaseType.AREA, 4);
         context.register(FROST_SHARD, frostShard());
         sample(context, "flame_wave", ARSpellSchools.BLAZE, SpellCategory.ATTACK,
                 SpellReleaseType.AREA, 5);

@@ -29,11 +29,14 @@ final class CastingCommands {
     private static final List<String> SAMPLES = List.of("fireball", "frost_shard", "flame_wave", "frost_armor",
             "lightning", "gale", "rock_shot", "stone_guardian", "heal", "sanctuary");
 
+    private static final List<String> EXAMPLES = List.of("frost_fan", "ember_seal", "afterglow");
+
     private CastingCommands() {
     }
 
     static LiteralArgumentBuilder<CommandSourceStack> root() {
         var root = Commands.literal("cast").requires(source -> source.hasPermission(2));
+        root.then(Commands.literal("examples").executes(c -> examples(c.getSource().getPlayerOrException())));
         root.then(Commands.literal("setup").executes(c -> setup(c.getSource().getPlayerOrException(), SAMPLES.size()))
                 .then(Commands.argument("count", IntegerArgumentType.integer(1, SAMPLES.size()))
                         .executes(c -> setup(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "count")))));
@@ -71,12 +74,46 @@ final class CastingCommands {
         for (String name : SAMPLES.subList(0, count)) {
             SpellbookManager.unlock(player, ARSpellRegistries.id(name));
         }
+        giveFocus(player);
+        return setupGroups(player);
+    }
+
+    private static int examples(ServerPlayer player) {
+        var ids = EXAMPLES.stream().map(ARSpellRegistries::id).toList();
+        var book = SpellbookManager.snapshot(player);
+        if (ids.stream().anyMatch(id -> SpellDefinitions.get(player.registryAccess(), id).isEmpty())) {
+            return status(player, false);
+        }
+        var selected = new ArrayList<>(ids);
+        book.unlocks().keySet().stream().filter(id -> !ids.contains(id))
+                .filter(id -> SpellDefinitions.get(player.registryAccess(), id).isPresent())
+                .sorted().limit(SpellGroup.SLOTS - ids.size()).forEach(selected::add);
+        SpellGroup demo = group(selected);
+        int index = book.groups().indexOf(demo);
+        if (index < 0 && book.groups().size() >= SpellbookData.MAX_GROUPS) {
+            return status(player, false);
+        }
+        ids.forEach(id -> SpellbookManager.unlock(player, id));
+        if (index < 0) {
+            index = book.groups().size();
+            if (!SpellbookManager.saveGroup(player, index, demo)) {
+                return status(player, false);
+            }
+        }
+        giveFocus(player);
+        return status(player, SpellbookManager.selectGroup(player, index));
+    }
+
+    private static void giveFocus(ServerPlayer player) {
         if (!player.getInventory().contains(new ItemStack(ARItems.CASTING_FOCUS.get()))) {
             ItemStack focus = new ItemStack(ARItems.CASTING_FOCUS.get());
             if (!player.addItem(focus)) {
                 player.drop(focus, false);
             }
         }
+    }
+
+    private static int setupGroups(ServerPlayer player) {
         // Never replace a player's custom group during setup.
         SpellbookSnapshot book = SpellbookManager.snapshot(player);
         if (book.groups().isEmpty()) {

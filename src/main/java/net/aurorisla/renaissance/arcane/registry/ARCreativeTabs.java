@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
+import net.aurorisla.renaissance.arcane.item.DemonstrationScrollItem;
 import net.aurorisla.renaissance.arcane.item.SpellScrollItem;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.minecraft.core.registries.Registries;
@@ -15,7 +16,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.Comparator;
 import java.util.function.Supplier;
 
 public final class ARCreativeTabs {
@@ -26,9 +26,10 @@ public final class ARCreativeTabs {
             tab(id, Items.ENCHANTED_BOOK::getDefaultInstance, CreativeModeTabs.SPAWN_EGGS.location())
                     .displayItems((parameters, output) -> {
                         output.accept(ARItems.CASTING_FOCUS.get());
-                        SpellDefinitions.all(parameters.holders())
-                                .sorted(Comparator.comparing(holder -> holder.key().location()))
-                                .forEach(holder -> output.accept(SpellScrollItem.create(holder.key().location())));
+                        var spells = SpellDefinitions.all(parameters.holders()).map(holder -> holder.key().location())
+                                .sorted().toList();
+                        spells.forEach(spell -> output.accept(SpellScrollItem.create(spell)));
+                        spells.forEach(spell -> output.accept(DemonstrationScrollItem.create(spell)));
                     })
                     .build());
 

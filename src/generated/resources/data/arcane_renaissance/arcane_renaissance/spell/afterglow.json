@@ -1,0 +1,10 @@
+{
+  "behavior": "arcane_renaissance:afterglow",
+  "category": "buff",
+  "mana_cost": 5.0,
+  "rarity": "common",
+  "release": {
+    "type": "self"
+  },
+  "school": "arcane_renaissance:divine"
+}

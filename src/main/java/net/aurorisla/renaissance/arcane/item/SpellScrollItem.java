@@ -73,6 +73,10 @@ public final class SpellScrollItem extends Item {
     @Override
     public void appendHoverText(@NotNull ItemStack stack, Item.@NotNull TooltipContext context, @NotNull List<Component> tooltip,
                                 @NotNull TooltipFlag flag) {
+        appendSpellDetails(stack, context, tooltip, true);
+    }
+
+    static void appendSpellDetails(ItemStack stack, TooltipContext context, List<Component> tooltip, boolean showCost) {
         ResourceLocation spell = spellOf(stack);
         if (spell == null) {
             tooltip.add(Component.translatable(PREFIX + "empty").withStyle(ChatFormatting.GRAY));
@@ -91,8 +95,10 @@ public final class SpellScrollItem extends Item {
         tooltip.add(Component.translatable(PREFIX + "rarity",
                         Component.translatable("rarity.arcane_renaissance." + definition.rarity().getSerializedName()))
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable(PREFIX + "mana", ManaText.formatAmount(definition.manaCost()))
-                .withStyle(ChatFormatting.GRAY));
+        if (showCost) {
+            tooltip.add(Component.translatable(PREFIX + "mana", ManaText.formatAmount(definition.manaCost()))
+                    .withStyle(ChatFormatting.GRAY));
+        }
         tooltip.add(Component.translatable(SpellDefinitions.descriptionKey(spell)).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

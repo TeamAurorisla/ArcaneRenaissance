@@ -86,6 +86,18 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
      * Spell, school, rarity, scroll and affinity keys owned by the spell data contract.
      */
     private void addSpellTranslations() {
+        this.addPair("spell.arcane_renaissance.afterglow", "Afterglow", "余晖");
+        this.addPair("spell.arcane_renaissance.afterglow.description",
+                "Heal twice. Gain absorption if health is low before the second pulse.",
+                "立即治疗，一秒后再次治疗。第二次治疗前生命值不超过 10 时获得伤害吸收。");
+        this.addPair("spell.arcane_renaissance.ember_seal", "Ember Seal", "烬火印");
+        this.addPair("spell.arcane_renaissance.ember_seal.description",
+                "Mark a location. After one second, scorch enemies within three blocks.",
+                "标记落点，一秒后灼烧三格内的敌人。");
+        this.addPair("spell.arcane_renaissance.frost_fan", "Frost Fan", "霜风");
+        this.addPair("spell.arcane_renaissance.frost_fan.description",
+                "Slow up to three nearby enemies in a cone ahead.",
+                "减速前方锥形区域内最近的三个有效目标。");
         this.addPair("entity.arcane_renaissance.stone_guardian", "Stone Guardian", "岩石守卫");
         this.addPair("entity.arcane_renaissance.spell_projectile", "Spell Projectile", "法术投射物");
         this.addPair(ARItems.CASTING_FOCUS.get().getDescriptionId(), "Casting Focus (Debug)", "施法测试器");
@@ -135,6 +147,12 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
         this.addPair("attribute.name.arcane_renaissance.affinity.storm", "Storm Affinity", "风暴亲和");
         this.addPair("attribute.name.arcane_renaissance.affinity.geo", "Geo Affinity", "磐石亲和");
         this.addPair("attribute.name.arcane_renaissance.affinity.divine", "Divine Affinity", "神圣亲和");
+        this.addPair(ARItems.DEMONSTRATION_SCROLL.get().getDescriptionId(), "Demonstration Scroll", "演示卷轴");
+        this.addPair("item.arcane_renaissance.demonstration_scroll.named", "Demonstration Scroll · %s", "演示卷轴 · %s");
+        this.addPair("item.arcane_renaissance.demonstration_scroll.hint",
+                "Use to cast instantly without mana or cooldown.", "右键直接施放，不消耗魔力，无冷却。");
+        this.addPair("item.arcane_renaissance.demonstration_scroll.restricted",
+                "Requires Creative mode or operator permission.", "仅创造模式或有调试权限的玩家可使用。");
         this.addPair(ARItems.SPELL_SCROLL.get().getDescriptionId(), "Spell Scroll", "法术卷轴");
         this.addPair("item.arcane_renaissance.spell_scroll.empty", "No spell is inscribed.", "未铭刻法术。");
         this.addPair("item.arcane_renaissance.spell_scroll.unavailable", "Spell %s is unavailable.",

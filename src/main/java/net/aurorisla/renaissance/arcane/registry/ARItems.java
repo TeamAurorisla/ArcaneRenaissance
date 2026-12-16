@@ -3,7 +3,9 @@ package net.aurorisla.renaissance.arcane.registry;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
 import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
+import net.aurorisla.renaissance.arcane.item.DemonstrationScrollItem;
 import net.aurorisla.renaissance.arcane.item.SpellScrollItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +31,9 @@ public final class ARItems {
     public static final DeferredItem<Item> IMBUED_DRAGONS_BREATH = ITEMS.registerSimpleItem("imbued_dragons_breath");
     public static final DeferredItem<Item> CASTING_FOCUS = ITEMS.registerSimpleItem("casting_focus",
             new Item.Properties().stacksTo(1));
+    public static final DeferredItem<DemonstrationScrollItem> DEMONSTRATION_SCROLL = ITEMS.register("demonstration_scroll",
+            () -> new DemonstrationScrollItem(new Item.Properties().stacksTo(1)
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
     public static final DeferredItem<SpellScrollItem> SPELL_SCROLL = ITEMS.register("spell_scroll",
             () -> new SpellScrollItem(new Item.Properties().stacksTo(1)));
 
