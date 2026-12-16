@@ -15,7 +15,7 @@
 
 R2.1 已有一条可复用的服务端路径。测试器开始吟唱，服务端校验会话编号、槽位、20 tick 等待、目标与支付条件。成立时按涌态、稳态、超载的顺序支付，更新一次候选，再调用行为。每个新法术可以独立注册行为和数据，沿用这条路径。后续脉冲、命中与延迟爆发都不重入施法提交。
 
-目前适合做法术内容原型。正式施法仍需处理法杖与其他来源、战斗状态、伤害和属性快照、多人联机及操作手感。现有火球与落雷会在敌我过滤前截取一个目标。友军是否应遮挡锁定仍需决定。现有投射物的命中特效仍集中在种类分支，增加更多投射法术时建议由具体行为接收命中回调。
+目前适合做法术内容原型。正式施法仍需处理法杖与其他来源、战斗状态、多人联机及操作手感。现有火球与落雷会在敌我过滤前截取一个目标。友军是否应遮挡锁定仍需决定。现有投射物的命中特效仍集中在种类分支，增加更多投射法术时建议由具体行为接收命中回调。
 
 ## 试用三个案例
 
@@ -39,7 +39,7 @@ R2.1 已有一条可复用的服务端路径。测试器开始吟唱，服务端
 
 ### 烬火印 · 固定落点，延迟一次执行
 
-[EmberSealBehavior](../../src/main/java/net/aurorisla/renaissance/arcane/spell/behavior/EmberSealBehavior.java) 沿用 SUMMON 的落点检查，保存世界和坐标。用 `TickDispatcher.scheduleOnce` 安排一次任务。爆发时跳过未加载的中心区块，调用 `Shape.SPHERE.entities` 查询现场实体，再检查资格和伤害结果。Saturn 的 `AreaTargetSelector` 查询包围盒，不能直接代表球体。奥法的 `BurnAction` 保留更长的已有燃烧时间，直接使用 `SetOnFireAction` 可能缩短它。
+[EmberSealBehavior](../../src/main/java/net/aurorisla/renaissance/arcane/spell/behavior/EmberSealBehavior.java) 沿用 SUMMON 的落点检查，保存世界和坐标。烬火印用 `TickDispatcher.scheduleOnce` 安排一次任务，烬火迸发复用该行为安排三次。R2.2 通过 [SpellCastContext](casting.md) 在调度前固定伤害，爆发时查询目标。爆发时跳过未加载的中心区块，调用 `Shape.SPHERE.entities` 查询现场实体，再检查资格和伤害结果。Saturn 的 `AreaTargetSelector` 查询包围盒，不能直接代表球体。奥法的 `BurnAction` 保留更长的已有燃烧时间，直接使用 `SetOnFireAction` 可能缩短它。
 
 ### 余晖 · 延迟后重新判断条件
 

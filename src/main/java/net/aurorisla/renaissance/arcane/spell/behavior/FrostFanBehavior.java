@@ -6,8 +6,8 @@ import com.iafenvoy.saturn.data.action.builtin.entity.ApplyEffectAction;
 import com.iafenvoy.saturn.util.formula.FormulaContext;
 import com.iafenvoy.saturn.util.formula.number.Constant;
 import net.aurorisla.renaissance.arcane.spell.SpellBehavior;
-import net.aurorisla.renaissance.arcane.spell.SpellParameters;
 import net.aurorisla.renaissance.arcane.spell.SpellReleaseType;
+import net.aurorisla.renaissance.arcane.spell.cast.SpellCastContext;
 import net.aurorisla.renaissance.arcane.spell.cast.SpellTargeting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,7 +30,7 @@ public final class FrostFanBehavior implements SpellBehavior {
     }
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellParameters parameters) {
+    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
         var world = player.serverLevel();
         var formula = FormulaContext.of(player);
         for (int degrees = -35; degrees <= 35; degrees += 5) {

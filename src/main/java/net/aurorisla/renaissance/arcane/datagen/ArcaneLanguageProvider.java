@@ -86,6 +86,21 @@ public final class ArcaneLanguageProvider extends LanguageProvider {
      * Spell, school, rarity, scroll and affinity keys owned by the spell data contract.
      */
     private void addSpellTranslations() {
+        this.addPair("attribute.name.arcane_renaissance.spell_strength", "Spell Strength", "法术强度");
+        this.addPair("death.attack.arcane_renaissance.spell", "%1$s was slain by %2$s's spell", "%1$s 被 %2$s 的法术击杀了");
+        this.addPair("death.attack.arcane_renaissance.spell.item", "%1$s was slain by %2$s using %3$s", "%1$s 被 %2$s 使用 %3$s 击杀了");
+        this.addPair("spell.arcane_renaissance.ember_eruption", "Ember Eruption", "烬火迸发");
+        this.addPair("spell.arcane_renaissance.ember_eruption.description",
+                "Erupt three times at the marked location, once per second.", "在标记处每秒爆发一次，共三次。");
+        this.addPair("casting.arcane_renaissance.points", "Momentum %s/%s", "积势 %s/%s");
+        this.addPair("casting.arcane_renaissance.momentum", "Requires at least 5 momentum", "施放史诗法术至少需要 5 点积势");
+        this.addPair(ARItems.SPELL_CARD.get().getDescriptionId(), "Spell Card", "符卡");
+        this.addPair("item.arcane_renaissance.spell_card.named", "Spell Card · %s", "符卡 · %s");
+        this.addPair("item.arcane_renaissance.spell_card.hint",
+                "Instant · No mana · Base effect", "瞬发 · 不耗魔力 · 初识效果");
+        this.addPair("item.arcane_renaissance.spell_card.duration", "Shared cooldown: %s s", "同名符卡共享冷却 %s 秒");
+        this.addPair("item.arcane_renaissance.spell_card.cooldown", "Ready in %s s", "符卡冷却剩余 %s 秒");
+        this.addPair("item.arcane_renaissance.spell_card.unavailable", "Invalid spell card", "符卡无效或法术不可刻印");
         this.addPair("spell.arcane_renaissance.afterglow", "Afterglow", "余晖");
         this.addPair("spell.arcane_renaissance.afterglow.description",
                 "Heal twice. Gain absorption if health is low before the second pulse.",

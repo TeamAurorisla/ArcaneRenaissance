@@ -23,6 +23,8 @@ public final class ARAttributes {
     public static final DeferredHolder<Attribute, RangedAttribute> MAX_DYNAMIC = register("mana.max_dynamic", 10.0);
     public static final DeferredHolder<Attribute, RangedAttribute> STABLE_REGEN_RATE = register("mana.stable_regen_rate", 1.0);
 
+    public static final DeferredHolder<Attribute, RangedAttribute> SPELL_STRENGTH = registerSigned("spell_strength");
+
     /**
      * One signed affinity per built-in school, keyed by the school id.
      */
@@ -62,6 +64,7 @@ public final class ARAttributes {
         event.add(EntityType.PLAYER, MAX_STABLE);
         event.add(EntityType.PLAYER, MAX_DYNAMIC);
         event.add(EntityType.PLAYER, STABLE_REGEN_RATE);
+        event.add(EntityType.PLAYER, SPELL_STRENGTH);
         AFFINITIES.values().forEach(attribute -> event.add(EntityType.PLAYER, attribute));
     }
 }

@@ -1,5 +1,6 @@
 {
   "behavior": "arcane_renaissance:frost_shard",
+  "card_cooldown_ticks": 400,
   "category": "attack",
   "mana_cost": 4.0,
   "rarity": "common",

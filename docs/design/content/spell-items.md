@@ -23,4 +23,4 @@
 
 ## 实现状态
 
-R1 已实现 `spell_scroll` 与 `arcane_renaissance:spell_id` 组件：组件持久化并网络同步，使用时解锁，已掌握时保留物品，创造栏按已同步定义构造变体。R2.1 已接入[演示卷轴](../../implementation/casting.md#演示卷轴)。符卡与法术图标未实现，卷轴模型暂用原版纸张贴图。见[法术数据实现报告](../../implementation/spell-data.md)。
+R1 已实现 `spell_scroll` 与 `arcane_renaissance:spell_id` 组件：组件持久化并网络同步，使用时解锁，已掌握时保留物品，创造栏按已同步定义构造变体。R2.1 已接入[演示卷轴](../../implementation/casting.md#演示卷轴)。R2.2 已接入[符卡与冷却](../../implementation/casting.md#符卡)，铭刻仪与法术图标待实现。卷轴模型暂用原版纸张贴图。见[法术数据实现报告](../../implementation/spell-data.md)。

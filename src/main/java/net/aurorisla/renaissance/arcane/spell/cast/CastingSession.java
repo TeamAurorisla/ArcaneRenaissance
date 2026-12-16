@@ -5,7 +5,6 @@ import net.aurorisla.renaissance.arcane.network.CastView;
 import net.aurorisla.renaissance.arcane.registry.ARAttachments;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
-import net.aurorisla.renaissance.arcane.spell.SpellRarity;
 import net.aurorisla.renaissance.arcane.spellbook.SpellGroup;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookManager;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookSnapshot;
@@ -51,8 +50,8 @@ public final class CastingSession {
         return player.getData(ARAttachments.CASTING);
     }
 
-    public CastView view() {
-        return new CastView(turn, deal, startedAt, confirmed);
+    public CastView view(ServerPlayer player) {
+        return new CastView(turn, deal, startedAt, confirmed, player.getData(ARAttachments.MOMENTUM));
     }
 
     public void resetTurn() {
@@ -71,8 +70,7 @@ public final class CastingSession {
         SpellGroup current = book.groups().isEmpty() ? null : book.groups().get(book.currentGroup());
         List<ResourceLocation> available = current == null ? List.of() : current.slots().stream()
                 .flatMap(Optional::stream).filter(book::unlocked)
-                .filter(id -> SpellDefinitions.get(player.registryAccess(), id)
-                        .filter(def -> def.rarity() != SpellRarity.EPIC).isPresent()).toList();
+                .filter(id -> SpellDefinitions.get(player.registryAccess(), id).isPresent()).toList();
         if (redraw || groupIndex != book.currentGroup() || !Objects.equals(group, current) || !available.equals(pool)) {
             groupIndex = book.currentGroup();
             group = current;
@@ -136,12 +134,14 @@ public final class CastingSession {
                     () -> deal = deal.advance(slot, pool, player.getRandom()));
             if (result == SpellCasting.Result.SUCCESS) {
                 message(player, "success", Component.translatable(SpellDefinitions.nameKey(spell)));
+            } else if (result == SpellCasting.Result.MOMENTUM) {
+                message(player, "momentum");
             } else {
                 message(player, result == SpellCasting.Result.MANA ? "mana" : "aim");
             }
         }
         if (dirty) {
-            PacketDistributor.sendToPlayer(player, view());
+            PacketDistributor.sendToPlayer(player, view(player));
             dirty = false;
         }
     }

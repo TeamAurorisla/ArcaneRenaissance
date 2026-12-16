@@ -1,10 +1,12 @@
 package net.aurorisla.renaissance.arcane.client;
 
+import net.aurorisla.renaissance.arcane.combat.Momentum;
 import net.aurorisla.renaissance.arcane.mana.ManaText;
 import net.aurorisla.renaissance.arcane.network.CastIntent;
 import net.aurorisla.renaissance.arcane.network.CastView;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
+import net.aurorisla.renaissance.arcane.spell.SpellRarity;
 import net.aurorisla.renaissance.arcane.spell.cast.CastingSession;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -118,6 +120,8 @@ public final class CastingHud {
         int center = graphics.guiWidth() / 2;
         int width = Math.min(open ? 80 : 60, (graphics.guiWidth() - 22) / 5);
         int top = graphics.guiHeight() - (open ? 112 : 98);
+        graphics.drawCenteredString(mc.font, Component.translatable("casting.arcane_renaissance.points",
+                view.momentum(), Momentum.MAX), center, top - 29, 0xFFDB89);
         var cards = view.deal().cards();
         if (cards.isEmpty()) {
             graphics.drawCenteredString(mc.font, Component.translatable("casting.arcane_renaissance.empty"),
@@ -135,6 +139,13 @@ public final class CastingHud {
             graphics.fill(x, top, x + width - 2, top + 2, active ? 0xFFFFDB89 : 0xFF557286);
             if (i < cards.size()) {
                 ResourceLocation id = cards.get(i);
+                if (SpellDefinitions.get(mc.player.registryAccess(), id)
+                        .filter(def -> def.rarity() == SpellRarity.EPIC).isPresent()) {
+                    int edge = x + (width - 2) * view.momentum() / Momentum.MAX;
+                    int color = view.momentum() < Momentum.MIN_EPIC ? 0xFF907441 : 0xFFFFD354;
+                    graphics.renderOutline(x, top, width - 2, 25, color);
+                    graphics.fill(x, top + 22, edge, top + 24, 0xFFFFD354);
+                }
                 label(graphics, id, x, top + 5, width);
                 String cost = ClientSpellbookState.current().resolve(mc.player.registryAccess(), id)
                         .map(params -> ManaText.formatAmount(params.manaCost())).orElse("?");

@@ -13,9 +13,9 @@ import com.iafenvoy.saturn.util.formula.number.Constant;
 import com.iafenvoy.saturn.util.math.CompareOperation;
 import com.iafenvoy.saturn.util.math.Comparison;
 import net.aurorisla.renaissance.arcane.spell.SpellBehavior;
-import net.aurorisla.renaissance.arcane.spell.SpellParameters;
 import net.aurorisla.renaissance.arcane.spell.SpellReleaseType;
 import net.aurorisla.renaissance.arcane.spell.cast.CastingSession;
+import net.aurorisla.renaissance.arcane.spell.cast.SpellCastContext;
 import net.aurorisla.renaissance.arcane.spell.cast.SpellTargeting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,7 +41,7 @@ public final class AfterglowBehavior implements SpellBehavior {
     }
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellParameters parameters) {
+    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
         HEAL.execute(player, FormulaContext.of(player));
         player.serverLevel().sendParticles(ParticleTypes.HEART, player.getX(), player.getEyeY(), player.getZ(),
                 5, 0.3, 0.3, 0.3, 0);

@@ -8,16 +8,20 @@ import com.iafenvoy.saturn.util.math.CompareOperation;
 import com.iafenvoy.saturn.util.math.Comparison;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.CountedIngredient;
+import net.aurorisla.renaissance.arcane.combat.SpellDamage;
 import net.aurorisla.renaissance.arcane.registry.ARSpellBehaviors;
 import net.aurorisla.renaissance.arcane.registry.ARSpellRegistries;
 import net.aurorisla.renaissance.arcane.registry.ARSpellSchools;
 import net.aurorisla.renaissance.arcane.spell.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageScaling;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
@@ -36,6 +40,7 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<SpellDefinition> FROST_SHARD = key("frost_shard");
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
+            .add(Registries.DAMAGE_TYPE, ArcaneSpellProvider::damageTypes)
             .add(ARSpellRegistries.SPELL, ArcaneSpellProvider::bootstrap);
 
     public ArcaneSpellProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -47,8 +52,20 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
         return "Arcane Spell Definitions";
     }
 
+    private static void damageTypes(BootstrapContext<DamageType> context) {
+        for (var school : ARSpellSchools.BUILT_IN) {
+            for (var kind : SpellDamage.Kind.values()) {
+                context.register(kind.key(school),
+                        new DamageType("arcane_renaissance.spell", DamageScaling.NEVER, 0.1F));
+            }
+        }
+    }
+
     private static void bootstrap(BootstrapContext<SpellDefinition> context) {
         context.register(FIREBALL, fireball());
+        context.register(key("ember_eruption"), new SpellDefinition(ARSpellSchools.BLAZE, SpellCategory.ATTACK,
+                SpellRarity.EPIC, SpellVisibility.VISIBLE, SpellRelease.of(SpellReleaseType.SUMMON),
+                8, 0.5, ARSpellRegistries.id("ember_eruption"), Map.of()));
         sample(context, "afterglow", ARSpellSchools.DIVINE, SpellCategory.BUFF, SpellReleaseType.SELF, 5);
         sample(context, "ember_seal", ARSpellSchools.BLAZE, SpellCategory.ATTACK, SpellReleaseType.SUMMON, 6);
         sample(context, "frost_fan", ARSpellSchools.FROST, SpellCategory.ATTACK, SpellReleaseType.AREA, 4);
@@ -59,8 +76,9 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
                 SpellReleaseType.SELF, 4);
         sample(context, "lightning", ARSpellSchools.STORM, SpellCategory.ATTACK,
                 SpellReleaseType.TARGETED, 7);
-        sample(context, "gale", ARSpellSchools.STORM, SpellCategory.BUFF,
-                SpellReleaseType.SELF, 3);
+        context.register(key("gale"), new SpellDefinition(ARSpellSchools.STORM, SpellCategory.BUFF,
+                SpellRarity.COMMON, SpellVisibility.VISIBLE, SpellRelease.of(SpellReleaseType.SELF),
+                3, 0, ARSpellRegistries.id("gale"), Map.of(), 600));
         sample(context, "rock_shot", ARSpellSchools.GEO, SpellCategory.ATTACK,
                 SpellReleaseType.PROJECTILE, 4);
         sample(context, "stone_guardian", ARSpellSchools.GEO, SpellCategory.SUMMON,
@@ -94,7 +112,7 @@ public final class ArcaneSpellProvider extends DatapackBuiltinEntriesProvider {
     private static SpellDefinition frostShard() {
         return new SpellDefinition(ARSpellSchools.FROST, SpellCategory.ATTACK, SpellRarity.COMMON,
                 SpellVisibility.VISIBLE, SpellRelease.of(SpellReleaseType.PROJECTILE), 4.0, 0.3,
-                ARSpellBehaviors.FROST_SHARD, Map.of());
+                ARSpellBehaviors.FROST_SHARD, Map.of(), 400);
     }
 
     private static void sample(BootstrapContext<SpellDefinition> context, String name,

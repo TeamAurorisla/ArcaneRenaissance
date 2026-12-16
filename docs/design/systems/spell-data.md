@@ -20,6 +20,7 @@
 | `visibility` | 默认 `visible`。`obscured` 在解锁前显示未知法术，`hidden` 在解锁前从图鉴隐藏。 |
 | `release` | 必填。初识的释放配置，字段见下表。 |
 | `mana_cost` | 必填。初识的单次基础魔力费用，有限非负数。 |
+| `card_cooldown_ticks` | 非负整数，默认 0 禁用符卡。正值表示同名符卡共享的冷却 tick 数。 |
 | `strength_scale` | 默认 `0.0`。有限数值，法术强度参与指定伤害的系数。 |
 | `behavior` | 必填。奥法 Java `SpellBehavior` 的登记 ID。行为接收当前精进阶段及已解析的施法上下文。 |
 | `mastery` | 默认 `{}`。Java 类型为 `Map<SpellMastery, MasteryStage>`，按精进阶段设定升阶要求和施法参数覆盖。 |

@@ -2,8 +2,8 @@ package net.aurorisla.renaissance.arcane.spell.behavior;
 
 import net.aurorisla.renaissance.arcane.registry.ARSpellEntities;
 import net.aurorisla.renaissance.arcane.spell.SpellBehavior;
-import net.aurorisla.renaissance.arcane.spell.SpellParameters;
 import net.aurorisla.renaissance.arcane.spell.SpellReleaseType;
+import net.aurorisla.renaissance.arcane.spell.cast.SpellCastContext;
 import net.aurorisla.renaissance.arcane.spell.cast.SpellTargeting;
 import net.aurorisla.renaissance.arcane.spell.entity.SpellProjectile;
 import net.aurorisla.renaissance.arcane.spell.entity.StoneGuardian;
@@ -14,8 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -58,11 +58,11 @@ public enum SampleBehavior implements SpellBehavior {
     }
 
     @Override
-    public void release(ServerPlayer player, SpellTargeting target, SpellParameters parameters) {
+    public void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast) {
         var world = player.serverLevel();
         Vec3 pos = target.position();
         switch (this) {
-            case ROCK_SHOT -> SpellProjectile.launch(player, target, SpellProjectile.Kind.ROCK, 4);
+            case ROCK_SHOT -> SpellProjectile.launch(player, target, SpellProjectile.Kind.ROCK, cast.physical(4));
             case FROST_ARMOR -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 0));
             case GALE -> player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1));
             case HEAL -> player.heal(6);
@@ -78,7 +78,7 @@ public enum SampleBehavior implements SpellBehavior {
                 world.addFreshEntity(bolt);
                 for (LivingEntity entity : world.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(pos, 4, 4, 4))) {
                     if (entity.distanceToSqr(pos) <= 4 && SpellTargeting.hostile(player, entity)) {
-                        entity.hurt(world.damageSources().indirectMagic(player, player), 6);
+                        cast.magical(6).hit(player, player, entity);
                     }
                 }
             }
@@ -88,7 +88,7 @@ public enum SampleBehavior implements SpellBehavior {
                         continue;
                     }
                     if (this == FLAME_WAVE && SpellTargeting.hostile(player, entity)) {
-                        if (entity.hurt(world.damageSources().indirectMagic(player, player), 4)) {
+                        if (cast.magical(4).hit(player, player, entity)) {
                             entity.igniteForSeconds(2);
                         }
                     } else if (this == SANCTUARY && (entity == player || player.isAlliedTo(entity)

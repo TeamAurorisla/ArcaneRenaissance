@@ -1,15 +1,19 @@
 package net.aurorisla.renaissance.arcane.registry;
 
+import com.mojang.serialization.Codec;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
-import net.aurorisla.renaissance.arcane.spell.cast.CastingSession;
+import net.aurorisla.renaissance.arcane.combat.Momentum;
 import net.aurorisla.renaissance.arcane.mana.ManaData;
+import net.aurorisla.renaissance.arcane.spell.cast.CastingSession;
 import net.aurorisla.renaissance.arcane.spellbook.SpellbookData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.Map;
 import java.util.function.Supplier;
 
 public final class ARAttachments {
@@ -26,6 +30,13 @@ public final class ARAttachments {
             () -> AttachmentType.builder(holder -> new SpellbookData())
                     .serialize(SpellbookData.CODEC)
                     .build());
+
+    public static final Supplier<AttachmentType<Integer>> MOMENTUM = ATTACHMENTS.register("momentum",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.intRange(0, Momentum.MAX)).build());
+
+    public static final Supplier<AttachmentType<Map<ResourceLocation, Long>>> CARD_COOLDOWNS =
+            ATTACHMENTS.register("card_cooldowns", () -> AttachmentType.builder(() -> Map.<ResourceLocation, Long>of())
+                    .serialize(Codec.unboundedMap(ResourceLocation.CODEC, Codec.LONG)).copyOnDeath().build());
 
     // Per-player runtime state, deliberately excluded from saves.
     public static final Supplier<AttachmentType<CastingSession>> CASTING = ATTACHMENTS.register("casting",

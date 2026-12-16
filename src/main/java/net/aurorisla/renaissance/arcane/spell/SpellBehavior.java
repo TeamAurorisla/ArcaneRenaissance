@@ -1,5 +1,6 @@
 package net.aurorisla.renaissance.arcane.spell;
 
+import net.aurorisla.renaissance.arcane.spell.cast.SpellCastContext;
 import net.aurorisla.renaissance.arcane.spell.cast.SpellTargeting;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -16,7 +17,7 @@ public interface SpellBehavior {
         return true;
     }
 
-    void release(ServerPlayer player, SpellTargeting target, SpellParameters parameters);
+    void release(ServerPlayer player, SpellTargeting target, SpellCastContext cast);
 
     default boolean supports(SpellReleaseType type) {
         Set<SpellReleaseType> types = supportedReleaseTypes();

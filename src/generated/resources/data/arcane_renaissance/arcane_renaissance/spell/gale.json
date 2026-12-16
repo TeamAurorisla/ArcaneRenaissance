@@ -1,5 +1,6 @@
 {
   "behavior": "arcane_renaissance:gale",
+  "card_cooldown_ticks": 600,
   "category": "buff",
   "mana_cost": 3.0,
   "rarity": "common",

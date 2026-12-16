@@ -3,6 +3,8 @@ package net.aurorisla.renaissance.arcane.command;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.aurorisla.renaissance.arcane.combat.Momentum;
+import net.aurorisla.renaissance.arcane.registry.ARAttachments;
 import net.aurorisla.renaissance.arcane.registry.ARItems;
 import net.aurorisla.renaissance.arcane.registry.ARSpellRegistries;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
@@ -27,7 +29,7 @@ import java.util.Optional;
 
 final class CastingCommands {
     private static final List<String> SAMPLES = List.of("fireball", "frost_shard", "flame_wave", "frost_armor",
-            "lightning", "gale", "rock_shot", "stone_guardian", "heal", "sanctuary");
+            "lightning", "gale", "rock_shot", "stone_guardian", "heal", "sanctuary", "ember_eruption");
 
     private static final List<String> EXAMPLES = List.of("frost_fan", "ember_seal", "afterglow");
 
@@ -62,6 +64,13 @@ final class CastingCommands {
                     return status(player, SAMPLES.contains(name) && SpellbookManager.setDebugStage(player,
                             ARSpellRegistries.id(name), SpellMastery.values()[IntegerArgumentType.getInteger(c, "level") - 1]));
                 }))));
+        root.then(Commands.literal("momentum").then(Commands.argument("points", IntegerArgumentType.integer(0, Momentum.MAX))
+                .executes(c -> {
+                    ServerPlayer player = c.getSource().getPlayerOrException();
+                    player.setData(ARAttachments.MOMENTUM, IntegerArgumentType.getInteger(c, "points"));
+                    CastingSession.of(player).resetTurn();
+                    return status(player, true);
+                })));
         root.then(Commands.literal("redraw").executes(c -> {
             ServerPlayer player = c.getSource().getPlayerOrException();
             CastingSession.of(player).refresh(player, true);
@@ -164,8 +173,8 @@ final class CastingCommands {
         var book = SpellbookManager.snapshot(player);
         player.sendSystemMessage(Component.literal((success ? "OK" : "Rejected") + " | Spells " + book.unlocks().size()
                 + " | Group " + (book.groups().isEmpty() ? 0 : book.currentGroup() + 1) + "/" + book.groups().size()
-                + " | " + session.view().deal().cards().stream().map(ResourceLocation::getPath).toList()
-                + " -> " + session.view().deal().preview().map(ResourceLocation::getPath).orElse("-")));
+                + " | " + session.view(player).deal().cards().stream().map(ResourceLocation::getPath).toList()
+                + " -> " + session.view(player).deal().preview().map(ResourceLocation::getPath).orElse("-")));
         return success ? 1 : 0;
     }
 }

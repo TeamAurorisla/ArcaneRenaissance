@@ -3,6 +3,7 @@ package net.aurorisla.renaissance.arcane.registry;
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
 import net.aurorisla.renaissance.arcane.item.DemonstrationScrollItem;
+import net.aurorisla.renaissance.arcane.item.SpellCardItem;
 import net.aurorisla.renaissance.arcane.item.SpellScrollItem;
 import net.aurorisla.renaissance.arcane.spell.SpellDefinitions;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +31,9 @@ public final class ARCreativeTabs {
                                 .sorted().toList();
                         spells.forEach(spell -> output.accept(SpellScrollItem.create(spell)));
                         spells.forEach(spell -> output.accept(DemonstrationScrollItem.create(spell)));
+                        SpellDefinitions.all(parameters.holders()).filter(holder -> holder.value().cardCooldownTicks() > 0)
+                                .map(holder -> holder.key().location()).sorted()
+                                .forEach(spell -> output.accept(SpellCardItem.create(spell)));
                     })
                     .build());
 

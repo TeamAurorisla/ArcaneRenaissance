@@ -14,7 +14,13 @@ import java.util.Map;
 public record SpellDefinition(ResourceLocation school, SpellCategory category, SpellRarity rarity,
                               SpellVisibility visibility, SpellRelease release, double manaCost,
                               double strengthScale, ResourceLocation behavior,
-                              Map<SpellMastery, MasteryStage> mastery) {
+                              Map<SpellMastery, MasteryStage> mastery, int cardCooldownTicks) {
+    public SpellDefinition(ResourceLocation school, SpellCategory category, SpellRarity rarity,
+                           SpellVisibility visibility, SpellRelease release, double manaCost,
+                           double strengthScale, ResourceLocation behavior, Map<SpellMastery, MasteryStage> mastery) {
+        this(school, category, rarity, visibility, release, manaCost, strengthScale, behavior, mastery, 0);
+    }
+
     public SpellDefinition {
         mastery = Map.copyOf(mastery);
     }
@@ -32,7 +38,9 @@ public record SpellDefinition(ResourceLocation school, SpellCategory category, S
             Codec.DOUBLE.optionalFieldOf("strength_scale", 0.0).forGetter(SpellDefinition::strengthScale),
             ResourceLocation.CODEC.fieldOf("behavior").forGetter(SpellDefinition::behavior),
             Codec.unboundedMap(SpellMastery.CODEC, MasteryStage.CODEC).optionalFieldOf("mastery", Map.of())
-                    .forGetter(SpellDefinition::mastery)
+                    .forGetter(SpellDefinition::mastery),
+            Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("card_cooldown_ticks", 0)
+                    .forGetter(SpellDefinition::cardCooldownTicks)
     ).apply(instance, SpellDefinition::new)).validate(SpellDefinition::validate);
 
     /**

@@ -22,7 +22,8 @@ public final class ARSpellBehaviors {
     static void register(RegisterEvent.RegisterHelper<SpellBehavior> helper) {
         helper.register(FIREBALL, new FireballBehavior());
         helper.register(ARSpellRegistries.id("afterglow"), new AfterglowBehavior());
-        helper.register(ARSpellRegistries.id("ember_seal"), new EmberSealBehavior());
+        helper.register(ARSpellRegistries.id("ember_seal"), new EmberSealBehavior(1));
+        helper.register(ARSpellRegistries.id("ember_eruption"), new EmberSealBehavior(3));
         helper.register(ARSpellRegistries.id("frost_fan"), new FrostFanBehavior());
         helper.register(FROST_SHARD, new FrostShardBehavior());
         for (SampleBehavior behavior : SampleBehavior.values()) {

@@ -14,7 +14,7 @@ public final class ARPayloads {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("r2-1");
+        PayloadRegistrar registrar = event.registrar("r2-2");
         registrar.playToServer(CastIntent.TYPE, CastIntent.CODEC, CastIntent::handle);
         registrar.playToClient(CastView.TYPE, CastView.CODEC, CastView::handle);
         registrar.playToClient(ManaStatePayload.TYPE, ManaStatePayload.CODEC,

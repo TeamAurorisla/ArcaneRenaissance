@@ -2,8 +2,9 @@ package net.aurorisla.renaissance.arcane.registry;
 
 import net.aurorisla.renaissance.arcane.ArcaneRenaissance;
 import net.aurorisla.renaissance.arcane.block.utility.kiln.KilnPlugin;
-import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
 import net.aurorisla.renaissance.arcane.item.DemonstrationScrollItem;
+import net.aurorisla.renaissance.arcane.item.KilnPluginItem;
+import net.aurorisla.renaissance.arcane.item.SpellCardItem;
 import net.aurorisla.renaissance.arcane.item.SpellScrollItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
@@ -34,6 +35,8 @@ public final class ARItems {
     public static final DeferredItem<DemonstrationScrollItem> DEMONSTRATION_SCROLL = ITEMS.register("demonstration_scroll",
             () -> new DemonstrationScrollItem(new Item.Properties().stacksTo(1)
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
+    public static final DeferredItem<SpellCardItem> SPELL_CARD = ITEMS.register("spell_card",
+            () -> new SpellCardItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<SpellScrollItem> SPELL_SCROLL = ITEMS.register("spell_scroll",
             () -> new SpellScrollItem(new Item.Properties().stacksTo(1)));
 

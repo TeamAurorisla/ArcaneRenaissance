@@ -2,6 +2,7 @@ package net.aurorisla.renaissance.arcane.spell.entity;
 
 import com.iafenvoy.saturn.data.context.action.BiEntityActionContext;
 import com.iafenvoy.saturn.util.formula.FormulaContext;
+import net.aurorisla.renaissance.arcane.combat.SpellDamage;
 import net.aurorisla.renaissance.arcane.registry.ARSpellEntities;
 import net.aurorisla.renaissance.arcane.spell.cast.SpellTargeting;
 import net.aurorisla.renaissance.arcane.spell.effect.BurnAction;
@@ -27,13 +28,13 @@ public final class SpellProjectile extends ThrowableItemProjectile {
 
     private Kind kind;
     private LivingEntity tracking;
-    private float damage;
+    private SpellDamage damage;
 
     public SpellProjectile(EntityType<? extends SpellProjectile> type, Level level) {
         super(type, level);
     }
 
-    public static void launch(ServerPlayer caster, SpellTargeting target, Kind kind, float damage) {
+    public static void launch(ServerPlayer caster, SpellTargeting target, Kind kind, SpellDamage damage) {
         var shot = new SpellProjectile(ARSpellEntities.PROJECTILE.get(), caster.level());
         shot.kind = kind;
         shot.damage = damage;
@@ -95,7 +96,7 @@ public final class SpellProjectile extends ThrowableItemProjectile {
         }
         if (hit instanceof EntityHitResult collision && collision.getEntity() instanceof LivingEntity target
                 && getOwner() instanceof ServerPlayer caster && SpellTargeting.hostile(caster, target)
-                && target.hurt(damageSources().indirectMagic(this, caster), damage)) {
+                && damage != null && damage.hit(caster, this, target)) {
             switch (kind) {
                 case FIRE -> new BurnAction(1, 60).execute(new BiEntityActionContext(caster, target, FormulaContext.of(caster)));
                 case FROST -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
